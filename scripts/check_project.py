@@ -7,16 +7,20 @@ Use --skip-local-data for a cloned repository without ignored HDF5/processed dat
 from pathlib import Path
 from html.parser import HTMLParser
 from urllib.parse import urlsplit,unquote
+from collections import Counter
 import argparse,hashlib,json,re,sys,zipfile,subprocess,xml.etree.ElementTree as ET
 from datetime import datetime
+from io import BytesIO
 from zoneinfo import ZoneInfo
 import nbformat
 import numpy as np
 import pandas as pd
+from PIL import Image
 from pypdf import PdfReader
 ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT))
 from src.preprocessing import verify_version,sha256
 from src.descriptive_analysis import training_insights
+from milestone_talk import CREATORS, DENZEL, QUESTION_SECONDS, SELÇUK, SPEAKER_SECONDS, clock_at
 
 class Page(HTMLParser):
     def __init__(self):
@@ -32,6 +36,78 @@ class Page(HTMLParser):
         if tag not in {'meta','link','br','hr','img','input','source','area','base','embed','param','track','wbr'}:self.stack.append(tag)
     def handle_endtag(self,tag):
         if not self.stack or self.stack.pop()!=tag:raise ValueError('Unbalanced HTML tag: '+tag)
+
+
+def check_milestone():
+    folder = ROOT / 'presentations/milestone'
+    spec = json.loads((folder / 'slide-specification.json').read_text())
+    live = spec[:15]
+    assert [s['kind'] for s in live] == ['talk'] * 14 + ['questions']
+    assert all(s['kind'] == 'backup' for s in spec[15:])
+    assert [s['presenter'] for s in live] == [SELÇUK] * 7 + [DENZEL] * 7 + [CREATORS]
+    elapsed = 0
+    for slide in live:
+        assert slide['elapsed'] == elapsed and slide['seconds'] > 0
+        elapsed += slide['seconds']
+    assert live[7]['elapsed'] == SPEAKER_SECONDS
+    assert live[14]['elapsed'] == 2 * SPEAKER_SECONDS and live[14]['seconds'] == QUESTION_SECONDS
+    assert [clock_at(t) for t in (0, SPEAKER_SECONDS, 2 * SPEAKER_SECONDS, elapsed)] == [
+        '12:23:00', '12:30:00', '12:37:00', '12:41:00',
+    ]
+    assert '19 November 2026' in ' '.join(live[0]['bullets'])
+    assert [s['presenter'] for s in live if s['category'] == 'Algorithms' and s.get('equation')] == [
+        SELÇUK, DENZEL,
+    ]
+
+    # Topic counts recommended by the lecturer's milestone handout.
+    coverage = Counter(s['category'] for s in spec)
+    ranges = {
+        'Introduction': (2, 3), 'Project plan': (1, 1), 'Deliverables': (1, 2),
+        'Theory': (10, 12), 'Business case': (5, 8), 'Data source': (1, 1),
+        'Data understanding': (5, 8), 'Data preparation': (3, 5),
+        'Descriptive analysis': (5, 8), 'Algorithms': (3, 5), 'Next steps': (1, 1),
+    }
+    for topic, (minimum, maximum) in ranges.items():
+        assert minimum <= coverage[topic] <= maximum, (topic, coverage[topic])
+
+    drawing_ns = '{http://schemas.openxmlformats.org/drawingml/2006/main}'
+    presentation_ns = '{http://schemas.openxmlformats.org/presentationml/2006/main}'
+    with zipfile.ZipFile(folder / 'GR05-milestone.pptx') as deck:
+        for part in ('ppt/slides/slide', 'ppt/notesSlides/notesSlide'):
+            assert sum(bool(re.fullmatch(part + r'\d+\.xml', name)) for name in deck.namelist()) == len(spec)
+        for number, slide in enumerate(spec, 1):
+            body = ET.fromstring(deck.read(f'ppt/slides/slide{number}.xml'))
+            notes = ET.fromstring(deck.read(f'ppt/notesSlides/notesSlide{number}.xml'))
+            visible = [node.text or '' for node in body.iter(drawing_ns + 't')]
+            for label in (f'Creators: {CREATORS}', f"Presenter: {slide['presenter']}", f'{number:02d} / {len(spec):02d}'):
+                assert label in visible, (number, label)
+            notes_text = ' '.join(node.text or '' for node in notes.iter(drawing_ns + 't'))
+            assert ' '.join(slide['notes'].split()) in ' '.join(notes_text.split()), number
+            if slide['kind'] == 'talk':
+                cue = clock_at(slide['elapsed'])
+                assert cue in notes_text and cue not in ' '.join(visible), number
+            transition = body.find(presentation_ns + 'transition')
+            if 1 < number <= len(live):
+                effect = 'push' if number == 8 else 'fade'
+                assert transition is not None and transition.find(presentation_ns + effect) is not None, number
+                assert transition.get('advClick', '1') in {'1', 'true'} and 'advTm' not in transition.attrib, number
+            rels = ET.fromstring(deck.read(f'ppt/slides/_rels/slide{number}.xml.rels'))
+            if slide.get('links'):
+                external = {rel.get('Target') for rel in rels if rel.get('TargetMode') == 'External'}
+                assert external == {url for _, url in slide['links']}, number
+            animations = [Path(rel.get('Target')).name for rel in rels if rel.get('Target', '').endswith('.gif')]
+            assert len(animations) == int(number in (1, 8)), number
+            for media in animations:
+                with Image.open(BytesIO(deck.read(f'ppt/media/{media}'))) as animation:
+                    assert animation.n_frames > 1, number
+    submission_pdf = folder / 'WS2026_27_IBS6_IA_GR05_Aksoy_Pragassa_MilestonePresentation.pdf'
+    for path, slides in [(submission_pdf, spec), (folder / 'GR05-milestone-short-route.pdf', live)]:
+        pages = PdfReader(path).pages
+        assert len(pages) == len(slides)
+        for page, slide in zip(pages, slides):
+            urls = {ref.get_object()['/A']['/URI'] for ref in page.get('/Annots', [])}
+            assert urls == {url for _, url in slide.get('links', [])}, slide['title']
+    return len(spec), len(live)
 
 
 def main():
@@ -134,23 +210,13 @@ def main():
     assert info['training_flights']==574 and info['conservative_groups']==6
     assert len(list((ROOT/'reports/figures/task5').glob('0*.svg')))==6
     record('Task 5 provenance and findings','Tracked source hashes and current Task 4 version match; training insights recalculated; six analysis charts present')
-    deck=ROOT/'presentations/milestone/GR05-milestone-draft.pptx'
-    ns={'p':'http://schemas.openxmlformats.org/presentationml/2006/main','a':'http://schemas.openxmlformats.org/drawingml/2006/main'}
-    with zipfile.ZipFile(deck) as z:
-        parts=[n for n in z.namelist() if re.fullmatch(r'ppt/slides/slide\d+\.xml',n)]
-        assert len(parts)==40
-        for part in parts:
-            text=' '.join(t.text or '' for t in ET.fromstring(z.read(part)).iter('{'+ns['a']+'}t'))
-            assert 'Creators: GR05' in text and 'Presenter proposed:' in text
-        assert len([n for n in z.namelist() if re.fullmatch(r'ppt/notesSlides/notesSlide\d+\.xml',n)])==40
-    assert len(PdfReader(ROOT/'presentations/milestone/GR05-milestone-draft.pdf').pages)==40
-    assert len(PdfReader(ROOT/'presentations/milestone/GR05-milestone-short-route.pdf').pages)==22
-    spec=json.loads((ROOT/'presentations/milestone/slide-specification.json').read_text())
-    assert '12 Nov: progress/preparation; 19 Nov: milestone presentation.' in spec[2]['bullets']
+    full_slides, live_slides = check_milestone()
     forbidden=['Milestone: 12 Nov working date','Working presentation date: **12 November','presentation is tomorrow','P2 definition/unit requires source confirmation']
     for path in [ROOT/'README.md',ROOT/'presentations/milestone/readiness-guide.md',*(ROOT/'docs').glob('*.md'),*(ROOT).glob('*.html')]:
         for phrase in forbidden:assert phrase not in path.read_text(),(path,phrase)
-    record('Progress/milestone dates and presentation artifacts','12 Nov progress; 19 Nov milestone; 40 slides with notes/attribution, full and short PDFs')
+    record('Progress/milestone dates and presentation artifacts',
+           f'19 Nov 12:23–12:41, 7+7+4 minutes, {live_slides} live/Q&A slides, {full_slides} total. '
+           'Topic counts, speaker scripts, source links, PDF page counts, embedded motion and click transitions verified.')
     for name in ['docs/06-data-preparation.md','docs/08-progress-audit.md','preparation.html']:
         assert manifest['version_id'] in (ROOT/name).read_text(),('Stale generated version',name)
     if args.http_check:

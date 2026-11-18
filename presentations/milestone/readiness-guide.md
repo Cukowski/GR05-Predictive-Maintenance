@@ -1,43 +1,37 @@
-# V6 milestone — readiness and rehearsal guide
+# GR05 milestone presentation guide
 
-**Prepared 11 November 2026. Progress/preparation session: 12 November 2026. Milestone presentation: Thursday 19 November 2026**, explicitly stated in lecturer overview slide 9. Confirm class time, allowed duration and required template separately.
+**Thursday 19 November 2026 · 12:23–12:41 (Berlin time)**
 
-**Assessment:** the technical evidence and draft presentation now cover the V6 milestone topics. Human review, speaking allocation, timing, and rehearsal remain. Do not describe the project as fully completed or the models as evaluated.
+| Slot | Presenter | Slides | Focus |
+| --- | --- | --- | --- |
+| 12:23–12:30 | Selçuk Ata Aksoy | 1–7 | Project scope, maintenance theory, business case, project plan, data source and quality, linear regression |
+| 12:30–12:37 | Denzel Gregory Pragassa | 8–14 | Raw vs prepared data, split safety, descriptive findings, random forest, evaluation and next steps |
+| 12:37–12:41 | Both | 15 | Questions and discussion |
 
-## Open these first
+Use the [PowerPoint in Presenter View](GR05-milestone.pptx). The Notes contain the scripts and clock cues, including the handoff at 12:30. The [15-slide PDF](GR05-milestone-short-route.pdf) is the static fallback. Keep [a copy of the scripts](speaker-notes.md) at hand if presenting from PDF. Use slides 16–41 in the [full deck PDF](WS2026_27_IBS6_IA_GR05_Aksoy_Pragassa_MilestonePresentation.pdf) when a question needs more detail.
 
-1. [Editable slide deck with embedded notes](GR05-milestone-draft.pptx).
-2. [Portable full PDF](GR05-milestone-draft.pdf) and [short-route PDF](GR05-milestone-short-route.pdf).
-3. [Speaker notes](speaker-notes.md), including proposed presenters and a 22-slide route.
-4. [Task 5 dashboard](../../analysis.html), [Task 5 report](../../docs/07-task5-descriptive-analysis.md), and [executed notebook](../../notebooks/03-descriptive-analysis.ipynb).
-5. [Local data placement](../../data/README.md) and [Task 4 manifest](../../reports/results/task4/manifest.json).
+The illustrated turbine on slide 1 runs for 8 seconds and the reading-to-flight illustration on slide 8 runs for 6 seconds in desktop PowerPoint Slide Show. The slides advance on click. Preview slides 1 and 8 on the presentation machine. [PowerPoint playback guidance](https://support.microsoft.com/en-us/powerpoint/add-an-animated-gif-to-a-slide).
 
-The full deck has 40 slides to reflect the breadth suggested by the separate milestone comments handout (including 10 theory and 5 business-understanding slides). It is not automatically appropriate for a short slot. The 22-slide route covers the V6 topics but reduces the separate handout's recommended slide counts; confirm the duration before choosing it. Do not rush 40 slides into 15 minutes.
+## Lecturer recommendations and slide coverage
 
-The PDF uses the same slide specification as the editable PowerPoint and is a portable offline fallback. PowerPoint contains notes; the PDF does not. Open the PPTX on the presentation machine once to check fonts and rendering. Speaker/creator labels and slide numbers are included throughout. Presenter labels are proposals to confirm, not claims about actual individual work.
+The table follows `WS2026_27_IBS6_IA_CommentsMilestonePresentations.pdf` and the V6 task sheet. The 14 speaking slides cover the sequence within the time slot. The appendix supplies the recommended depth, with 10 theory slides and 5 business-case slides across the full deck.
 
-## V6 requirements mapped to evidence
+| Focus area | Recommended slides | Slides in the full deck | Evidence |
+| --- | ---: | --- | --- |
+| Idea, scope and objectives | 2–3 | 1, 16 | [Project definition](../../docs/01-project-definition.md) |
+| Tasks, milestones and dates | 1 | 4 | Dated project roadmap |
+| Deliverables | 1–2 | 17, summarized live on 4 | [Tasks 1–5 audit](../../docs/08-progress-audit.md) |
+| Theoretical background | 10–12 | 2, 18–26 | [Literature notes](../../docs/literature-notes.md) |
+| Business understanding | 5–8 | 3, 27–30 | [Business case](../../docs/02-business-case.md) |
+| Dataset source and link | 1 | 5 | Clickable dataset and paper links |
+| Columns, scales and quality | 5–8 | 6, 31–34 | [Data understanding notebook](../../notebooks/01-data-understanding.ipynb) |
+| Preparation and versioning | 3–5 | 8–9, 35 | [Preparation notebook](../../notebooks/02-preprocessing.ipynb) and [manifest](../../reports/results/task4/manifest.json) |
+| Descriptive analysis visuals | 5–8 | 10–11, 36–38 | [Task 5 report](../../docs/07-task5-descriptive-analysis.md) and [dashboard](../../analysis.html) |
+| One algorithm per presenter | 3–5 | 7, 12–13, 39–40 | Linear regression for Selçuk and random forest for Denzel, with a shared evaluation plan |
+| Next steps and timeline | 1 | 14 | Late November, December and January modeling plan |
+| Creator, presenter and slide number | Every slide | 1–41 | Visible in each footer |
 
-Source: `tasks/IBS6 Industrial Analytics Project Tasks V6.0.pdf`, dated 9 November 2026; internal heading still V12.0. Pages 1–2 enumerate Tasks 1–6. The separate comments handout recommends coverage and requires slide numbers and creator/presenter names.
-
-| Task/topic | Evidence available now | Remaining human decision / limitation |
-|---|---|---|
-| Introduction: team, domain, glossary, literature | README/team, notebook explanations, theory slides, sources | Both students must understand terms and review references; literature work is not claimed exhaustive |
-| Task 1: scope, objectives, stakeholders/roles, timeline, success criteria | Project definition, proposed speaking allocation, visual roadmap, planned MAE/RMSE comparison | Confirm working role allocation and class time; no lecturer-approved error threshold is invented |
-| Task 2: business case and inventory/access | Business case draft, inventory, data README, source sizes/hashes | Team review and original local download-version matching remain open; current source labels are recorded; savings are hypothetical |
-| Task 3: structure/features, scales, distributions, quality | Executed notebook, full scan summaries and feature table | Accuracy/timestamps/independence limits remain; P2 source definition has been corrected from journal Table 5 |
-| Task 4: cleaning, transformation, engineering, integration, versions | Executed notebook, pipeline, local X/y/rows, fitted transforms and manifest | No RUL model fitted; raw/prepared data stay local, not on GitHub |
-| Task 5: statistics, patterns, hypotheses, grouping, business insight | Executed descriptive notebook, report, 6 analysis charts, structural charts, insight JSON | Hypothesis assessment is descriptive, not statistical proof or causal validation |
-| Task 5: dashboard, summary, storytelling slide | `analysis.html`, report/JSON, deck slide 33 | Review narrative and rehearse; no model scores or savings |
-| Task 6: introduction/plan/deliverables | Slides 1–4 and roadmap graphic | Confirm date and timing |
-| Task 6: theory/business understanding | Slides 5–19 | Proposed speaker split; don't overrun allowed time |
-| Task 6: source, understanding, preparation, raw/prepared comparison | Slides 20–28, local manifests and prepared files | Open files before speaking; don't start a full raw scan live |
-| Task 6: initial descriptive visuals | Slides 29–33, dashboard | Explain sample unit and limitations with each plot |
-| Task 6: one ML algorithm per student | Slides 34–37: linear regression / random forest | Proposed presenters Selçuk / Denzel; not yet trained, compare to constant baselines later |
-| Task 6: next steps and timeline | Slide 38 and proposed roadmap | Future dates are team targets, not new lecturer deadlines |
-| Presentation form | 40-slide PPTX/PDF with sources, slide numbers, creator/presenter footers and notes | Team must approve individual attribution and preview actual PPTX |
-
-**Do we need model scores tomorrow?** V6 Task 6 asks for algorithm overviews, not a completed modeling/evaluation result. Explain the planned models honestly. Do not add rushed scores solely to make the deck appear more complete.
+The charts use the saved analysis outputs. Both modeling slides explain methods we plan to fit. The V6 milestone asks for an algorithm overview. Model scores will come from the later group-separated evaluation.
 
 ## The 90-second project explanation
 
@@ -115,32 +109,9 @@ Practise this without memorizing every number. Be able to explain why each numbe
 
 **Can this be used on an aircraft?** No operational validation or certification is claimed. This is an offline student experiment.
 
-## A three-minute demo with an offline fallback
+## Rehearse the handoff and questions
 
-1. Open the PDF and dashboard **before** the presentation. Verify that the figures load locally; don't depend on GitHub deployment or internet.
-2. In Jupyter, show one Task 3 row/feature-table explanation. Explain unit/category differences.
-3. Show the Task 4 manifest and a few rows of the existing prepared table. Show the same row identity across X/y/rows and point out that y is separate.
-4. Open Task 5's recorded T48 result and life-stage chart. Say “association, not a causal effect or model score.”
-5. Return to the next-steps slide. If software fails, use the PDF/chart exports; don't spend the talk debugging.
-
-Do not run a 5 GB scan, regenerate the environment, or train an unplanned model live. No raw or processed datasets need to be uploaded to present the evidence.
-
-## Before you call yourselves ready
-
-- Use **12 November for progress/preparation and 19 November for the milestone**. Confirm time, allowed duration and required template.
-- Agree proposed presenter/algorithm assignments and edit footer names if needed. Both students should be able to explain their individual contribution and AI assistance honestly.
-- Review business-case and source claims. Current Kaggle v1/license label is recorded; the original download-version match remains unproven; say so if asked.
-- Choose the full or short route and time a complete rehearsal. The long theoretical section follows the handout's recommendations but may not fit a short slot.
-- Open the actual PowerPoint and offline PDF on the presentation machine. Font/rendering checks in a real presentation app remain a human task.
-- Keep the raw and prepared datasets available locally if the lecturer asks to inspect them. Ensure the version path agrees with the manifest.
-- Read the three limitations you must mention: simulated responses, few independent groups, operating-condition confounding.
-- Never present the absence of model scores as a hidden completed experiment. State clearly that modeling is next.
-
-These are readiness actions specific to the requested presentation, not a claim that the lecturer has approved the draft.
-
-
-## For 12 November: show progress, then prepare the 19 November talk
-
-Start with [the current task audit](../../docs/08-progress-audit.md) and [progress page](../../progress.html). Use its five-minute route to show Tasks 1–5, the split/feature decisions and one descriptive story. The full 40-slide deck is for milestone preparation, not a claim that a full talk is required in tomorrow's progress session. The final presentation remains 21 January 2027.
-
-The reports and execution evidence are available; review/rehearsal and working-role confirmation remain team actions. Run `python scripts/check_project.py --raw-hashes --write-report` for current verification. This does not publish GitHub Pages or train a model.
+1. Time slides 1–7 and 8–14 in Presenter View. Start the second block at 12:30 and move to slide 15 at 12:37. Use the scripts' per-slide times to include chart pauses and slide changes.
+2. Open the PowerPoint and fallback PDF on the presentation machine. Check that you can view Notes and jump to the relevant appendix slides without displaying the script.
+3. Keep the local raw and prepared files available if asked. Slide 8 shows their comparison from saved evidence. [Local file locations](../../data/README.md).
+4. Review the Q&A cues in slide 15's Notes. To answer a question with evidence, use slides 31–35 for data and preparation or slides 36–40 for findings and models.

@@ -9,20 +9,21 @@ Estimating aircraft engine **Remaining Useful Life (RUL), in flight cycles**, us
 
 ## Current status
 
-The lecturer approved the topic and dataset. Task 1 and both Task 2 reports now have explicit current scope, working roles, success criteria and source/constraint documentation. **Tasks 3–5** now have executed explanatory notebooks, reproducible evidence, and separate findings/preparation/analysis pages. A V6 milestone draft deck and readiness guide are available for review. Task 4 has built versioned local flight datasets and fitted preprocessing. Tasks 1–5 technical artifacts are available for progress review; team role confirmation, human understanding and rehearsal remain distinct actions.
+The lecturer approved the topic and dataset. Task 1 and both Task 2 reports document the scope, working roles, success criteria and source constraints. **Tasks 3–5** have executed notebooks, reproducible evidence, and separate findings, preparation and analysis pages. Task 4 produced versioned local flight datasets and fitted preprocessing. The milestone PDF and standalone Python submission are available below.
 
 DS01 and DS02 are available locally under `data/raw/`. The analysis scans every numeric field and reports structure, engine/flight counts, RUL label checks, summary statistics, and six data quality dimensions. Sampled distributions and outlier/duplicate diagnostics are labelled with their scope. Task 4 prepares 1,542 flight rows: 574 training, 343 validation, 543 test, and 82 quarantined for a possible cross-subset test-history link. It fits preprocessing only, with 50 candidate model columns and a simpler 20-column baseline selection. No RUL prediction model, MAE/RMSE result, or measured maintenance savings is claimed. Current source version/license labels are recorded. The original local download-version match and cross-subset independence remain unproven.
 
 ## Presentation readiness — V6
 
-Start with [presentations/milestone/readiness-guide.md](presentations/milestone/readiness-guide.md). It maps the V6 task sheet to evidence and lists the confirmations/rehearsal still needed. Draft artifacts:
+**Thursday 19 November 2026, 12:23–12:41.** Selçuk presents slides 1–7 until 12:30. Denzel presents slides 8–14 until 12:37. Slide 15 is for the four-minute Q&A. The remaining slides support questions and cover the lecturer’s recommended topics in more detail.
 
-- [Editable 40-slide PowerPoint with notes](presentations/milestone/GR05-milestone-draft.pptx)
-- [Offline full PDF](presentations/milestone/GR05-milestone-draft.pdf) and [22-slide short route](presentations/milestone/GR05-milestone-short-route.pdf)
-- [Speaker notes and presenter proposals](presentations/milestone/speaker-notes.md)
+- [Editable PowerPoint with complete scripts in Notes](presentations/milestone/GR05-milestone.pptx)
+- [Milestone submission PDF](presentations/milestone/WS2026_27_IBS6_IA_GR05_Aksoy_Pragassa_MilestonePresentation.pdf) and [standalone Python submission](presentations/milestone/WS2026_27_IBS6_IA_GR05_Aksoy_Pragassa_MilestonePresentation.py)
+- [15-slide PDF for the live talk](presentations/milestone/GR05-milestone-short-route.pdf)
+- [Speaker scripts and timing](presentations/milestone/speaker-notes.md) and [lecturer guidance mapped to slides](presentations/milestone/readiness-guide.md)
 - [Task 5 dashboard](analysis.html) and [completed descriptive report](docs/07-task5-descriptive-analysis.md)
 
-**12 November is the progress/Task 6 preparation session. The milestone presentation is Thursday 19 November 2026**, explicitly dated in lecturer overview slide 9. Confirm class time and allowed speaking duration separately. Presenter assignments and next-stage dates are proposals, and both students still need to review/rehearse the deck. Models are explained as planned work; there are no claimed model scores.
+The 12 November session was for progress and preparation. The milestone shows the descriptive findings and the planned model comparison. The scripts have a seven-minute budget per speaker, with delivery to be checked in rehearsal.
 
 ## Start with the notebook
 
@@ -201,7 +202,7 @@ Open `index.html` locally. For GitHub Pages, after reviewing and pushing select 
 ## Next steps and milestones
 
 1. Use [the current progress audit](docs/08-progress-audit.md) for 12 November; review the reports and practise explaining rows, labels, features and splits.
-2. Confirm working roles, allowed speaking duration and rehearsal for 19 November; retain the documented source/independence limits.
+2. Rehearse both seven-minute milestone segments and the handoff. Review the documented source and independence limits.
 3. Train a transparent baseline on the smaller feature selection, then compare a simple regressor using development-engine validation before final test.
 
 | Date | Milestone |

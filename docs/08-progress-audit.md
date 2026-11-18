@@ -2,12 +2,12 @@
 
 **Audit date:** 11 November 2026<br>
 **Progress/preparation:** Thursday **12 November**<br>
-**Milestone presentation:** Thursday **19 November**, per lecturer overview slide 9<br>
+**Milestone presentation:** Thursday **19 November, 12:23–12:41**<br>
 **Final presentation:** Thursday **21 January 2027**, per the same overview.
 
 ## Readiness conclusion
 
-The Task 1–5 **technical deliverables and explanation material are available for the progress session**. This is not a claim of 100% human understanding, supervisor sign-off, independent source authenticity, or deployment. The working roles and presentation allocation need team confirmation, and both students need to review/rehearse. Model training/evaluation is later work; missing RUL model scores are not a gap in Tasks 1–5.
+The Task 1–5 **technical deliverables and explanation material are available for the progress session**. This is not a claim of 100% human understanding, supervisor sign-off, independent source authenticity, or deployment. Working roles need team confirmation. The two seven-minute segments and the handoff are ready for rehearsal. Model training/evaluation is later work; missing RUL model scores are not a gap in Tasks 1–5.
 
 Source of requirements: Supplied Project Tasks V6.0, dated 9 November, pp. 1–2 (internal header V12.0); lecturer Semester Overview and IA Overview slide 9.
 
@@ -21,8 +21,8 @@ Source of requirements: Supplied Project Tasks V6.0, dated 9 November, pp. 1–2
 | Task 4 | Cleaning/transformation, feature engineering, integration and model-ready matrices | [notebooks/02-preprocessing.ipynb](../notebooks/02-preprocessing.ipynb) | Executed; local version/checksums verified by checker |
 | Task 4 / versions | Raw/prepared comparison, source/code/config identity, fitted preprocessing and local artifacts | [reports/results/task4/manifest.json](../reports/results/task4/manifest.json) | Available locally; large files remain ignored |
 | Task 5 / analysis | Descriptive statistics, patterns, hypothesis assessment and retrospective grouping | [notebooks/03-descriptive-analysis.ipynb](../notebooks/03-descriptive-analysis.ipynb) | Executed; descriptive assessment, not formal independent-subject tests |
-| Task 5 / communication | Descriptive report, dashboard, key insights and storytelling slide | [docs/07-task5-descriptive-analysis.md](../docs/07-task5-descriptive-analysis.md) | Available; story is slide 33 of the milestone draft |
-| Task 6 preparation | Draft slides, visual timeline, algorithms per proposed speaker and notes | [presentations/milestone/GR05-milestone-draft.pptx](../presentations/milestone/GR05-milestone-draft.pptx) | Preparation available for progress; milestone is 19 November |
+| Task 5 / communication | Descriptive report, dashboard, key insights and storytelling slide | [docs/07-task5-descriptive-analysis.md](../docs/07-task5-descriptive-analysis.md) | The T48 story is on slides 10–11 of the milestone deck |
+| Task 6 preparation | Timed slides, visual timeline, one algorithm per presenter and speaker scripts | [presentations/milestone/GR05-milestone.pptx](../presentations/milestone/GR05-milestone.pptx) | 19 November, 12:23–12:41. Seven minutes each plus four minutes for Q&A. |
 
 ## Actual reproducible results
 
@@ -35,7 +35,7 @@ Source of requirements: Supplied Project Tasks V6.0, dated 9 November, pp. 1–2
 
 ## Verification
 
-Last automated check: 2026-11-11T23:59:37.247243+01:00; status passed. See [machine-readable results](../reports/results/progress_check.json).
+Last automated check: 2026-11-18T18:49:01.372508+01:00; status passed. See [machine-readable results](../reports/results/progress_check.json).
 
 The checker validates notebook execution/error state, CSV row/count reconciliation, current code/config fingerprints, source hashes, split separation, saved artifact hashes, matrix/target/metadata alignment, training-only fitted parameters, report/website links and presentation dates. With `--raw-hashes`, both complete raw files are SHA-256 checked. `--skip-local-data` exists for fresh clones and explicitly skips the ignored files; it is not an equivalent full local validation.
 
@@ -60,13 +60,13 @@ The raw files must already be present as described in [data/README.md](../data/R
 2. Explain reading → flight → history, RUL and the end-of-flight prediction point.
 3. Show one raw/processed comparison and the 574/343/543/82 split. Explain why related histories cannot leak across splits.
 4. Open [the Task 5 dashboard](../analysis.html): show T48 associations and the retrospective stage comparison; explain the operating-context/independence limits.
-5. Show the [19 November milestone draft](../presentations/milestone/GR05-milestone-draft.pptx), proposed algorithms and next work.
+5. Refer to the [19 November milestone deck](../presentations/milestone/GR05-milestone.pptx) for the algorithm overviews and next steps.
 
-Raw and prepared files are both available locally; they are not website downloads. Do not rerun raw scans live. An [offline PDF](../presentations/milestone/GR05-milestone-draft.pdf) and [speaker/readiness notes](../presentations/milestone/readiness-guide.md) support a software-independent fallback.
+Raw and prepared files are both available locally; they are not website downloads. Do not rerun raw scans live. An [15-slide offline PDF](../presentations/milestone/GR05-milestone-short-route.pdf) and [speaker/readiness notes](../presentations/milestone/readiness-guide.md) support a software-independent fallback.
 
 ## Remaining items that cannot be completed by assertion
 
-- **Team confirmation:** working roles, individual contributions, proposed algorithm presenters, allowed presentation duration and human review of the final narrative.
+- **Team confirmation:** working roles, individual contributions and review of the final narrative.
 - **Understanding/rehearsal:** both students can explain their code/charts and AI assistance; a script cannot certify that.
 - **Source limitations:** original download receipt/version match, upstream reference checksum and cross-subset physical independence are not established.
 - **Scope:** no RUL predictor trained, no MAE/RMSE measured, no savings or operational aviation validity demonstrated.

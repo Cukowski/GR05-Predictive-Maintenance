@@ -31,3 +31,4 @@ Thumbs.db
 
 # Local execution/runtime state.
 /.cache/
+/GR05-milestone-output/
