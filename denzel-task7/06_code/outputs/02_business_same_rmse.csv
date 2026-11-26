@@ -1,0 +1,4 @@
+policy,failures_in_service,failure_rate_%,mean_wasted_life_cycles,life_used_%,cost_per_cycle_kusd
+A optimistic (late),41,68.333,0.667,99.001,41.143
+B cautious (early),0,0.0,12.167,81.764,36.664
+C unbiased,0,0.0,10.683,83.987,35.693

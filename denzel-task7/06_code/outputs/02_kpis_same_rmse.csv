@@ -1,0 +1,4 @@
+model,MAE_cycles,RMSE_cycles,bias_cycles(+late),NASA_score_mean,PHM21_score,late_rate,alpha20_accuracy,MAE_critical(RUL<=20),late_rate_critical(RUL<=20)
+A optimistic (late),6.09,6.742,6.036,0.917,3.83,0.976,0.627,6.014,0.977
+B cautious (early),5.695,6.43,-5.65,0.592,3.511,0.022,0.681,4.786,0.02
+C unbiased,5.217,6.547,0.229,0.718,3.633,0.5,0.718,4.788,0.51
