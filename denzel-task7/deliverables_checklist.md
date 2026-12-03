@@ -79,7 +79,7 @@ The [integrated Task 7 design](../docs/09-task7-solution-design.md) maps all fou
 |---|---|
 | Baselines + models + validation setup | [Fixed-validation baseline runner](../scripts/run_task8_baselines.py); [experimental plan](../docs/09-task7-solution-design.md#experimental-plan) |
 | Error analysis ("confusion matrices…") | For regression: per-engine / per-flight-class errors, plus a confusion matrix of **decisions** (removed early / on time / failed) |
-| Enhancement log | Template in experimental plan §4 |
+| Enhancement log | Template in experimental plan §4; completed as the [Task 9 experiment log](../reports/results/task9/experiment-log.csv), including the added E10 Lifetime Ridge runs |
 
 ---
 

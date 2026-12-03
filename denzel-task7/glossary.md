@@ -90,6 +90,7 @@
 | **Early / late prediction** | Predicting fewer / more flights left than reality. Late is the dangerous one. |
 | **Gradient boosting** | Trees added one by one, each correcting the previous errors. |
 | **Hyperparameter** | A setting chosen before training (e.g. number of trees). |
+| **Lifetime Ridge** | Our Task 9 enhanced model: a Ridge model predicts the engine's total lifetime from flight features, then the flights already flown are subtracted to give RUL. Think of it as the age baseline corrected by sensors. |
 | **Late-prediction rate** | Share of predictions that are late. |
 | **MAE** | Mean absolute error — average size of the error in flights. |
 | **NASA score** | Asymmetric error score that punishes late predictions more than early ones. |

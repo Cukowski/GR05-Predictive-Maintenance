@@ -50,6 +50,8 @@ The forest's RMSE more than doubled from training to fixed validation. That gap 
 | Trained models and predictions | The local joblib bundle includes fitted preprocessing and models. The [selection manifest](../reports/results/task9/selection.json) records its path, hash, input version, settings, and software versions. [Validation predictions](../reports/results/task9/validation-predictions.csv) preserve row identity. |
 | Reproducible comparison on supplied test | The initial models and references were scored together with the frozen enhancement in [the test report](12-task9-test-evaluation.md). |
 
+Task 8 implemented only the two references and the two initial regressors above. The enhanced model, Lifetime Ridge, uses the same pipeline and starting features but was added in Task 9: it predicts total lifetime and subtracts the completed cycle. [Definition](09-task7-solution-design.md#model-selection) · [Validation and selection](11-task9-validation-analysis.md)
+
 Run from the repository root with the locked Python dependencies installed and the Task 4 version available locally. [Environment and data setup](../README.md)
 
 ```sh

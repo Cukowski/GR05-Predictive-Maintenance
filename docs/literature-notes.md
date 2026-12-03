@@ -20,6 +20,10 @@ The lecturer’s two CRISP-DM modeling and evaluation handouts guide the sequenc
 
 Official scikit-learn documentation guides training-only transformations, imputation, standardization and encoding. Its linear-model and ensemble references explain the algorithms used in the Task 8 implementation. The fitted estimates and validation scores come from our saved project run. [References](references.md) · [Task 8 implementation](10-task8-implementation.md)
 
+## Lifetime Ridge and the literature
+
+Lifetime Ridge combines two established ideas rather than a single published method: Ridge regression's penalty for correlated inputs (Hoerl & Kennard, 1970) and the age-based reference, which estimates remaining life as typical lifetime minus age. The team has not found a source describing this exact construction for N-CMAPSS, so the reports present it as the team's own Task 9 variant and do not cite a source for it. Its value is judged only by the project's own validation and test evidence. [Definition](09-task7-solution-design.md#model-selection) · [Results](12-task9-test-evaluation.md)
+
 ## What this review changes in our project
 
 1. Treat operating conditions as context rather than assume every sensor change is wear.

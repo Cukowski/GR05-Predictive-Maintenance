@@ -6,6 +6,8 @@
 >
 > **Status note (Denzel, 26 Nov 2026):** consistent with `docs/01-project-definition.md` (constant RUL references, then linear regression and random forest with development-engine validation) and the milestone deck (slide 34 linear regression — Selçuk; slide 36 random forest — Denzel). Gradient boosting is added only as a Task 9 enhancement candidate.
 >
+> **Addendum (3 Dec 2026, after Task 9):** Lifetime Ridge was not in this 26 November draft. It was added to the integrated design ([`docs/09`](../../docs/09-task7-solution-design.md)) as a Task 9 enhancement candidate and became the frozen enhanced model. Its definition and results are recorded below in §2 and §3.5 so the design and the final selection can be traced; the rest of the draft is unchanged.
+>
 > **Evidence:** [`../06_code/05_task7_model_comparison.py`](../06_code/05_task7_model_comparison.py) runs all candidates on the toy fleet or on our real Task 4 data.
 
 ---
@@ -30,6 +32,7 @@
 | **Age-based baseline** | Average life minus flights already flown — uses no sensors | — | ✔✔ | none | via buffer | **Chosen** (= "fixed-schedule thinking") |
 | **Ridge (linear) regression** | Weighted sum of features with a penalty against extreme weights | ✘ | ✔✔ | low | via buffer | **Chosen** — transparent reference |
 | **Random Forest** | Average of many decision trees, each trained on a random sample of flights and features | ✔ | ✔ (feature importance) | low–medium | via buffer; spread of trees | **Chosen** — main non-linear model |
+| **Lifetime Ridge** *(added in Task 9, see addendum)* | Ridge predicts the engine's total lifetime from the flight features; RUL = predicted lifetime − flights already flown | ✘ | ✔✔ | low | via buffer | **Frozen Task 9 enhancement** (selected 3 Dec) |
 | **Gradient boosting** (HistGradientBoosting) | Trees added one after another, each correcting the previous errors | ✔✔ | ✔ (importance) | medium | ✔ **quantile loss** | **Chosen as Task 9 enhancement** |
 | Support vector regression | Fits a tube around the data using kernels | ✔ | ✘ | medium; slow on large data | ✘ | Not chosen — little gain over RF, hard to explain |
 | k-nearest neighbours / similarity-based RUL | Find past engines with similar histories | ✔ | ✔ | needs many past engines | ✘ | Not chosen — too few engines to compare with |
@@ -69,7 +72,27 @@
 | Selçuk | Ridge regression (+ baselines) | Transparency, benchmark |
 | Denzel | Random Forest | Non-linearity, flight-profile interactions |
 | Joint (Task 9) | Gradient boosting, quantile | Asymmetric business cost |
+| Joint (Task 9, added 3 Dec) | Lifetime Ridge | Frozen enhancement; see §3.5 |
 The delivered milestone deck presents linear regression and random forest on slides 7 and 12.
+
+### 3.5 Lifetime Ridge — "the age baseline, corrected by sensors" (added in Task 9)
+
+*Addendum, 3 December 2026. Not part of the 26 November draft; recorded here because it became the frozen Task 9 enhancement.*
+
+* **Definition.** Lifetime Ridge predicts an engine's **total lifetime** from the completed-flight features with a Ridge model, then subtracts the cycles already flown: RUL̂ = max(0, L̂(x) − c). Here *x* are the completed-flight features (the same 20-column starting set as the Task 8 regressors), *c* is the completed cycle number and *L̂* is the estimated total lifetime in flight cycles.
+* **How it is trained.** For every training flight the target is rebuilt as lifetime = cycle + true RUL. This uses labels **only for the training target**, never as an input. Preprocessing (median imputation, scaling, one-hot encoding) and Ridge are fitted together on training data only. Ridge's penalty α keeps the weights small when sensors are correlated [Hoerl & Kennard, 1970].
+* **Why it makes sense.** Plain RUL regression has to learn the countdown from the features. Lifetime Ridge handles the countdown exactly (by subtracting *c*) and asks the sensors a simpler question: *is this engine heading for a shorter or longer life than average?* It is the **age baseline plus a sensor-based correction**: with a very large α the weights shrink to zero, the intercept becomes the flight-weighted mean training lifetime (84.67 cycles), and the model reduces to the age baseline.
+* **Settings tried.** α = 10 and α = 100 on the 20-column set, compared with grouped cross-validation on the six training engine groups. α = 100 won (CV NASA 1.25, RMSE 9.33 cycles). [Experiment log](../../reports/results/task9/experiment-log.csv)
+* **Results.**
+
+  | Split | MAE | RMSE | Mean NASA | Late rate | Signed bias |
+  |---|---:|---:|---:|---:|---:|
+  | Fixed validation (343 flights) | 7.92 | 10.11 | 1.11 | 12.0 % | −7.35 |
+  | Held-out test (543 flights) | 8.95 | **10.56** (lowest of five) | **1.87** (lowest) | 81.6 % | +7.91 |
+
+  On validation it was the best sensor model but did not beat the age baseline (8.38 / 1.07), so it failed criterion S2 there. On test it had the lowest RMSE and NASA score, but its errors flipped from cautious to optimistic. With its frozen 5-cycle trigger it missed or alerted too late on **5 of 7** test engines and cost 3.0 % more per flight than the fixed schedule. [Validation](../../docs/11-task9-validation-analysis.md) · [Test](../../docs/12-task9-test-evaluation.md) · [Business impact](../../docs/14-task9-business-impact.md)
+* **Limits.** A linear lifetime model assumes the sensors shift lifetime additively. It inherits the age baseline's dependence on the training lifetimes, and with only six training groups the estimated lifetime shifted badly for short-flight (class 1) engines, which fixed validation did not contain (+12.0 cycles bias on class 1 test flights).
+* **Business lesson.** It confirms §5 below and the Task 2 KPI design: the lowest overall error did not give the best booking decision. A cautious lower-quantile lifetime estimate is the natural next experiment.
 
 ## 4. Design decisions that apply to all models
 
@@ -88,6 +111,8 @@ The delivered milestone deck presents linear regression and random forest on sli
 3. **Business:** lowest cost per flight in the scenario model.
 4. **Tie-break:** the simpler, more explainable model.
 5. Test set scored **once** for the chosen model and the baselines.
+
+**What happened in Task 9 (addendum, 3 Dec).** The team froze Lifetime Ridge as the enhancement because it had the best validation NASA score among the sensor models, while keeping the age baseline as the validation reference because Lifetime Ridge did not pass step 2. The business step (3) was applied to the booking triggers on validation, where it showed no failures; on the test engines it did not hold. [Decisions](../../docs/decisions.md)
 
 This follows the idea of cost-sensitive model selection: choosing models by the actual business cost rather than a generic quality measure leads to lower maintenance cost [Spiegel et al., 2018].
 

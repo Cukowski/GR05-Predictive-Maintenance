@@ -50,7 +50,7 @@
 | Baseline | A simple reference used to judge how much a more complex model adds. The constant reference always predicts the training mean RUL. The age baseline subtracts the current cycle from typical training lifetime and floors the result at zero. |
 | Linear regression | Combines inputs using weights learned from training flights |
 | Random forest | Averages predictions from randomized regression trees |
-| Lifetime Ridge | Estimates total lifetime from available features using a penalized linear model, then subtracts the current flight cycle to estimate RUL |
+| Lifetime Ridge | Estimates total lifetime from available features using a penalized linear model, then subtracts the current flight cycle to estimate RUL: RUL̂ = max(0, L̂(x) − c). Training lifetimes are rebuilt as cycle + RUL for the target only. With a very large penalty it reduces to the age baseline. Task 9 enhancement, α = 100 |
 | NASA score / late-prediction rate | The score penalizes the size of forecast errors and weights overestimates more heavily. The late-prediction rate counts how often the estimate exceeds observed RUL. |
 | Booking trigger | Predicted RUL threshold at or below which the simulated planner books a removal |
 | CRISP-DM | Business understanding, data understanding, preparation, modeling, evaluation and practical implications |
