@@ -1,10 +1,10 @@
 {
-  "checked_at": "2026-12-03T10:07:01.052243+01:00",
+  "checked_at": "2026-12-03T10:53:48.645782+01:00",
   "status": "passed",
   "raw_hashes_checked": true,
   "local_data_checked": true,
   "http_checked": true,
-  "checker_sha256": "f27a2f74af5ee50f7ec6c4cef4a101b6c9ea30b32104d3b24fa658b7b01531c7",
+  "checker_sha256": "809d57ebf6f28212e88f7ed84a150aaddc7fa1122b13b2b35b7b8185cfbf5870",
   "prepared_version": "task4-v1-f8ab427897d5",
   "results": [
     {
@@ -15,12 +15,12 @@
     {
       "check": "Automated unit tests",
       "status": "passed",
-      "detail": "9 tests passed: chunk statistics, semantics, causality, split safety, transforms and version integrity"
+      "detail": "13 tests passed: chunk statistics, semantics, causality, split safety, transforms and version integrity"
     },
     {
       "check": "HTML and documentation links",
       "status": "passed",
-      "detail": "319 local references checked; HTML tags/IDs and image alternatives valid"
+      "detail": "447 local references checked; HTML tags/IDs and image alternatives valid"
     },
     {
       "check": "Executed notebooks",
@@ -58,6 +58,11 @@
       "detail": "Four design deliverables; both baseline scores reproduced on fixed validation"
     },
     {
+      "check": "Tasks 8\u20139 modeling and evaluation",
+      "status": "passed",
+      "detail": "11 settings; 5 frozen test comparators; scores reproduced from saved predictions; report declarations present; local model hash verified"
+    },
+    {
       "check": "Progress/milestone dates and presentation artifacts",
       "status": "passed",
       "detail": "19 Nov 12:23\u201312:41, 7+7+4 minutes, 15 live/Q&A slides, 41 total. Topic counts, speaker scripts, source links, PDF page counts, embedded motion and click transitions verified."
@@ -87,13 +92,12 @@
   ],
   "tasks_1_to_5": "technical deliverables available for progress review",
   "human_actions": [
-    "Review Task 7 model roles and proposed business KPI targets",
-    "Review the Tasks 8\u20139 error analysis and final presentation narrative"
+    "Review Tasks 8\u20139 model results, AI disclosures and the business interpretation before submission"
   ],
   "limitations": [
     "Original local download-version match/upstream reference checksum not established",
     "Cross-subset independence unresolved",
-    "Sensor-based regressor comparison and operational outcome measurement remain pending",
+    "Seven supplied test groups and hypothetical planning costs limit generalization",
     "Static website source checked locally; external deployment not performed"
   ]
 }

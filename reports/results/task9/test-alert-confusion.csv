@@ -1,0 +1,6 @@
+model,horizon_cycles,true_negative,false_positive,false_negative,true_positive,recall,precision
+mean_rul,12,452,0,91,0,0,
+age_based,12,443,9,43,48,0.5274725275,0.8421052632
+linear_20,12,449,3,15,76,0.8351648352,0.9620253165
+forest_20,12,452,0,47,44,0.4835164835,1
+lifetime_ridge_a100,12,449,3,59,32,0.3516483516,0.9142857143

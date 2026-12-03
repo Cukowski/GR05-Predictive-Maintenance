@@ -1,6 +1,6 @@
 # Focused literature and source review
 
-Updated 11 November 2026. This is a focused review supporting the semester scope, not a systematic review or claim of exhaustive coverage.
+Updated 3 December 2026. This focused review covers the sources used to design the semester project and interpret its results.
 
 ## Scientific dataset description
 
@@ -14,9 +14,11 @@ The supplied Industrial Analytics/Data Science slides distinguish descriptive an
 
 Task 5 grouping uses historical RUL for explanation only. It does not make the group label available to a predictive model, and repeated flight observations do not become independent engines merely because they form many rows.
 
+The lecturer’s two CRISP-DM modeling and evaluation handouts guide the sequence from technique selection and test design through training, model assessment and a business review. The Task 9 report follows that sequence and traces each step to project evidence. [Source register](references.md) · [Final evaluation](13-task9-evaluation-and-enhancement.md)
+
 ## Technical implementation references
 
-Official scikit-learn documentation guides train-only learned transformations, missing-value handling, standardization and categorical encoding. The linear-regression/random-forest references support the **proposed next-stage algorithm explanations**, not unrun experimental claims. API details and source links are in [references](references.md).
+Official scikit-learn documentation guides training-only transformations, imputation, standardization and encoding. Its linear-model and ensemble references explain the algorithms used in the Task 8 implementation. The fitted estimates and validation scores come from our saved project run. [References](references.md) · [Task 8 implementation](10-task8-implementation.md)
 
 ## What this review changes in our project
 
@@ -26,4 +28,6 @@ Official scikit-learn documentation guides train-only learned transformations, m
 4. Prefer simple baseline comparisons before advanced model complexity.
 5. Preserve limits: simulation, small groups, source shift and uncertain cross-subset independence.
 
-Both students should read the source sections relevant to their explanation rather than rely on this summary alone. Actual AI assistance is recorded in [the log](ai-use-log.md).
+## AI-use declaration
+
+GR05 used OpenAI Codex to assist with summarizing sources and connecting them to project methods. The underlying source references remain the basis for the team's review. [AI assistance log](ai-use-log.md)

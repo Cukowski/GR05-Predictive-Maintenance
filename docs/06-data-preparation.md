@@ -4,11 +4,11 @@
 **Team:** Selçuk Ata Aksoy and Denzel Gregory Pragassa<br>
 **Prepared version:** `task4-v1-f8ab427897d5`<br>
 **Run:** 2026-11-11T23:51:15.084021+01:00<br>
-**Status:** Pipeline executed, modeling inputs exported; team interpretation review pending. No RUL prediction model trained.
+**Status:** Pipeline executed and modeling inputs exported. Tasks 8–9 used this version for the model comparison. [Task 8 implementation](10-task8-implementation.md)
 
 ## 1. What this task means
 
-Task 3 examined what is in our files. Task 4 turns those observations into a repeatable, well-defined input for a future model. A model cannot automatically know which columns are labels, which values use different units, or which engine histories must stay separate. Those are preparation decisions we must explain.
+Task 3 examined what is in our files. Task 4 turns those observations into repeatable inputs for modeling. We define which columns supply labels, convert selected measurements to common units and decide which histories must stay in the same split.
 
 The supplied `tasks/IBS6 Industrial Analytics Project Tasks V4.0.pdf`, p. 2, dated 26 October 2026 (internal heading V12.0), asks for cleaning, transformation/normalization, feature engineering, integration and versioned data. All requested deliverables are provided:
 
@@ -248,23 +248,27 @@ python -m unittest discover -s tests -v
 
 The CLI builds or verifies the prepared version and exports compact evidence. The notebook executes the same pipeline, explains the decisions, verifies matrices, demonstrates that held-out transformations do not refit training parameters, and saves three preparation figures. The report/page generator reads those actual exports. Use the version manifest rather than guessing a directory name.
 
-For the first modeling experiment, load `X_train.csv` and `y_train.csv`, choose `baseline_columns.json`, and use the corresponding validation files. Keep `rows_*.csv` for per-engine metrics. If changing validation groups or using cross-validation, refit preprocessing accordingly. Final test should follow model selection; do not treat repeated row samples as independent engines.
+The exported `X_*.csv` files use the fixed training transform. The Tasks 8–9 runner reads the verified, unscaled flight features and refits preprocessing inside each training fold. It uses the aligned identities to group histories and report per-history errors. [Model implementation](10-task8-implementation.md)
 
-Targeted tests cover chunk-boundary aggregation and unit conversions, non-finite handling, causal/history isolation, cross-subset test quarantine, training-only medians/scaling, and unknown-category rejection. The original Task 3 tests also remain available. No RUL model is fitted and no MAE/RMSE is asserted.
+Targeted preparation tests cover chunk-boundary aggregation, unit conversions, non-finite handling, causal history features, cross-subset test quarantine, training-only medians and scaling, and unknown-category rejection.
 
-## 10. Limitations and next decisions
+## 10. Limitations and use in modeling
 
-- A small number of conservative engine groups limits confidence; the 50-column candidate set is not validated and a 20-column baseline is provided.
+- A small number of conservative engine groups limits confidence. Task 9 compares the 20-column starting set with the broader feature set on development data.
 - Unit-based conservative linking addresses one known risk, but cross-subset independence remains unresolved; it can also over-group unrelated engines.
 - Whole-flight summaries mix phases, lose detailed transient ordering and can retain operating-regime effects. Reading count may encode flight-class/source differences.
 - Dataset indicators can encourage source-specific rules. Compare DS01-only and integrated experiments on development validation rather than assuming pooling helps.
 - Current Kaggle source labels are recorded; original local download-version matching remains unproven; P2 is confirmed and remains excluded as a deliberate representation choice.
 - Data is simulated. No operational aviation validation, economic savings, or predictive accuracy is established by successful preprocessing.
 
-Next: review the representation with both team members, then fit and compare transparent baseline models using held-out engine groups and MAE/RMSE in cycles. Include per-engine and macro averages alongside any overall flight-weighted result.
+Task 9 reports the evaluation of the models fitted on this preparation version, with flight-weighted and per-history results. [Validation analysis](11-task9-validation-analysis.md) · [Held-out evaluation](12-task9-test-evaluation.md)
 
-## 11. Sources and AI disclosure
+## 11. Sources
 
-Task requirements: supplied Project Tasks V4.0, p. 2, 26 October 2026. Physical meaning: Task 3 report and supplied N-CMAPSS preprint/example; measurement scales: lecturer's Dataset Scales guide. Pipeline API behavior: official scikit-learn links above. AI coding/drafting assistance and human review status: [AI use log](ai-use-log.md).
+The deliverables follow Project Tasks V4.0, p. 2, dated 26 October 2026. Variable meanings and scales follow the Task 3 sources and lecturer’s Dataset Scales guide. The scikit-learn references above describe the pipeline components.
 
 This report and `preparation.html` are generated from `scripts/build_task4_report.py`; edit narrative there if regenerating, and keep measured results tied to the manifest and CSV exports.
+
+## AI-use declaration
+
+GR05 used OpenAI Codex to assist with the preparation code, notebook and report. The team is responsible for reviewing the feature definitions and split choices. [AI assistance log](ai-use-log.md)

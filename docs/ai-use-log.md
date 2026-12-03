@@ -19,6 +19,8 @@ This log summarizes AI assistance by purpose. The team remains responsible for c
 | 2026-11-18 | Codex (GPT-6) | Consolidated the existing Task 3–5 notebook and module code into one standalone Python file for the milestone upload. | Ran on DS01 and DS02 and compared the flight audit, prepared tables and descriptive findings with the notebook exports. |
 | 2026-11-26 | Claude (Anthropic), as disclosed by Denzel | Assisted drafting, coding and literature search for Denzel's [Task 7 work](../denzel-task7/README.md). | Denzel reports reviewing the branch. Toy runs document illustrative scenarios. |
 | 2026-12-03 | Codex | Helped integrate Denzel's Task 7 work, align the design with the lecturer's four deliverables, and make the validation baselines reproducible. | Recreated the toy CSVs and verified the versioned training and validation inputs. Regressor and final test comparisons are pending. |
+| 2026-12-03 | OpenAI Codex | Assisted with Tasks 8–9 modeling code, checks, figures and report drafting using the lecturer-supplied ChatGPT and Claude CRISP-DM handouts. | Models and thresholds were selected from development evidence before the held-out run. Versioned metrics, figures and scope of the scenario documented. Team review before submission remains required. |
+| 2026-12-03 | OpenAI Codex | Updated project documentation, the task checklist and GitHub Pages from the saved evaluation. | Checked the public summaries against the recorded metrics and scenario outputs. Team review remains required. |
 
 An earlier commit credited Copilot. Its precise contribution still needs to be confirmed from the team's original interaction; removing that Git credit does not change the need to disclose substantive assistance.
 

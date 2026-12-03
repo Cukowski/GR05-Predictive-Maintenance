@@ -2,6 +2,8 @@
 
 **Thursday 19 November 2026 · 12:23–12:41 (Berlin time)**
 
+This guide records the milestone route, rehearsal material and the state of the analysis at that point. The project has since completed Tasks 8–9. [Current model evaluation](../../docs/13-task9-evaluation-and-enhancement.md) · [Current progress map](../../progress.html)
+
 | Slot | Presenter | Slides | Focus |
 | --- | --- | --- | --- |
 | 12:23–12:30 | Selçuk Ata Aksoy | 1–7 | Project scope, maintenance theory, business case, project plan, data source and quality, linear regression |
@@ -115,3 +117,7 @@ Practise this without memorizing every number. Be able to explain why each numbe
 2. Open the PowerPoint and fallback PDF on the presentation machine. Check that you can view Notes and jump to the relevant appendix slides without displaying the script.
 3. Keep the local raw and prepared files available if asked. Slide 8 shows their comparison from saved evidence. [Local file locations](../../data/README.md).
 4. Review the Q&A cues in slide 15's Notes. To answer a question with evidence, use slides 31–35 for data and preparation or slides 36–40 for findings and models.
+
+## AI-use declaration
+
+GR05 used OpenAI Codex to assist with the milestone guide and its current evidence links. [AI assistance log](../../docs/ai-use-log.md)

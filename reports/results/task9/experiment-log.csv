@@ -1,0 +1,12 @@
+model,family,stage,method,feature_set,parameters,cv_nasa,cv_rmse,cv_fold_rmse_min,cv_fold_rmse_max,advanced_to_validation,validation_nasa,validation_rmse,validation_mae,validation_r2,validation_late_rate,frozen_test_candidate,recommended
+mean_rul,mean_rul,initial,mean,none,{},13.8786197,26.30386533,21.7752388,30.32191496,True,11.87469633,25.48107057,21.88675958,-0.001504647953,0.4897959184,True,False
+age_based,age_based,initial,age,cycle,{},3.896308943,16.98877722,11.79544784,24.34050881,True,1.073964281,8.378040767,7.425402017,0.8917313887,0.2069970845,True,True
+linear_20,linear_20,initial,linear,starting,"{""fit_intercept"": true}",2.780676333,14.28521562,8.167587296,20.37860903,True,2.099943716,13.5969312,10.03230102,0.714832894,0.4023323615,True,False
+forest_20,forest_20,initial,forest,starting,"{""max_features"": 0.5, ""min_samples_leaf"": 3, ""n_estimators"": 200}",5.143193329,17.74194653,12.21558084,28.09361778,True,3.896338183,17.01463673,12.87200657,0.5534573041,0.4985422741,True,False
+ridge_20_a1,ridge_20,enhancement,ridge,starting,"{""alpha"": 1.0}",2.916224799,14.70014035,8.460052202,21.71504741,True,1.946092384,13.11249467,9.93117254,0.7347909881,0.4110787172,False,False
+ridge_20_a10,ridge_20,enhancement,ridge,starting,"{""alpha"": 10.0}",3.136036482,15.23480794,8.866102743,22.3212138,False,,,,,,False,False
+forest_50,forest_50,enhancement,forest,expanded,"{""max_features"": 0.5, ""min_samples_leaf"": 3, ""n_estimators"": 200}",5.362617958,18.29404246,11.70997622,27.2232349,True,5.603517177,19.69199505,15.45659424,0.4018679644,0.4752186589,False,False
+boost_20,boost_20,enhancement,boost,starting,"{""learning_rate"": 0.05, ""max_iter"": 120, ""max_leaf_nodes"": 15, ""min_samples_leaf"": 12}",4.745601,16.95973563,11.10527418,27.64493071,True,3.064403277,15.10886087,10.98458276,0.6478878005,0.3790087464,False,False
+boost_q30_20,boost_q30_20,enhancement,boost,starting,"{""learning_rate"": 0.05, ""loss"": ""quantile"", ""max_iter"": 120, ""max_leaf_nodes"": 15, ""min_samples_leaf"": 12, ""quantile"": 0.3}",6.480429286,19.79924594,11.111011,30.62140834,True,5.633471235,20.57185747,14.88145728,0.347223305,0.2128279883,False,False
+lifetime_ridge_a10,lifetime_ridge,enhancement,lifetime_ridge,starting,"{""alpha"": 10.0}",1.889614017,11.16523588,3.179096656,16.815983,False,,,,,,False,False
+lifetime_ridge_a100,lifetime_ridge,enhancement,lifetime_ridge,starting,"{""alpha"": 100.0}",1.246130991,9.327682364,3.349692951,14.37546943,True,1.11172291,10.11318223,7.917492019,0.8422413092,0.1195335277,True,False

@@ -1,0 +1,222 @@
+{
+  "protocol": {
+    "prepared_version": "task4-v1-f8ab427897d5",
+    "prepared_manifest_sha256": "6507f2392bab7cb582ba2999b29bff59df92a9f8eb5df2d8d1b8c2232c9bca54",
+    "code_sha256": {
+      "config/modeling.json": "9c485605690f85e96677105d4cdeead038a4259a1fafd074b19f4383612aeb03",
+      "scripts/run_task8_task9.py": "aa31081a6196fb171a8470e390a9a0154b6e71db96bb5f165485fc025818fc27",
+      "src/rul_modeling.py": "d12248bbe92a73832824d1495c170bda2f7e302db31ae490224c3420e1f186a8",
+      "src/rul_evaluation.py": "fafd081e0394b75d22cf27573d5aec4e91fd41ada8146f69d9e83e2e264b1584",
+      "src/preprocessing.py": "2e27d6bc12268fc68eb5d6a98f10a47798fb99f98f762225af6efb4580bf3e94",
+      "denzel-task7/06_code/baselines.py": "a62a4144bfc1672d2d3ec5671c2424518aab5e832bdec7fc86d9c91d32445cae",
+      "denzel-task7/06_code/rul_metrics.py": "689eb0371c56279be9c1610c2cc25083d6736dbc65b2a50a72bf0e9169da121d",
+      "denzel-task7/06_code/pdm_business.py": "40ed21814f71435b78f530dea05e3e1ac2978a6da16ba85c20f8d67435b5f912"
+    },
+    "software": {
+      "python": "3.12.3",
+      "numpy": "2.5.4",
+      "pandas": "3.0.6",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.9.1",
+      "joblib": "1.6.0",
+      "threadpoolctl": "3.7.0"
+    },
+    "settings": {
+      "seed": 0,
+      "alert_horizon_cycles": 12,
+      "critical_rul_cycles": 20,
+      "policy": {
+        "planned_shop_visit_musd": 2.0,
+        "unscheduled_premium": 0.4,
+        "disruption_per_failure_musd": 0.25,
+        "lead_time_cycles": 5,
+        "max_buffer_cycles": 40
+      },
+      "models": [
+        {
+          "id": "mean_rul",
+          "family": "mean_rul",
+          "stage": "initial",
+          "method": "mean",
+          "features": "none",
+          "parameters": {}
+        },
+        {
+          "id": "age_based",
+          "family": "age_based",
+          "stage": "initial",
+          "method": "age",
+          "features": "cycle",
+          "parameters": {}
+        },
+        {
+          "id": "linear_20",
+          "family": "linear_20",
+          "stage": "initial",
+          "method": "linear",
+          "features": "starting",
+          "parameters": {
+            "fit_intercept": true
+          }
+        },
+        {
+          "id": "forest_20",
+          "family": "forest_20",
+          "stage": "initial",
+          "method": "forest",
+          "features": "starting",
+          "parameters": {
+            "n_estimators": 200,
+            "min_samples_leaf": 3,
+            "max_features": 0.5
+          }
+        },
+        {
+          "id": "ridge_20_a1",
+          "family": "ridge_20",
+          "stage": "enhancement",
+          "method": "ridge",
+          "features": "starting",
+          "parameters": {
+            "alpha": 1.0
+          }
+        },
+        {
+          "id": "ridge_20_a10",
+          "family": "ridge_20",
+          "stage": "enhancement",
+          "method": "ridge",
+          "features": "starting",
+          "parameters": {
+            "alpha": 10.0
+          }
+        },
+        {
+          "id": "forest_50",
+          "family": "forest_50",
+          "stage": "enhancement",
+          "method": "forest",
+          "features": "expanded",
+          "parameters": {
+            "n_estimators": 200,
+            "min_samples_leaf": 3,
+            "max_features": 0.5
+          }
+        },
+        {
+          "id": "boost_20",
+          "family": "boost_20",
+          "stage": "enhancement",
+          "method": "boost",
+          "features": "starting",
+          "parameters": {
+            "max_iter": 120,
+            "max_leaf_nodes": 15,
+            "learning_rate": 0.05,
+            "min_samples_leaf": 12
+          }
+        },
+        {
+          "id": "boost_q30_20",
+          "family": "boost_q30_20",
+          "stage": "enhancement",
+          "method": "boost",
+          "features": "starting",
+          "parameters": {
+            "loss": "quantile",
+            "quantile": 0.3,
+            "max_iter": 120,
+            "max_leaf_nodes": 15,
+            "learning_rate": 0.05,
+            "min_samples_leaf": 12
+          }
+        },
+        {
+          "id": "lifetime_ridge_a10",
+          "family": "lifetime_ridge",
+          "stage": "enhancement",
+          "method": "lifetime_ridge",
+          "features": "starting",
+          "parameters": {
+            "alpha": 10.0
+          }
+        },
+        {
+          "id": "lifetime_ridge_a100",
+          "family": "lifetime_ridge",
+          "stage": "enhancement",
+          "method": "lifetime_ridge",
+          "features": "starting",
+          "parameters": {
+            "alpha": 100.0
+          }
+        }
+      ]
+    }
+  },
+  "fitted_models": [
+    "mean_rul",
+    "age_based",
+    "linear_20",
+    "forest_20",
+    "ridge_20_a1",
+    "forest_50",
+    "boost_20",
+    "boost_q30_20",
+    "lifetime_ridge_a100"
+  ],
+  "selection": {
+    "best_baseline": "age_based",
+    "best_initial_regressor": "linear_20",
+    "best_enhancement": "lifetime_ridge_a100",
+    "selected_regressor": "lifetime_ridge_a100",
+    "recommended": "age_based"
+  },
+  "validation_accuracy_target_met": false,
+  "test_models": [
+    "mean_rul",
+    "age_based",
+    "linear_20",
+    "forest_20",
+    "lifetime_ridge_a100"
+  ],
+  "training_groups": [
+    "unit:1",
+    "unit:16",
+    "unit:2",
+    "unit:20",
+    "unit:3",
+    "unit:4"
+  ],
+  "validation_groups": [
+    "unit:18",
+    "unit:5",
+    "unit:6"
+  ],
+  "fixed_interval_cycles": 62,
+  "validation_triggers_cycles": {
+    "mean_rul": 42,
+    "age_based": 20,
+    "linear_20": 5,
+    "forest_20": 10,
+    "ridge_20_a1": 5,
+    "forest_50": 11,
+    "boost_20": 7,
+    "boost_q30_20": 6,
+    "lifetime_ridge_a100": 5
+  },
+  "model_artifact": {
+    "path": ".cache/models/rul/c50862b3e574c24d/model-bundle.joblib",
+    "sha256": "48aded6cac1e45b9f8cbc00010bc35abd77d7e6a530a0f531e83b8f4a826fbf2"
+  },
+  "development_outputs": {
+    "task8/implementation-metrics.csv": "f3a4f297eccefdf712487dc87573721fd983ef38b0152b54990b02e25b371153",
+    "task9/development-metrics.csv": "9c088f1b74c460ae41936cc230a1a11a6ad87cd74314597353138bd773e2dfc2",
+    "task9/validation-predictions.csv": "12071dc7f9bf543a8484f7020595437209f488f006ec6ad75b2fd0739ee50871",
+    "task9/validation-error-breakdown.csv": "f2c0e36127ab3f7069d122075928860eba012a2eea25b1c16f773f73f7b35ac7",
+    "task9/cv-by-group.csv": "62b26e0433af7b4a8fbaf91efc5c779708332b524ed2795b7170b678ade2c84c",
+    "task9/experiment-log.csv": "babeed3ebe354b04d328cd8e067d4153c5ed5ebb83bdee0f9da678024114ea0c",
+    "task9/validation-trigger-sweep.csv": "ce165fc98eb38ad448268364d1c195f702851a6d985733581744a87d0df5647d",
+    "task9/validation-policy.csv": "928a7352019a95e6d3f1807974caede0535170e107a2891ed866a4f5b3353940"
+  }
+}

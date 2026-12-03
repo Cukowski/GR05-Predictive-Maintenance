@@ -27,10 +27,10 @@ The target is continuous Remaining Useful Life (RUL) in flight cycles, estimated
 | Age-based baseline | Required reference | Subtracts the completed cycle number from the flight-weighted mean training lifetime, floored at zero. Training lifetime is reconstructed as cycle plus training RUL. This is the schedule-style benchmark. |
 | Ordinary linear regression with intercept | Selçuk's Task 8 model | Easy to explain and consistent with the milestone. Tests whether a weighted combination of operating and sensor features improves on the baselines. |
 | Random forest regression | Denzel's Task 8 model and primary nonlinear candidate | Captures interactions between operation and wear. Start with 200 trees, minimum leaf size 3, 0.5 feature fraction and seed 0. The comparison determines whether the complexity pays off. |
-| Ridge and histogram gradient boosting, including a lower-quantile candidate | Task 9 candidates | Ridge checks whether regularization helps the linear model. Boosting tests nonlinear improvements and, with quantile loss, cautious estimates. |
+| Ridge, lifetime Ridge and histogram gradient boosting, including a lower-quantile candidate | Task 9 candidates | Ridge tests regularization. Lifetime Ridge estimates the lifetime using the sensor features and subtracts the known age. Boosting tests nonlinearity and, with quantile loss, cautious estimates. |
 | Classification, deep sequence models and physics-based fitting | Considered for scope | We have cycle-valued labels, few engine groups, and a flight-summary pipeline. These alternatives would change the target or substantially expand the project. |
 
-Use the same 20-column Task 4 selection for both initial regressors. Test the 50-column set and a training-only RUL cap as separate Task 9 experiments. Score all variants on uncapped labels. Cycle number is reserved for the age baseline and row identity. The physical inputs use completed-flight and earlier observations. IDs, future observations, final lifetime, hidden simulator health parameters, virtual sensors, and true RUL stay out of the model inputs. [Feature and split details](06-data-preparation.md)
+Use the same 20-column Task 4 selection for both initial regressors. Test the 50-column set as a separate Task 9 experiment. Score all variants on uncapped labels. The age reference and lifetime enhancement use the completed cycle number when subtracting age from estimated lifetime. The physical inputs use completed-flight and earlier observations. IDs, future observations, true final lifetime, hidden simulator health parameters, virtual sensors, and true RUL stay out of the predictor matrix. [Feature and split details](06-data-preparation.md)
 
 ## System architecture
 
@@ -75,7 +75,7 @@ The 16.7–19.1% lower cost per flight reported in the branch comes from two **t
 |---|---|---|
 | Task 8 · E0 | Fit both baselines from training labels. Verify the row and label hashes, aligned keys and disjoint groups before scoring fixed validation. | [Runner](../scripts/run_task8_baselines.py) and [validation CSV](../reports/results/task8/baseline-validation.csv) |
 | Task 8 · E1–E2 | Fit linear regression and random forest on the same features and split. Compare both baselines, inspect per-engine errors, record settings and save predictions and fitted models. | Reproducible model code, fixed validation setup, initial metrics and model artifacts |
-| Task 9 · E3–E5 | Compare a limited set of enhancements to the initial models. Try Ridge or boosting, the expanded feature set, or a cautious quantile as separate runs. Use grouped CV on training for tuning and report selected variants on fixed validation. | Validation analysis, enhanced code and experiment log with data version, settings, features, scores and reason for keeping or rejecting each variant |
+| Task 9 · E3–E5 | Compare Ridge, the expanded forest, boosting, a cautious quantile, and the lifetime model as separate runs. Use grouped CV on training for tuning and report selected variants on fixed validation. | [Validation analysis, enhanced code and experiment log](11-task9-validation-analysis.md) |
 | Tasks 8–9 · Final | Freeze both references, initial models, the chosen enhancement, and any decision thresholds before running the supplied test comparison. Report the initial and enhanced results on the same flights, with final validation scores and error and limitation analysis. | Test evaluation, final evaluation, and evaluation and enhancement reports |
 
 For model selection use validation mean NASA score, then RMSE as a tie-break, with MAE, late rate and per-engine results shown beside it. Compare each candidate against both references, including when neither is beaten. Report a decision-outcome table for early removal, planned removal and simulated failure. In the booking-alert confusion matrix, compare predictions and observed RUL against the same scenario threshold. State that the reference action is defined by this rule. Team business KPI thresholds beyond the scenario check remain proposals.
@@ -93,4 +93,10 @@ python scripts/run_task8_baselines.py
 | Mean training RUL | 21.89 | 25.48 | 11.87 | 49.0% |
 | Age-based | 7.43 | 8.38 | 1.07 | 20.7% |
 
-The exported fitted references are 41.83 cycles for constant RUL and 84.67 cycles for the flight-weighted lifetime. The age rule is the stronger benchmark for the next comparison. [Baseline evidence](../reports/results/task8/baseline-validation.csv)
+The exported fitted references are 41.83 cycles for constant RUL and 84.67 cycles for the flight-weighted lifetime. The age rule also achieved the lowest RMSE among the five forecasts evaluated on this validation split. [Baseline evidence](../reports/results/task8/baseline-validation.csv) · [Validation comparison](11-task9-validation-analysis.md)
+
+The design was executed in the [Task 8 implementation](10-task8-implementation.md) and [Task 9 evaluation](13-task9-evaluation-and-enhancement.md), following the lecturer's ChatGPT and Claude handouts on CRISP-DM Modeling and Evaluation.
+
+## AI-use declaration
+
+GR05 used OpenAI Codex to assist with integrating and revising this design. Denzel's source materials include his disclosed Claude assistance. The team is responsible for reviewing the design choices and submitted wording. [AI assistance log](ai-use-log.md)

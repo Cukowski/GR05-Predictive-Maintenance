@@ -11,22 +11,7 @@ sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "denzel-task7/06_code"))
 from baselines import AgeBaseline, MeanBaseline
 from rul_metrics import late_rate, mae, nasa_score, rmse
-from src.preprocessing import sha256
-
-
-def load_split(prepared, split, manifest):
-    """Use the verified row and label exports without loading test labels."""
-    hashes = {item["file"]: item["sha256"] for item in manifest["artifacts"]}
-    paths = [prepared / f"{kind}_{split}.csv" for kind in ("rows", "y")]
-    for path in paths:
-        if not path.is_file() or sha256(path) != hashes[path.name]:
-            raise ValueError(f"Missing or changed Task 4 export: {path}")
-    rows, labels = map(pd.read_csv, paths)
-    if len(rows) != len(labels) or len(rows) != manifest["matrix_shapes"][split][0]:
-        raise ValueError(f"Misaligned {split} exports")
-    if not rows.split.eq(split).all() or rows.duplicated(["dataset", "unit", "cycle"]).any():
-        raise ValueError(f"Invalid row keys or split designation in {split}")
-    return rows, labels.RUL
+from src.rul_modeling import assert_disjoint_groups, load_split
 
 
 def run_baselines():
@@ -39,8 +24,7 @@ def run_baselines():
     validation, y_validation = load_split(prepared, "validation", manifest)
     train_groups = set(train.conservative_group)
     validation_groups = set(validation.conservative_group)
-    if train_groups & validation_groups:
-        raise ValueError("A conservative engine group occurs in both splits")
+    assert_disjoint_groups(train, validation)
 
     results = []
     for model, name, reference in [

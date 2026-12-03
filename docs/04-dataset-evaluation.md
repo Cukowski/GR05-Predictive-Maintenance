@@ -1,6 +1,6 @@
 # N-CMAPSS Dataset Proposal — For Professor Review
 
-> **Historical proposal:** The lecturer has since approved the topic and dataset. The proposal below is retained as context; its questions reflect the proposal stage. See the current [Business Case Report](02-business-case.md) and [Data Inventory & Access Report](03-data-inventory-access.md) for Task 2 progress. Local access and descriptive feasibility have since been verified; see the current inventory and Task 3–5 reports.
+> **October 2026 proposal.** The lecturer subsequently approved the topic and dataset. The project verified access to DS01 and DS02 and completed the initial modeling and evaluation. [Business case](02-business-case.md) · [Data inventory](03-data-inventory-access.md) · [Model evaluation](13-task9-evaluation-and-enhancement.md)
 
 **GR05 · Manufacturing / Maintenance · 15 October 2026**  
 **Students:** Selçuk Ata Aksoy and Denzel Gregory Pragassa
@@ -37,4 +37,6 @@ The dataset contains simulated engine-degradation trajectories driven by real fl
 2. Is RUL regression with baseline comparisons sufficient as a semester-project core scope?
 3. Are there additional grading, report, or presentation requirements?
 
-**Current status:** research proposal only; data parsing, experiments and model results have not been completed.
+## AI-use declaration
+
+GR05 used OpenAI Codex to assist with the updated links and project context in this archived proposal. [AI assistance log](ai-use-log.md)

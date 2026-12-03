@@ -1,0 +1,25 @@
+{
+  "seed": 0,
+  "alert_horizon_cycles": 12,
+  "critical_rul_cycles": 20,
+  "policy": {
+    "planned_shop_visit_musd": 2.0,
+    "unscheduled_premium": 0.4,
+    "disruption_per_failure_musd": 0.25,
+    "lead_time_cycles": 5,
+    "max_buffer_cycles": 40
+  },
+  "models": [
+    {"id": "mean_rul", "family": "mean_rul", "stage": "initial", "method": "mean", "features": "none", "parameters": {}},
+    {"id": "age_based", "family": "age_based", "stage": "initial", "method": "age", "features": "cycle", "parameters": {}},
+    {"id": "linear_20", "family": "linear_20", "stage": "initial", "method": "linear", "features": "starting", "parameters": {"fit_intercept": true}},
+    {"id": "forest_20", "family": "forest_20", "stage": "initial", "method": "forest", "features": "starting", "parameters": {"n_estimators": 200, "min_samples_leaf": 3, "max_features": 0.5}},
+    {"id": "ridge_20_a1", "family": "ridge_20", "stage": "enhancement", "method": "ridge", "features": "starting", "parameters": {"alpha": 1.0}},
+    {"id": "ridge_20_a10", "family": "ridge_20", "stage": "enhancement", "method": "ridge", "features": "starting", "parameters": {"alpha": 10.0}},
+    {"id": "forest_50", "family": "forest_50", "stage": "enhancement", "method": "forest", "features": "expanded", "parameters": {"n_estimators": 200, "min_samples_leaf": 3, "max_features": 0.5}},
+    {"id": "boost_20", "family": "boost_20", "stage": "enhancement", "method": "boost", "features": "starting", "parameters": {"max_iter": 120, "max_leaf_nodes": 15, "learning_rate": 0.05, "min_samples_leaf": 12}},
+    {"id": "boost_q30_20", "family": "boost_q30_20", "stage": "enhancement", "method": "boost", "features": "starting", "parameters": {"loss": "quantile", "quantile": 0.3, "max_iter": 120, "max_leaf_nodes": 15, "learning_rate": 0.05, "min_samples_leaf": 12}},
+    {"id": "lifetime_ridge_a10", "family": "lifetime_ridge", "stage": "enhancement", "method": "lifetime_ridge", "features": "starting", "parameters": {"alpha": 10.0}},
+    {"id": "lifetime_ridge_a100", "family": "lifetime_ridge", "stage": "enhancement", "method": "lifetime_ridge", "features": "starting", "parameters": {"alpha": 100.0}}
+  ]
+}

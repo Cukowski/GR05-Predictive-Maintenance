@@ -1,75 +1,47 @@
-# Tasks 1–5 — Progress audit for 12 November 2026
+# Tasks 1–9 — Project evidence and progress audit
 
-**Audit date:** 11 November 2026<br>
-**Progress/preparation:** Thursday **12 November**<br>
-**Milestone presentation:** Thursday **19 November, 12:23–12:41**<br>
-**Final presentation:** Thursday **21 January 2027**, per the same overview.
+**Evidence through 3 December 2026.** The 12 November progress session and 19 November milestone preceded model fitting. Tasks 8 and 9 now have development scores, a frozen test comparison and a planning simulation. The lecturer's overview schedules the final presentation for **21 January 2027**.
 
-## Readiness conclusion
+This map follows Project Tasks V9.0, pp. 1–3, and the lecturer-supplied ChatGPT and Claude handouts on CRISP-DM Modeling and Evaluation. The next phase is business-impact synthesis and final presentation preparation.
 
-The Task 1–5 **technical deliverables and explanation material are available for the progress session**. This is not a claim of 100% human understanding, supervisor sign-off, independent source authenticity, or deployment. Working roles need team confirmation. The two seven-minute segments and the handoff are ready for rehearsal. Model training/evaluation is later work; missing RUL model scores are not a gap in Tasks 1–5.
+| Requirement | Evidence | What it covers |
+| --- | --- | --- |
+| Introduction | [Team, domain, glossary and source register](../docs/glossary.md) | Project terms and source limits documented. |
+| Task 1 | [Project definition](../docs/01-project-definition.md) | Scope, working roles, success criteria and milestones. |
+| Task 2 · Business | [Business case](../docs/02-business-case.md) | Booking decision, stakeholder needs and scenario outcomes. |
+| Task 2 · Data | [Data inventory and access](../docs/03-data-inventory-access.md) | Local files identified by size and SHA-256. |
+| Task 3 | [Data understanding](../notebooks/01-data-understanding.ipynb) | Executed feature descriptions, distributions and quality checks. |
+| Task 4 | [Data preparation](../docs/06-data-preparation.md) | Versioned flight data, feature pipeline and conservative split. |
+| Task 5 | [Descriptive analysis](../docs/07-task5-descriptive-analysis.md) | Training signals and retrospective flight groups. |
+| Task 6 | [Milestone presentation](../presentations/milestone/GR05-milestone.pptx) | Editable deck and speaker notes from 19 November. |
+| Task 7 | [Solution design](../docs/09-task7-solution-design.md) | Model choices, system diagram, metrics and experimental plan. |
+| Task 8 | [Model implementation](../docs/10-task8-implementation.md) | Two baselines and two initial regressors fitted, with reproduction instructions. |
+| Task 9 | [Validation and enhancement](../docs/11-task9-validation-analysis.md) | Eleven settings assessed using grouped training folds and fixed validation. |
+| Task 9 | [Held-out test and business evaluation](../docs/13-task9-evaluation-and-enhancement.md) | Five frozen comparators, error analysis and simulated booking outcomes. |
 
-Source of requirements: Supplied Project Tasks V6.0, dated 9 November, pp. 1–2 (internal header V12.0); lecturer Semester Overview and IA Overview slide 9.
+## What the evidence shows
 
-| Requirement | Coverage | Evidence | Status / explicit limit |
-| --- | --- | --- | --- |
-| Introduction | Team/domain, glossary, source register and initial business understanding | [docs/glossary.md](../docs/glossary.md) | Available; source/independence limits recorded |
-| Task 1 | Problem, scope, objectives, stakeholders/working roles, success criteria and roadmap | [docs/01-project-definition.md](../docs/01-project-definition.md) | Available; working role allocation needs team confirmation |
-| Task 2 / business | Value proposition, stakeholder impact, KPIs and illustrative maintenance scenario | [docs/02-business-case.md](../docs/02-business-case.md) | Report prepared; no actual costs/savings or human approval fabricated |
-| Task 2 / data | Sources, formats, access, exact local volume and constraints | [docs/03-data-inventory-access.md](../docs/03-data-inventory-access.md) | Current public metadata checked; original download-version match unproven |
-| Task 3 | Executed exploration, full feature/scale descriptions, distributions and six quality dimensions | [notebooks/01-data-understanding.ipynb](../notebooks/01-data-understanding.ipynb) | Executed; source definition refreshed |
-| Task 4 | Cleaning/transformation, feature engineering, integration and model-ready matrices | [notebooks/02-preprocessing.ipynb](../notebooks/02-preprocessing.ipynb) | Executed; local version/checksums verified by checker |
-| Task 4 / versions | Raw/prepared comparison, source/code/config identity, fitted preprocessing and local artifacts | [reports/results/task4/manifest.json](../reports/results/task4/manifest.json) | Available locally; large files remain ignored |
-| Task 5 / analysis | Descriptive statistics, patterns, hypothesis assessment and retrospective grouping | [notebooks/03-descriptive-analysis.ipynb](../notebooks/03-descriptive-analysis.ipynb) | Executed; descriptive assessment, not formal independent-subject tests |
-| Task 5 / communication | Descriptive report, dashboard, key insights and storytelling slide | [docs/07-task5-descriptive-analysis.md](../docs/07-task5-descriptive-analysis.md) | The T48 story is on slides 10–11 of the milestone deck |
-| Task 6 preparation | Timed slides, visual timeline, one algorithm per presenter and speaker scripts | [presentations/milestone/GR05-milestone.pptx](../presentations/milestone/GR05-milestone.pptx) | 19 November, 12:23–12:41. Seven minutes each plus four minutes for Q&A. |
+- DS01 and DS02 contain 14,159,058 raw readings, 1,542 completed-flight rows and 19 dataset-scoped histories. Version `task4-v1-f8ab427897d5` assigns 574 flights to training, 343 to validation, 543 to test and 82 to quarantine.
+- Task 5 found T48–RUL correlations between -0.540 and -0.299 in seven training histories. Operating conditions and repeated observations limit interpretation. [Descriptive evidence](07-task5-descriptive-analysis.md)
+- The age baseline scored **8.38 cycles RMSE** on fixed validation. The selected enhancement scored **10.56 cycles RMSE** on the held-out test. Its frozen booking policy recorded **5 simulated failures in 7 histories**. [Test metrics and error analysis](12-task9-test-evaluation.md)
+- The planning results use hypothetical costs and lead times. Operational maintenance records and an independent fleet would be needed to estimate actual safety and cost outcomes. [Business case](02-business-case.md)
 
-## Actual reproducible results
+## Reproduce and verify
 
-- 14,159,058 raw readings, 1,542 completed-flight rows, 19 dataset-scoped histories. These are not proven independent engines across subsets.
-- Current prepared version: **`task4-v1-f8ab427897d5`**; 574 train / 343 validation / 543 test / 82 quarantined flights.
-- 45 numeric candidates → 50 finite matrix columns; a 20-column simpler selection is also provided.
-- No NaN/inf in the Task 3 scan and no raw predictor values needed removal in the actual Task 4 run. The 57 engineered first-flight gaps are handled with training-only medians/indicators.
-- T48–RUL r ranges from -0.540 to -0.299 across seven training histories; median paired late−early T48 contrast is 13.62 K. These are descriptive, not causal or prediction-performance claims.
-- Current source metadata: Kaggle reports v1 / U.S. Government Works, while the paper says dataset CC0 1.0. Local source sizes/hashes are recorded; an original download-version match and upstream reference checksum remain unproven.
-
-## Verification
-
-Last automated check: 2026-12-03T10:07:01.052243+01:00; status passed. See [machine-readable results](../reports/results/progress_check.json).
-
-The checker validates notebook execution/error state, CSV row/count reconciliation, current code/config fingerprints, source hashes, split separation, saved artifact hashes, matrix/target/metadata alignment, training-only fitted parameters, report/website links and presentation dates. With `--raw-hashes`, both complete raw files are SHA-256 checked. `--skip-local-data` exists for fresh clones and explicitly skips the ignored files; it is not an equivalent full local validation.
-
-## Rebuild and check everything
+Use the local Task 4 version for model reproduction and the same environment recorded in the [frozen selection](../reports/results/task9/selection.json).
 
 ```bash
-source .venv/bin/activate
-python -m pip install -r requirements-presentation.txt
-python scripts/run_notebooks.py --tasks 3 4 5
-python scripts/build_reports.py --presentation
-python -m unittest discover -s tests -v
+python scripts/run_task8_task9.py develop
+python scripts/run_task8_task9.py evaluate
+python scripts/build_task9_figures.py
 python scripts/check_project.py --raw-hashes --write-report
-# Refresh the progress page to include the recorded check result:
 python scripts/build_progress_report.py
 ```
 
-The raw files must already be present as described in [data/README.md](../data/README.md). The full notebook run processes approximately 5 GB and requires a local Jupyter kernel. Use `python scripts/prepare_data.py` for preparation alone. Report builders read exported evidence, rather than inventing results or requiring a new raw download.
+The development step recreates the saved models and selection. The evaluation step verifies the locked configuration and bundle before using test labels. The project checker also verifies the saved model scores against recorded predictions. Use `--skip-local-data` to review tracked evidence from a clone without the local HDF5 and processed files. [Setup and source provenance](../data/README.md)
 
-## What to show on 12 November (five-minute progress route)
+Last automated check at 2026-12-03T10:53:48.645782+01:00 with status **passed**. See the [machine-readable results](../reports/results/progress_check.json).
 
-1. Open [progress.html](../progress.html), then give the one-sentence research question.
-2. Explain reading → flight → history, RUL and the end-of-flight prediction point.
-3. Show one raw/processed comparison and the 574/343/543/82 split. Explain why related histories cannot leak across splits.
-4. Open [the Task 5 dashboard](../analysis.html): show T48 associations and the retrospective stage comparison; explain the operating-context/independence limits.
-5. Refer to the [19 November milestone deck](../presentations/milestone/GR05-milestone.pptx) for the algorithm overviews and next steps.
+## AI-use declaration
 
-Raw and prepared files are both available locally; they are not website downloads. Do not rerun raw scans live. An [15-slide offline PDF](../presentations/milestone/GR05-milestone-short-route.pdf) and [speaker/readiness notes](../presentations/milestone/readiness-guide.md) support a software-independent fallback.
-
-## Remaining items that cannot be completed by assertion
-
-- **Team confirmation:** working roles, individual contributions and review of the final narrative.
-- **Understanding/rehearsal:** both students can explain their code/charts and AI assistance; a script cannot certify that.
-- **Source limitations:** original download receipt/version match, upstream reference checksum and cross-subset physical independence are not established.
-- **Scope:** no RUL predictor trained, no MAE/RMSE measured, no savings or operational aviation validity demonstrated.
-- **Hosting:** current website source is regenerated/checked locally. External GitHub Pages publication is separate and has not been performed by this audit.
-
-These are recorded review/actions or honest study limits, not hidden unfinished computation. No approval or empirical result is fabricated to make a checklist look complete.
+GR05 used OpenAI Codex to assist with updating this audit and generating the evidence page. The audit links to versioned outputs and the accompanying reports. The team is responsible for reviewing the project interpretation and submitted wording. [AI assistance log](ai-use-log.md)

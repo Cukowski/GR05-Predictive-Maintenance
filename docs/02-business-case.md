@@ -2,7 +2,7 @@
 
 **GR05 · Industrial Analytics · WS 2026/27**<br>
 **Team:** Selçuk Ata Aksoy and Denzel Gregory Pragassa<br>
-**Updated:** 3 December 2026 · decision rule and baseline comparison added after the milestone.<br>
+**Updated:** 3 December 2026 · decision rule, model comparison and planning scenario.<br>
 **Scope:** Offline student research; topic/dataset approved as reported by the team. No externally deployed system or measured economic outcome is claimed.
 
 ## Business problem and theoretical context
@@ -35,12 +35,12 @@ The toy-fleet demonstrations illustrate this trade-off. In two runs, the booking
 
 | KPI / check | Meaning | Evidence stage |
 |---|---|---|
-| MAE in flight cycles | Average absolute prediction error | Later model evaluation |
-| RMSE in flight cycles | Greater emphasis on large cycle errors | Later model evaluation |
-| Baseline-relative difference | Does a regressor improve on the constant mean and age-based references? | References measured on fixed validation |
-| Per-engine errors and macro averages | Prevent repeated flights from masking engine differences | Later evaluation |
-| Mean NASA score and late-prediction rate | Compare the magnitude and frequency of optimistic RUL errors | Baseline scores recorded |
-| Simulated maintenance outcomes | Count failures, wasted life and hypothetical cost per flight | Compare policies after validation |
+| MAE in flight cycles | Average absolute prediction error | Reported on validation and test |
+| RMSE in flight cycles | Greater emphasis on large cycle errors | Reported on validation and test |
+| Baseline-relative difference | Does a regressor improve on the constant mean and age-based references? | All five models compared on the same splits |
+| Per-engine errors and macro averages | Give each history a visible contribution to evaluation | Reported on validation and test |
+| Mean NASA score and late-prediction rate | Compare the magnitude and frequency of optimistic RUL errors | Reported on validation and test |
+| Simulated maintenance outcomes | Count failures, wasted life and hypothetical cost per flight | Triggers selected on validation and evaluated on test |
 | Split and preprocessing integrity | No related engine across active splits; training-only learned transforms | Implemented and tested |
 | Reproducibility and traceability | Raw identity, versioned features, executed outputs, source limits | Implemented and documented |
 
@@ -56,16 +56,22 @@ At the selected flight-end prediction point, valid current/earlier sensor and op
 
 Task 5 uses 574 training flights, seven source histories but six conservative engine groups. T48–RUL correlation is negative in all seven source histories (−0.540 to −0.299). Paired late-minus-early engine-median T48 differs by +13.62 K median. This motivates temperature/context features for later evaluation; it does not prove wear causality, forecast accuracy or savings. Validation was already seen during review; its fixed descriptive check is not blinded confirmation.
 
+On fixed validation, the age baseline had the lowest RMSE at 8.38 cycles. Lifetime Ridge was selected as the sensor-model enhancement and had the lowest held-out RMSE at 10.56 cycles. In the five-cycle-lead-time scenario, its booking rule still produced five simulated failures across the seven test histories. Linear regression produced zero simulated failures and 22.6% lower hypothetical cost per flight than the 62-cycle fixed schedule. These results depend on that fleet, the frozen booking rules and the assumed costs. The two toy-fleet demonstrations above are separate experiments. [Validation analysis](11-task9-validation-analysis.md) · [Held-out planning scenario](12-task9-test-evaluation.md#4-evaluate-the-offline-planning-scenario)
+
 ## Boundaries, risks and next work
 
 - Operating profiles are realistic; degradation and sensor responses are simulated.
 - Few independent groups and changing operating regimes limit generalization.
 - Phase mixing, source indicators and repeated flights may create misleading associations.
-- Current Kaggle metadata and its different license label are recorded in the inventory; the exact original download-version match is unproven.
+- The inventory records Kaggle’s 11 November metadata snapshot and the unresolved original download version.
 - The team must review the narrative and be able to explain individual contributions, including AI assistance.
 
-Next, run linear regression and random forest on the same validation split as the two benchmarks. Assess the estimated remaining life and the consequences of acting on it. [Task 7 design](09-task7-solution-design.md) · [Baseline scores](../reports/results/task8/baseline-validation.csv)
+For the final business discussion, report forecast error and simulated booking outcomes side by side. Use independent histories to assess changes to the booking rule or model after this test. [Task 9 final assessment](13-task9-evaluation-and-enhancement.md)
 
 ## Sources
 
-[Task 2 inventory](03-data-inventory-access.md), [Task 5 evidence](07-task5-descriptive-analysis.md), [source metadata](../reports/results/source_metadata.json), and [Arias Chao et al. (2021)](https://doi.org/10.3390/data6010005). Course requirements: supplied Project Tasks V6.0 pp. 1–2; dates: lecturer overview slide 9. [AI assistance disclosure](ai-use-log.md).
+Course requirements come from Project Tasks V6.0, pp. 1–2, and the lecturer’s overview slide 9. [Data inventory](03-data-inventory-access.md) · [Task 5 evidence](07-task5-descriptive-analysis.md) · [Arias Chao et al. (2021)](https://doi.org/10.3390/data6010005)
+
+## AI-use declaration
+
+GR05 used OpenAI Codex to assist with this report and its evaluation summary. The project team is responsible for reviewing the interpretation and wording. [AI assistance log](ai-use-log.md)

@@ -1,97 +1,170 @@
-"""Build a V6 Task 1–5 progress audit and concise website entry point."""
+"""Generate the Tasks 1–9 progress audit and project evidence page."""
+
+import csv
+import html
+import json
 from pathlib import Path
-import json,html
-ROOT=Path(__file__).resolve().parents[1]
-meta=json.loads((ROOT/'reports/results/task4/manifest.json').read_text())
-insight=json.loads((ROOT/'reports/results/task5/training_insights.json').read_text())
-checkpath=ROOT/'reports/results/progress_check.json'
-check=json.loads(checkpath.read_text()) if checkpath.exists() else None
-rows=[
- ('Introduction','Team/domain, glossary, source register and initial business understanding','docs/glossary.md','Available; source/independence limits recorded'),
- ('Task 1','Problem, scope, objectives, stakeholders/working roles, success criteria and roadmap','docs/01-project-definition.md','Available; working role allocation needs team confirmation'),
- ('Task 2 / business','Value proposition, stakeholder impact, KPIs and illustrative maintenance scenario','docs/02-business-case.md','Report prepared; no actual costs/savings or human approval fabricated'),
- ('Task 2 / data','Sources, formats, access, exact local volume and constraints','docs/03-data-inventory-access.md','Current public metadata checked; original download-version match unproven'),
- ('Task 3','Executed exploration, full feature/scale descriptions, distributions and six quality dimensions','notebooks/01-data-understanding.ipynb','Executed; source definition refreshed'),
- ('Task 4','Cleaning/transformation, feature engineering, integration and model-ready matrices','notebooks/02-preprocessing.ipynb','Executed; local version/checksums verified by checker'),
- ('Task 4 / versions','Raw/prepared comparison, source/code/config identity, fitted preprocessing and local artifacts','reports/results/task4/manifest.json','Available locally; large files remain ignored'),
- ('Task 5 / analysis','Descriptive statistics, patterns, hypothesis assessment and retrospective grouping','notebooks/03-descriptive-analysis.ipynb','Executed; descriptive assessment, not formal independent-subject tests'),
- ('Task 5 / communication','Descriptive report, dashboard, key insights and storytelling slide','docs/07-task5-descriptive-analysis.md','The T48 story is on slides 10–11 of the milestone deck'),
- ('Task 6 preparation','Timed slides, visual timeline, one algorithm per presenter and speaker scripts','presentations/milestone/GR05-milestone.pptx','19 November, 12:23–12:41. Seven minutes each plus four minutes for Q&A.'),
+
+ROOT = Path(__file__).resolve().parents[1]
+RESULTS = ROOT / 'reports/results'
+meta = json.loads((RESULTS / 'task4/manifest.json').read_text())
+insight = json.loads((RESULTS / 'task5/training_insights.json').read_text())
+selection = json.loads((RESULTS / 'task9/selection.json').read_text())
+check_path = RESULTS / 'progress_check.json'
+check = json.loads(check_path.read_text()) if check_path.exists() else None
+with (RESULTS / 'task8/baseline-validation.csv').open() as file:
+    age = next(row for row in csv.DictReader(file) if row['model'] == 'age_based')
+with (RESULTS / 'task9/test-metrics.csv').open() as file:
+    enhanced = next(row for row in csv.DictReader(file)
+                    if row['model'] == selection['selection']['best_enhancement'])
+with (RESULTS / 'task9/test-policy.csv').open() as file:
+    policy = next(row for row in csv.DictReader(file) if row['model'] == enhanced['model'])
+age_rmse = f"{float(age['rmse_cycles']):.2f}"
+test_rmse = f"{float(enhanced['rmse_cycles']):.2f}"
+test_flights = int(enhanced['flights'])
+
+rows = [
+    ('Introduction', 'Team, domain, glossary and source register',
+     'docs/glossary.md', 'Project terms and source limits documented.'),
+    ('Task 1', 'Project definition',
+     'docs/01-project-definition.md', 'Scope, working roles, success criteria and milestones.'),
+    ('Task 2 · Business', 'Business case',
+     'docs/02-business-case.md', 'Booking decision, stakeholder needs and scenario outcomes.'),
+    ('Task 2 · Data', 'Data inventory and access',
+     'docs/03-data-inventory-access.md', 'Local files identified by size and SHA-256.'),
+    ('Task 3', 'Data understanding',
+     'notebooks/01-data-understanding.ipynb', 'Executed feature descriptions, distributions and quality checks.'),
+    ('Task 4', 'Data preparation',
+     'docs/06-data-preparation.md', 'Versioned flight data, feature pipeline and conservative split.'),
+    ('Task 5', 'Descriptive analysis',
+     'docs/07-task5-descriptive-analysis.md', 'Training signals and retrospective flight groups.'),
+    ('Task 6', 'Milestone presentation',
+     'presentations/milestone/GR05-milestone.pptx', 'Editable deck and speaker notes from 19 November.'),
+    ('Task 7', 'Solution design',
+     'docs/09-task7-solution-design.md', 'Model choices, system diagram, metrics and experimental plan.'),
+    ('Task 8', 'Model implementation',
+     'docs/10-task8-implementation.md', 'Two baselines and two initial regressors fitted, with reproduction instructions.'),
+    ('Task 9', 'Validation and enhancement',
+     'docs/11-task9-validation-analysis.md', 'Eleven settings assessed using grouped training folds and fixed validation.'),
+    ('Task 9', 'Held-out test and business evaluation',
+     'docs/13-task9-evaluation-and-enhancement.md', 'Five frozen comparators, error analysis and simulated booking outcomes.'),
 ]
+table = '\n'.join(
+    f'| {task} | [{name}](../{path}) | {coverage} |' for task, name, path, coverage in rows
+)
+verification = (
+    f"Last automated check at {check['checked_at']} with status **{check['status']}**. "
+    "See the [machine-readable results](../reports/results/progress_check.json)."
+    if check else "Run `python scripts/check_project.py --raw-hashes --write-report` to record local verification."
+)
 
-def mt(headers,rows):return '\n'.join(['| '+' | '.join(headers)+' |','| '+' | '.join(['---']*len(headers))+' |',*['| '+' | '.join(map(str,r))+' |' for r in rows]])
-source='Supplied Project Tasks V6.0, dated 9 November, pp. 1–2 (internal header V12.0); lecturer Semester Overview and IA Overview slide 9.'
-verification=f"Last automated check: {check['checked_at']}; status {check['status']}. See [machine-readable results](../reports/results/progress_check.json)." if check else 'Run `python scripts/check_project.py --raw-hashes --write-report` to record the current automated verification.'
-report=f'''# Tasks 1–5 — Progress audit for 12 November 2026
+report = f'''# Tasks 1–9 — Project evidence and progress audit
 
-**Audit date:** 11 November 2026<br>
-**Progress/preparation:** Thursday **12 November**<br>
-**Milestone presentation:** Thursday **19 November, 12:23–12:41**<br>
-**Final presentation:** Thursday **21 January 2027**, per the same overview.
+**Evidence through 3 December 2026.** The 12 November progress session and 19 November milestone preceded model fitting. Tasks 8 and 9 now have development scores, a frozen test comparison and a planning simulation. The lecturer's overview schedules the final presentation for **21 January 2027**.
 
-## Readiness conclusion
+This map follows Project Tasks V9.0, pp. 1–3, and the lecturer-supplied ChatGPT and Claude handouts on CRISP-DM Modeling and Evaluation. The next phase is business-impact synthesis and final presentation preparation.
 
-The Task 1–5 **technical deliverables and explanation material are available for the progress session**. This is not a claim of 100% human understanding, supervisor sign-off, independent source authenticity, or deployment. Working roles need team confirmation. The two seven-minute segments and the handoff are ready for rehearsal. Model training/evaluation is later work; missing RUL model scores are not a gap in Tasks 1–5.
+| Requirement | Evidence | What it covers |
+| --- | --- | --- |
+{table}
 
-Source of requirements: {source}
+## What the evidence shows
 
-{mt(['Requirement','Coverage','Evidence','Status / explicit limit'],[[a,b,f'[{c}](../{c})',d] for a,b,c,d in rows])}
+- DS01 and DS02 contain {meta['raw_readings']:,} raw readings, {meta['processed_flights']:,} completed-flight rows and {meta['engine_histories']} dataset-scoped histories. Version `{meta['version_id']}` assigns {meta['matrix_shapes']['train'][0]} flights to training, {meta['matrix_shapes']['validation'][0]} to validation, {meta['matrix_shapes']['test'][0]} to test and {meta['quarantined_flights']} to quarantine.
+- Task 5 found T48–RUL correlations between {insight['t48_r_min']:.3f} and {insight['t48_r_max']:.3f} in seven training histories. Operating conditions and repeated observations limit interpretation. [Descriptive evidence](07-task5-descriptive-analysis.md)
+- The age baseline scored **{age_rmse} cycles RMSE** on fixed validation. The selected enhancement scored **{test_rmse} cycles RMSE** on the held-out test. Its frozen booking policy recorded **{policy['failures_in_service']} simulated failures in {policy['engines']} histories**. [Test metrics and error analysis](12-task9-test-evaluation.md)
+- The planning results use hypothetical costs and lead times. Operational maintenance records and an independent fleet would be needed to estimate actual safety and cost outcomes. [Business case](02-business-case.md)
 
-## Actual reproducible results
+## Reproduce and verify
 
-- 14,159,058 raw readings, 1,542 completed-flight rows, 19 dataset-scoped histories. These are not proven independent engines across subsets.
-- Current prepared version: **`{meta['version_id']}`**; 574 train / 343 validation / 543 test / 82 quarantined flights.
-- 45 numeric candidates → 50 finite matrix columns; a 20-column simpler selection is also provided.
-- No NaN/inf in the Task 3 scan and no raw predictor values needed removal in the actual Task 4 run. The 57 engineered first-flight gaps are handled with training-only medians/indicators.
-- T48–RUL r ranges from {insight['t48_r_min']:.3f} to {insight['t48_r_max']:.3f} across seven training histories; median paired late−early T48 contrast is {insight['late_minus_early_T48_K_median']:.2f} K. These are descriptive, not causal or prediction-performance claims.
-- Current source metadata: Kaggle reports v1 / U.S. Government Works, while the paper says dataset CC0 1.0. Local source sizes/hashes are recorded; an original download-version match and upstream reference checksum remain unproven.
-
-## Verification
-
-{verification}
-
-The checker validates notebook execution/error state, CSV row/count reconciliation, current code/config fingerprints, source hashes, split separation, saved artifact hashes, matrix/target/metadata alignment, training-only fitted parameters, report/website links and presentation dates. With `--raw-hashes`, both complete raw files are SHA-256 checked. `--skip-local-data` exists for fresh clones and explicitly skips the ignored files; it is not an equivalent full local validation.
-
-## Rebuild and check everything
+Use the local Task 4 version for model reproduction and the same environment recorded in the [frozen selection](../reports/results/task9/selection.json).
 
 ```bash
-source .venv/bin/activate
-python -m pip install -r requirements-presentation.txt
-python scripts/run_notebooks.py --tasks 3 4 5
-python scripts/build_reports.py --presentation
-python -m unittest discover -s tests -v
+python scripts/run_task8_task9.py develop
+python scripts/run_task8_task9.py evaluate
+python scripts/build_task9_figures.py
 python scripts/check_project.py --raw-hashes --write-report
-# Refresh the progress page to include the recorded check result:
 python scripts/build_progress_report.py
 ```
 
-The raw files must already be present as described in [data/README.md](../data/README.md). The full notebook run processes approximately 5 GB and requires a local Jupyter kernel. Use `python scripts/prepare_data.py` for preparation alone. Report builders read exported evidence, rather than inventing results or requiring a new raw download.
+The development step recreates the saved models and selection. The evaluation step verifies the locked configuration and bundle before using test labels. The project checker also verifies the saved model scores against recorded predictions. Use `--skip-local-data` to review tracked evidence from a clone without the local HDF5 and processed files. [Setup and source provenance](../data/README.md)
 
-## What to show on 12 November (five-minute progress route)
+{verification}
 
-1. Open [progress.html](../progress.html), then give the one-sentence research question.
-2. Explain reading → flight → history, RUL and the end-of-flight prediction point.
-3. Show one raw/processed comparison and the 574/343/543/82 split. Explain why related histories cannot leak across splits.
-4. Open [the Task 5 dashboard](../analysis.html): show T48 associations and the retrospective stage comparison; explain the operating-context/independence limits.
-5. Refer to the [19 November milestone deck](../presentations/milestone/GR05-milestone.pptx) for the algorithm overviews and next steps.
+## AI-use declaration
 
-Raw and prepared files are both available locally; they are not website downloads. Do not rerun raw scans live. An [15-slide offline PDF](../presentations/milestone/GR05-milestone-short-route.pdf) and [speaker/readiness notes](../presentations/milestone/readiness-guide.md) support a software-independent fallback.
-
-## Remaining items that cannot be completed by assertion
-
-- **Team confirmation:** working roles, individual contributions and review of the final narrative.
-- **Understanding/rehearsal:** both students can explain their code/charts and AI assistance; a script cannot certify that.
-- **Source limitations:** original download receipt/version match, upstream reference checksum and cross-subset physical independence are not established.
-- **Scope:** no RUL predictor trained, no MAE/RMSE measured, no savings or operational aviation validity demonstrated.
-- **Hosting:** current website source is regenerated/checked locally. External GitHub Pages publication is separate and has not been performed by this audit.
-
-These are recorded review/actions or honest study limits, not hidden unfinished computation. No approval or empirical result is fabricated to make a checklist look complete.
+GR05 used OpenAI Codex to assist with updating this audit and generating the evidence page. The audit links to versioned outputs and the accompanying reports. The team is responsible for reviewing the project interpretation and submitted wording. [AI assistance log](ai-use-log.md)
 '''
-(ROOT/'docs/08-progress-audit.md').write_text(report)
-status='Automated checks recorded' if check else 'Verification command available'
-page='''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Progress, clearly — GR05</title><meta name="description" content="GR05 Tasks 1–5 progress, reproducible evidence and milestones: 12 November preparation, 19 November presentation."><link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/findings.css"></head><body><a class="skip-link" href="#main">Skip to content</a><header class="site-header wrap"><a class="wordmark" href="index.html">GR05<span class="wordmark-detail"> / PROJECT PROGRESS</span></a><nav aria-label="Main navigation"><a href="analysis.html">Analysis</a><a href="preparation.html">Preparation</a><a href="docs/08-progress-audit.md">Audit ↗</a></nav></header><main id="main"><section class="findings-hero wrap"><div><p class="eyebrow">TASKS 01–05 / PROGRESS SESSION</p><h1>Evidence.<br>Ready to <em>explain.</em></h1><p class="hero-description">12 November: progress.<br>19 November: milestone.</p><p class="hero-context">Definition, business case, data understanding, preparation and descriptive results. A clear record of what exists and what we still need to review together.</p><a class="button primary" href="docs/08-progress-audit.md">Read the task audit ↗</a></div><aside class="evidence-panel"><div class="evidence-label">PROGRESS SNAPSHOT <span>11 NOV 2026</span></div><span class="big-count">1–5</span><p>task deliverables available for review</p><div class="evidence-facts"><div><strong>3</strong><span>executed notebooks</span></div><div><strong>574</strong><span>training flights</span></div><div><strong>19 Nov</strong><span>milestone</span></div></div><p class="evidence-footnote">Technical checks do not certify team understanding or human approval. No predictive model scores or savings are claimed.</p></aside></section><nav class="chapter-nav" aria-label="Evidence sections"><div class="wrap"><a href="findings.html">Data understanding</a><a href="preparation.html">Preparation</a><a href="analysis.html">Descriptive findings</a><a href="presentations/milestone/readiness-guide.md">Rehearsal guide</a></div></nav><section class="section wrap"><div class="section-label"><span>THE REQUIREMENTS AND THE EVIDENCE</span><span>V6 · PAGES 1–2</span></div><div class="quality-grid">'''
-for a,b,c,d in rows:
- page+=f'<article><span class="quality-index">{html.escape(a)}</span><h3>{html.escape(b.split(",")[0])}</h3><p>{html.escape(d)}</p><a class="text-link" href="{html.escape(c)}">Open evidence ↗</a></article>'
-page+='</div></section><section class="quality-section"><div class="section wrap"><div class="section-heading"><h2>Not just files.<br>Checks you can repeat.</h2><p>'+status+'. Notebook execution, exact input identity, finite matrices, group separation and evidence links are checked locally.</p></div><p><code>python scripts/check_project.py --raw-hashes --write-report</code></p><p class="quality-footnote">Current public source labels are recorded. Original download-version matching and cross-subset independence remain limited. The team still needs to confirm roles and rehearse.</p></div></section><section class="section wrap"><div class="evidence-downloads"><div><p class="eyebrow">FOR THE MILESTONE ON 19 NOVEMBER</p><h3>Explain what we know.</h3><p>12:23–12:41. The milestone deck includes two seven-minute talks, four minutes of questions and an evidence appendix.</p></div><div class="download-links"><a href="presentations/milestone/GR05-milestone.pptx" download>PowerPoint with speaker scripts ↓</a><a href="presentations/milestone/GR05-milestone-short-route.pdf">15-slide talk PDF ↗</a><a href="presentations/milestone/readiness-guide.md">Rehearsal and Q&amp;A guide ↗</a><a href="docs/glossary.md">Plain-language glossary ↗</a><a href="docs/decisions.md">Decisions and limitations ↗</a></div></div></section></main><footer class="wrap site-footer"><a class="wordmark" href="index.html">GR05</a><p>Progress evidence · 11 November 2026</p><a href="index.html">Project overview ↗</a></footer></body></html>'
-(ROOT/'progress.html').write_text(page)
+(ROOT / 'docs/08-progress-audit.md').write_text(report)
+
+cards = '\n'.join(
+    f'<article><span class="quality-index">{html.escape(task)}</span><h3>{html.escape(name)}</h3>'
+    f'<p>{html.escape(coverage)}</p><a class="text-link" href="{html.escape(path)}">Open evidence ↗</a></article>'
+    for task, name, path, coverage in rows
+)
+page = f'''<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Project progress — GR05</title>
+  <meta name="description" content="GR05 Tasks 1–9, from the maintenance problem through the held-out model evaluation.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/findings.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header wrap">
+    <a class="wordmark" href="index.html">GR05<span class="wordmark-detail"> / PROJECT PROGRESS</span></a>
+    <nav aria-label="Main navigation"><a href="analysis.html">Analysis</a><a href="index.html#findings">Results</a><a href="docs/08-progress-audit.md">Audit ↗</a></nav>
+  </header>
+  <main id="main">
+    <section class="findings-hero wrap">
+      <div>
+        <p class="eyebrow">TASKS 1–9</p>
+        <h1>Project evidence.</h1>
+        <p class="hero-description">From the maintenance problem to the held-out evaluation.</p>
+        <p class="hero-context">Follow the requirements, notebooks, model settings and decision analysis for each stage.</p>
+        <a class="button primary" href="docs/08-progress-audit.md">Read the task audit ↗</a>
+      </div>
+      <aside class="evidence-panel">
+        <div class="evidence-label">MODEL EVALUATION <span>3 DEC 2026</span></div>
+        <span class="big-count">{test_flights}</span><p>held-out flights</p>
+        <div class="evidence-facts">
+          <div><strong>{age_rmse}</strong><span>age baseline validation RMSE</span></div>
+          <div><strong>{test_rmse}</strong><span>selected enhancement test RMSE</span></div>
+          <div><strong>{policy['failures_in_service']}/{policy['engines']}</strong><span>simulated booking failures</span></div>
+        </div>
+        <p class="evidence-footnote">Forecast errors are in cycles. Booking outcomes use simulated histories and hypothetical assumptions.</p>
+      </aside>
+    </section>
+    <nav class="chapter-nav" aria-label="Evidence sections">
+      <div class="wrap"><a href="findings.html">Data understanding</a><a href="preparation.html">Preparation</a><a href="analysis.html">Descriptive findings</a><a href="docs/13-task9-evaluation-and-enhancement.md">Evaluation</a></div>
+    </nav>
+    <section class="section wrap">
+      <div class="section-label"><span>THE REQUIREMENTS AND THE EVIDENCE</span><span>V9.0 · TASKS 1–9</span></div>
+      <div class="quality-grid">
+{cards}
+      </div>
+    </section>
+    <section class="quality-section">
+      <div class="section wrap">
+        <div class="section-heading"><h2>Reproducible checks.</h2><p>The checker verifies artifact hashes, engine splits, saved test predictions and report links.</p></div>
+        <p><code>python scripts/check_project.py --raw-hashes --write-report</code></p>
+        <p class="quality-footnote"><a href="reports/results/progress_check.json">View the verification record ↗</a></p>
+      </div>
+    </section>
+    <section class="section wrap">
+      <div class="evidence-downloads">
+        <div><p class="eyebrow">PRESENTATIONS</p><h3>Milestone and final.</h3><p>The milestone was on 19 November. The final presentation is scheduled for 21 January 2027.</p></div>
+        <div class="download-links"><a href="presentations/milestone/GR05-milestone.pptx" download>Milestone slides and speaker scripts ↓</a><a href="docs/13-task9-evaluation-and-enhancement.md">Evaluation for the final presentation ↗</a><a href="docs/ai-use-log.md">AI assistance disclosure ↗</a></div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap site-footer"><a class="wordmark" href="index.html">GR05</a><p>Evidence through 3 December 2026</p><a href="index.html">Project overview ↗</a></footer>
+</body>
+</html>
+'''
+(ROOT / 'progress.html').write_text(page)
 print('Generated docs/08-progress-audit.md and progress.html')

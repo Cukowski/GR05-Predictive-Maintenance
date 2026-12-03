@@ -1,0 +1,7 @@
+model,threshold_cycles,status,lead_time_cycles,cost_vs_fixed_pct,policy,engines,failures_in_service,failure_rate_%,mean_wasted_life_cycles,life_used_%,total_cost_musd,cost_per_cycle_kusd,histories_with_alert,median_warning_cycles
+fixed_schedule,62,fixed reference,5,0,2 Fixed interval (every 62 flights),7,1,14.28571429,16,79.37384899,15.05,34.9187935,,
+mean_rul,42,locked validation trigger,5,854.5957918,3 Predictive (trigger RUL<=42),7,0,0,71.57142857,7.73480663,14,333.3333333,7,79
+age_based,20,locked validation trigger,5,-3.136603479,3 Predictive (trigger RUL<=20),7,2,28.57142857,9.571428571,87.6611418,16.1,33.82352941,6,16
+linear_20,5,locked validation trigger,5,-22.6003412,3 Predictive (trigger RUL<=5),7,0,0,3.571428571,95.39594843,14,27.02702703,7,8
+forest_20,10,locked validation trigger,5,-1.658622203,3 Predictive (trigger RUL<=10),7,4,57.14285714,1.857142857,97.60589319,18.2,34.33962264,7,5
+lifetime_ridge_a100,5,locked validation trigger,5,3.042816779,3 Predictive (trigger RUL<=5),7,5,71.42857143,1.142857143,98.5267035,19.25,35.98130841,4,4

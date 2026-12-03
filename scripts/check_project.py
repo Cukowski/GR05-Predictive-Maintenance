@@ -1,4 +1,4 @@
-"""Repeatable Task 1–5 progress checks; never trains a predictive model.
+"""Verify project evidence without fitting models or selecting test results.
 
 Run python scripts/check_project.py --raw-hashes --write-report for a full local
 check. Without --raw-hashes, full raw-byte hashing is skipped explicitly.
@@ -108,6 +108,64 @@ def check_milestone():
             urls = {ref.get_object()['/A']['/URI'] for ref in page.get('/Annots', [])}
             assert urls == {url for _, url in slide.get('links', [])}, slide['title']
     return len(spec), len(live)
+
+
+def check_model_evidence(task4):
+    from run_task8_task9 import score_predictions
+
+    results = ROOT / 'reports/results'
+    folder = results / 'task9'
+    selection_file = folder / 'selection.json'
+    selection = json.loads(selection_file.read_text())
+    evaluation = json.loads((folder / 'test-evaluation.json').read_text())
+    protocol = selection['protocol']
+    assert protocol['prepared_version'] == evaluation['prepared_version'] == task4['version_id']
+    assert protocol['prepared_manifest_sha256'] == sha256(results / 'task4/manifest.json')
+    assert sha256(selection_file) == evaluation['selection_sha256']
+    for base, files in (
+        (ROOT, protocol['code_sha256']),
+        (results, selection['development_outputs']),
+        (folder, evaluation['outputs']),
+    ):
+        for name, digest in files.items():
+            assert sha256(base / name) == digest, name
+    artifact = selection['model_artifact']
+    bundle = ROOT / artifact['path']
+    if bundle.is_file():
+        assert sha256(bundle) == artifact['sha256']
+
+    counts = task4['matrix_shapes']
+    assert evaluation['test_flights'] == counts['test'][0]
+    train_groups = set(selection['training_groups'])
+    validation_groups = set(selection['validation_groups'])
+    assert train_groups.isdisjoint(validation_groups)
+    assert set(evaluation['test_groups']).isdisjoint(train_groups | validation_groups)
+    experiments = pd.read_csv(folder / 'experiment-log.csv')
+    assert experiments.model.tolist() == [spec['id'] for spec in protocol['settings']['models']]
+    assert evaluation['models'] == selection['test_models']
+    predictions = pd.read_csv(folder / 'test-predictions.csv')
+    assert predictions.split.eq('test').all()
+    assert set(predictions.model) == set(evaluation['models'])
+    assert not predictions.duplicated(['model', 'dataset', 'unit', 'cycle']).any()
+    critical_rul = protocol['settings']['critical_rul_cycles']
+    reproduced = []
+    for model, rows in predictions.groupby('model', sort=False):
+        assert len(rows) == evaluation['test_flights'], model
+        assert set(rows.conservative_group) == set(evaluation['test_groups']), model
+        reproduced.append(dict(model=model, split='test', **score_predictions(rows, critical_rul)))
+    pd.testing.assert_frame_equal(
+        pd.DataFrame(reproduced), pd.read_csv(folder / 'test-metrics.csv'),
+        atol=1e-8, rtol=1e-8,
+    )
+
+    reports = [
+        '10-task8-implementation.md', '11-task9-validation-analysis.md',
+        '12-task9-test-evaluation.md', '13-task9-evaluation-and-enhancement.md',
+    ]
+    for name in reports:
+        markdown = (ROOT / 'docs' / name).read_text()
+        assert markdown.rsplit('\n## ', 1)[-1].startswith('AI-use declaration\n'), name
+    return len(experiments), len(evaluation['models']), bundle.is_file()
 
 
 def main():
@@ -222,6 +280,11 @@ def main():
     record('Task 7 design and Task 8 baseline evidence', 'Four design deliverables; ' +
            ('verified baseline export structure and version' if args.skip_local_data else
             'both baseline scores reproduced on fixed validation'))
+    experiments, evaluated, bundle_verified = check_model_evidence(manifest)
+    record('Tasks 8–9 modeling and evaluation',
+           f'{experiments} settings; {evaluated} frozen test comparators; scores reproduced from saved predictions; '
+           'report declarations present; ' + ('local model hash verified' if bundle_verified else
+                                              'model hash recorded for local bundles'))
     full_slides, live_slides = check_milestone()
     forbidden=['Milestone: 12 Nov working date','Working presentation date: **12 November','presentation is tomorrow','P2 definition/unit requires source confirmation']
     for path in [ROOT/'README.md',ROOT/'presentations/milestone/readiness-guide.md',*(ROOT/'docs').glob('*.md'),*(ROOT).glob('*.html')]:
@@ -251,9 +314,11 @@ def main():
     report=dict(checked_at=datetime.now(ZoneInfo('Europe/Berlin')).isoformat(),status='passed',raw_hashes_checked=args.raw_hashes and not args.skip_local_data,
         local_data_checked=not args.skip_local_data,http_checked=args.http_check,checker_sha256=sha256(Path(__file__)),prepared_version=manifest['version_id'],results=results,notebooks=notebook_data,
         tasks_1_to_5='technical deliverables available for progress review',
-        human_actions=['Review Task 7 model roles and proposed business KPI targets',
-                       'Review the Tasks 8–9 error analysis and final presentation narrative'],
-        limitations=['Original local download-version match/upstream reference checksum not established','Cross-subset independence unresolved','Sensor-based regressor comparison and operational outcome measurement remain pending','Static website source checked locally; external deployment not performed'])
+        human_actions=['Review Tasks 8–9 model results, AI disclosures and the business interpretation before submission'],
+        limitations=['Original local download-version match/upstream reference checksum not established',
+                     'Cross-subset independence unresolved',
+                     'Seven supplied test groups and hypothetical planning costs limit generalization',
+                     'Static website source checked locally; external deployment not performed'])
     if args.write_report:
         dest=ROOT/'reports/results/progress_check.json';dest.write_text(json.dumps(report,indent=2)+'\n')
         print('Wrote',dest.relative_to(ROOT))

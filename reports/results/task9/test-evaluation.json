@@ -1,0 +1,28 @@
+{
+  "selection_sha256": "defd9965dd8e7a2a06fa4a23ae85acb1e21e824063ee3fb0520872eb89bcc8bf",
+  "prepared_version": "task4-v1-f8ab427897d5",
+  "models": [
+    "mean_rul",
+    "age_based",
+    "linear_20",
+    "forest_20",
+    "lifetime_ridge_a100"
+  ],
+  "test_groups": [
+    "unit:10",
+    "unit:11",
+    "unit:14",
+    "unit:15",
+    "unit:7",
+    "unit:8",
+    "unit:9"
+  ],
+  "test_flights": 543,
+  "outputs": {
+    "test-metrics.csv": "86d1a568350b702b5e2a81fb44415ff8eca1331ef549b5d65bd0e3e317904f39",
+    "test-predictions.csv": "4b0a3cad648672b45b7b14ddac79eb5310caad8a4735f349329eb2b23925a293",
+    "test-error-breakdown.csv": "b42f247b4e196906e742dd0f7a71340a7a6f22ca66f3fbf2d946bd3853ba1b04",
+    "test-alert-confusion.csv": "6683d3f8e5f290a2fb37ac72b86902ff04b0ee05ed0abc9c40d93bf7ae77e38b",
+    "test-policy.csv": "fa7dcf5b16fc6f78b1bcb86dfe99c1d7104540a057d6026f94c67d1c93171146"
+  }
+}

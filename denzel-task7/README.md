@@ -63,10 +63,10 @@ denzel-task7/
 4. **Sensors respond non-linearly to flight conditions and wear** → keep flight-condition features and include a non-linear model.
 5. **Accuracy is a business KPI.** In the toy sensitivity analysis, savings against the fixed interval changed sign between the 25% and 35% relative noise settings.
 
-## Task 8 handoff
+## Handoff to Tasks 8–9
 
-The [Task 7 design](../docs/09-task7-solution-design.md) records the current selection rule, fixed split, model roles and Task 9 experiments. The first [baseline validation scores](../reports/results/task8/baseline-validation.csv) use the local Task 4 data. Compare linear regression and random forest on that split before selecting enhancements.
+The integrated design records the model roles and fixed split. Tasks 8–9 used the local Task 4 data to compare the two baselines with linear regression, random forest and one frozen enhancement. The final report also separates the original toy-fleet examples from the held-out planning scenario. [Task 7 design](../docs/09-task7-solution-design.md) · [Task 8 implementation](../docs/10-task8-implementation.md) · [Task 9 evaluation](../docs/13-task9-evaluation-and-enhancement.md)
 
 ## Disclosure
 
-Parts of this branch (drafting, code, literature search) were prepared with AI assistance (Claude, Anthropic) and reviewed by Denzel. See the [team AI use log](../docs/ai-use-log.md).
+Parts of this branch (drafting, code, literature search) were prepared with AI assistance (Claude, Anthropic) and reviewed by Denzel. OpenAI Codex assisted with the later handoff update. [Team AI assistance log](../docs/ai-use-log.md)

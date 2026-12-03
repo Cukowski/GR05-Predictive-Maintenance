@@ -1,5 +1,7 @@
 # Deliverables checklist — Project Tasks (internal header V12.0) vs. what exists
 
+> **26 November working checklist.** The current repository audit covers the integrated work through Task 9. [Tasks 1–9 progress audit](../docs/08-progress-audit.md)
+
 > **Why this file exists:** We are at 2.0 and want 1.0. The fastest way there is to make sure **every listed deliverable exists, is easy to find, and visibly meets the wording of the task.** This table maps each deliverable to where it lives (main repo or this branch), its status, and the action needed.
 >
 > **Checked against the actual repository on 26 Nov 2026** (commit `9715584`). Legend: ✔ exists in repo · ◐ new or strengthened in this branch (needs team review) · ☐ still to do
@@ -71,7 +73,7 @@
 
 The [integrated Task 7 design](../docs/09-task7-solution-design.md) maps all four deliverables and records the current choices.
 
-## Task 8 / Task 9 — next
+## Task 8 / Task 9 — 26 November starting points
 
 | Deliverable | Starting point |
 |---|---|
@@ -81,10 +83,18 @@ The [integrated Task 7 design](../docs/09-task7-solution-design.md) maps all fou
 
 ---
 
-## Top 5 actions for the grade
+## Follow-up priorities recorded on 26 November
 
 1. **Strengthen `docs/02-business-case.md`** with our value levers, asymmetric-cost logic and the scenario chart (the professor's main criticism).
 2. **Adopt the Task 7 design** from this branch as `docs/09-…` and link it from `index.html` / `progress.html` once we agree.
 3. **Agree numeric success criteria S1–S6.**
 4. **Extend the roadmap** to Tasks 7–9 and the final presentation (21 Jan 2027).
 5. **Start Task 8** with the two baselines, then linear regression and random forest.
+
+## 3 December handoff
+
+The project now has a completed fixed-validation comparison, a frozen enhancement and a held-out evaluation. The evaluation includes per-history and flight-class errors, an alert confusion matrix and simulated booking outcomes. [Task 8 implementation](../docs/10-task8-implementation.md) · [Task 9 evaluation](../docs/13-task9-evaluation-and-enhancement.md)
+
+## AI-use declaration
+
+OpenAI Codex assisted with adding the later handoff and evidence links. [Team AI assistance log](../docs/ai-use-log.md)

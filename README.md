@@ -13,11 +13,11 @@ The lecturer approved the topic and dataset. Task 1 and both Task 2 reports docu
 
 DS01 and DS02 are available locally under `data/raw/`. Task 4 prepares 1,542 flight rows across training (574), validation (343), test (543), and quarantine (82). It produces a 20-column starting set and a 50-column set for later experiments. The original local download-version match and cross-subset independence remain unproven.
 
-**Task 7** defines the modeling approach, system workflow, metrics, and experimental plan. **Task 8** has started with the two no-sensor baselines on fixed validation. The age-based reference scored 8.38 cycles RMSE and is the benchmark for the linear regression and random forest comparison. [Solution design](docs/09-task7-solution-design.md) · [Baseline validation results](reports/results/task8/baseline-validation.csv)
+**Tasks 7–9** cover the design, model training, validation and the frozen test comparison. The age baseline had the lowest fixed-validation RMSE at **8.38 cycles**. Lifetime Ridge had the lowest test RMSE at **10.56 cycles**. Its booking policy still produced **five simulated failures across seven test histories**. [Task 8 implementation](docs/10-task8-implementation.md) · [Task 9 final evaluation](docs/13-task9-evaluation-and-enhancement.md)
 
-## Presentation readiness — V6
+## Milestone presentation archive
 
-**Thursday 19 November 2026, 12:23–12:41.** Selçuk presents slides 1–7 until 12:30. Denzel presents slides 8–14 until 12:37. Slide 15 is for the four-minute Q&A. The remaining slides support questions and cover the lecturer’s recommended topics in more detail.
+**Thursday 19 November 2026, 12:23–12:41.** The planned route allocated slides 1–7 to Selçuk, slides 8–14 to Denzel and slide 15 to the four-minute Q&A. The remaining slides support questions and cover the lecturer’s recommended topics in more detail.
 
 - [Editable PowerPoint with complete scripts in Notes](presentations/milestone/GR05-milestone.pptx)
 - [Milestone submission PDF](presentations/milestone/WS2026_27_IBS6_IA_GR05_Aksoy_Pragassa_MilestonePresentation.pdf) and [standalone Python submission](presentations/milestone/WS2026_27_IBS6_IA_GR05_Aksoy_Pragassa_MilestonePresentation.py)
@@ -25,7 +25,7 @@ DS01 and DS02 are available locally under `data/raw/`. Task 4 prepares 1,542 fli
 - [Speaker scripts and timing](presentations/milestone/speaker-notes.md) and [lecturer guidance mapped to slides](presentations/milestone/readiness-guide.md)
 - [Task 5 dashboard](analysis.html) and [completed descriptive report](docs/07-task5-descriptive-analysis.md)
 
-The 12 November session was for progress and preparation. The milestone shows the descriptive findings and the planned model comparison. The scripts have a seven-minute budget per speaker, with delivery to be checked in rehearsal.
+The 12 November session was for progress and preparation. The milestone files capture the descriptive findings and modeling plan at the time. The task checklist links the work completed since then. [Tasks 1–9 progress audit](docs/08-progress-audit.md)
 
 ## Start with the notebook
 
@@ -67,7 +67,7 @@ The actual current version is identified by [reports/results/task4/manifest.json
 
 Numeric preparation uses training-only median imputation with missingness indicators and standardization. The source collection DS01/DS02 is one-hot encoded. No raw predictor repair was needed in these files; 57 engineered first-flight gaps are handled explicitly. P2 remains excluded to keep the selected 17-channel representation stable; its definition/unit is now confirmed from journal Table 5. Both datasets are integrated, but equal unit IDs are linked conservatively across subsets: DS02 development unit 10 is quarantined because unit 10 is test in DS01. Validation IDs 5, 6, and 18 are fixed in configuration, independently of model performance.
 
-The version fingerprint includes raw hashes, code/configuration, Python and relevant package versions; outputs are verified before reuse. Changed inputs produce a new version rather than overwriting an old one. Preprocessing must be refitted within each training fold if using grouped cross-validation later.
+The version fingerprint includes raw hashes, code, configuration, Python and relevant package versions. The pipeline verifies existing outputs and places changed inputs in a new version. Task 9 refits preprocessing within each training fold. [Validation protocol](docs/11-task9-validation-analysis.md)
 
 ## Task 5 — descriptive findings
 
@@ -85,11 +85,23 @@ The 2021 paper's Table 5 now confirms P2 as total pressure at the fan inlet, psi
 
 To regenerate the presentation, install optional dependencies with `python -m pip install -r requirements-presentation.txt`, then run `python scripts/build_milestone_presentation.py`. The analysis environment itself does not require PowerPoint tooling.
 
+## Tasks 8–9 — reproduce the model comparison
+
+Prepare the versioned data first. Development fits the reference models and the initial regressors, compares eleven configurations and saves the selected enhancement and planning triggers. Evaluation checks the saved bundle and selection before scoring the supplied test histories.
+
+```bash
+python scripts/run_task8_task9.py develop
+python scripts/run_task8_task9.py evaluate
+python scripts/build_task9_figures.py
+```
+
+The tracked CSV and JSON files support review without rerunning training. For a separate reproduction, pass the same `--output-root` directory to both model commands and to the figure script. [Task 8 implementation](docs/10-task8-implementation.md#4-save-the-models-and-hand-off-to-evaluation) · [Frozen selection](reports/results/task9/selection.json) · [Held-out evaluation](docs/12-task9-test-evaluation.md)
+
 ## Problem and approach
 
 **How accurately can machine-learning regression models estimate the remaining useful life of simulated aircraft engines using N-CMAPSS sensor and operational data, compared with a simple baseline?**
 
-Follow **CRISP-DM** from the planner's maintenance decision through data understanding, preparation, modeling and evaluation. Use DS01 and DS02 to compare linear regression and random forest against the same baselines. Predict after each completed flight, separate related engine histories across splits, and fit preprocessing on training data.
+We follow **CRISP-DM** from the planner’s maintenance decision through data understanding, preparation, modeling and evaluation. Using DS01 and DS02, we compare linear regression, random forest and one frozen enhancement against the same constant and age-based baselines. We predict after each completed flight, separate related histories across splits and fit preprocessing on training data.
 
 Operating conditions come from real flight profiles; engine degradation and sensor responses are **simulated**. This is an offline academic project. Real-world aviation suitability and demonstrated financial benefits are outside scope. Dataset-scoped engine histories across subsets must not automatically be treated as independent engines.
 
@@ -116,21 +128,23 @@ Operating conditions come from real flight profiles; engine degradation and sens
 | [notebooks/02-preprocessing.ipynb](notebooks/02-preprocessing.ipynb) | Executed Task 4 tutorial, transformations and checks |
 | [src/preprocessing.py](src/preprocessing.py), [config/preprocessing.json](config/preprocessing.json) | Flight preparation and explicit split/feature policies |
 | [scripts/prepare_data.py](scripts/prepare_data.py), [scripts/build_task4_report.py](scripts/build_task4_report.py) | Create/verify local data versions and rebuild Task 4 report/page |
-| [docs/08-progress-audit.md](docs/08-progress-audit.md), [progress.html](progress.html) | V6 Task 1–5 evidence audit and progress-session route |
+| [docs/08-progress-audit.md](docs/08-progress-audit.md), [progress.html](progress.html) | Task-by-task checklist and evidence through Task 9 |
 | [docs/09-task7-solution-design.md](docs/09-task7-solution-design.md) | Task 7 deliverables and Tasks 8–9 experimental plan |
-| [scripts/run_task8_baselines.py](scripts/run_task8_baselines.py), [baseline-validation.csv](reports/results/task8/baseline-validation.csv) | Reproduce and inspect the first Task 8 validation comparison |
+| [docs/10-task8-implementation.md](docs/10-task8-implementation.md), [scripts/run_task8_task9.py](scripts/run_task8_task9.py) | Train the references and regressors, assess on fixed validation and save the fitted models |
+| [docs/11-task9-validation-analysis.md](docs/11-task9-validation-analysis.md), [experiment log](reports/results/task9/experiment-log.csv) | Grouped CV, eleven configurations and the frozen selection |
+| [docs/12-task9-test-evaluation.md](docs/12-task9-test-evaluation.md), [docs/13-task9-evaluation-and-enhancement.md](docs/13-task9-evaluation-and-enhancement.md) | Held-out errors, booking-alert confusion counts, business scenario and final assessment |
 | [docs/glossary.md](docs/glossary.md), [docs/decisions.md](docs/decisions.md), [docs/references.md](docs/references.md), [docs/literature-notes.md](docs/literature-notes.md) | Plain-language terms, explicit decisions and source register |
 | [scripts/run_notebooks.py](scripts/run_notebooks.py), [scripts/build_reports.py](scripts/build_reports.py), [scripts/check_project.py](scripts/check_project.py) | End-to-end execution, report rebuilding and repeatable validation |
 | [docs/ai-use-log.md](docs/ai-use-log.md) | Concise AI assistance and review disclosure |
 | [notebooks/01-data-understanding.ipynb](notebooks/01-data-understanding.ipynb) | Executed guided analysis and presentation questions |
 | [src/data_understanding.py](src/data_understanding.py) | Reusable read-only chunked audit and feature definitions |
 | [data/README.md](data/README.md) | Data placement, source follow-up, exact sizes and hashes |
-| `reports/figures/`, `reports/results/` | Task 3–5 figures and small reproducible evidence exports |
+| `reports/figures/`, `reports/results/` | Figures, compact data summaries, model scores and the frozen evaluation evidence |
 | [scripts/build_task3_report.py](scripts/build_task3_report.py) | Rebuilds the Task 3 report and findings HTML from exports |
-| `tests/` | Chunk-boundary/numerical, causal-feature, split-isolation, scaling and semantic-scale checks |
-| [index.html](index.html), [findings.html](findings.html), [preparation.html](preparation.html), `assets/` | Overview, Task 3 findings and Task 4 preparation, ready for GitHub Pages |
+| `tests/` | Data quality, feature and split checks, plus model and decision-metric tests |
+| [index.html](index.html), [findings.html](findings.html), [preparation.html](preparation.html), `assets/` | GitHub Pages overview, modeling highlights, data findings and preparation |
 
-Document numbers indicate reading order, not task numbers. The current structure supports the original plan:
+Document numbers indicate reading order. The implemented structure follows.
 
 ```text
 GR05-Predictive-Maintenance/
@@ -153,6 +167,11 @@ GR05-Predictive-Maintenance/
 │   ├── 06-data-preparation.md
 │   ├── 07-task5-descriptive-analysis.md
 │   ├── 08-progress-audit.md
+│   ├── 09-task7-solution-design.md
+│   ├── 10-task8-implementation.md
+│   ├── 11-task9-validation-analysis.md
+│   ├── 12-task9-test-evaluation.md
+│   ├── 13-task9-evaluation-and-enhancement.md
 │   ├── glossary.md
 │   ├── literature-notes.md
 │   ├── decisions.md
@@ -165,14 +184,13 @@ GR05-Predictive-Maintenance/
 ├── notebooks/
 │   ├── 01-data-understanding.ipynb
 │   ├── 02-preprocessing.ipynb
-│   ├── 03-descriptive-analysis.ipynb
-│   └── 04-modeling.ipynb            # Planned
+│   └── 03-descriptive-analysis.ipynb
 ├── src/
 │   ├── data_understanding.py
+│   ├── descriptive_analysis.py
 │   ├── preprocessing.py
-│   ├── features.py                   # Planned
-│   ├── train.py                      # Planned
-│   └── evaluate.py                   # Planned
+│   ├── rul_modeling.py
+│   └── rul_evaluation.py
 ├── scripts/
 ├── tests/
 ├── reports/
@@ -199,15 +217,15 @@ Install `requirements-presentation.txt` for deck regeneration; omit `--presentat
 
 ## Project website
 
-The homepage keeps the project overview concise and links to [findings.html](findings.html) for the analysis, charts, quality checks, and downloads. The separate [preparation.html](preparation.html) explains Task 4 without crowding the homepage. The [analysis dashboard](analysis.html) adds Task 5 results, and [progress.html](progress.html) maps Tasks 1–5 to their current evidence. All pages work as static HTML without a framework. Optional JavaScript handles decorative turbine motion and engine-table filters; reduced-motion preferences are respected.
+The [homepage](index.html) summarizes the project and presents the [main modeling findings](index.html#findings). The [data findings](findings.html), [preparation walkthrough](preparation.html) and [descriptive dashboard](analysis.html) cover the earlier analysis in detail. The [progress map](progress.html) links every task through Task 9 to its evidence. All pages use static HTML. Optional JavaScript handles turbine motion and engine-table filters, with support for reduced-motion preferences.
 
-Open `index.html` locally. For GitHub Pages, after reviewing and pushing select **Settings → Pages → Deploy from a branch → main → /(root)**. See [GitHub's publishing-source instructions](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site). The expected address after deployment is `https://cukowski.github.io/GR05-Predictive-Maintenance/`; hosting has not been configured or verified here.
+Open `index.html` locally. To publish from the repository root on GitHub Pages, select **Settings → Pages → Deploy from a branch → main → /(root)**. The default Pages address for this repository is `https://cukowski.github.io/GR05-Predictive-Maintenance/`. [Publishing-source instructions](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
 
 ## Next steps and milestones
 
-1. Use the [Task 7 design](docs/09-task7-solution-design.md) for the model, feature and evaluation choices.
-2. Compare the Task 8 linear regression and random forest on the same fixed validation split as the [two baselines](reports/results/task8/baseline-validation.csv).
-3. Use validation findings to select Task 9 enhancements. Record the choices before measuring initial and enhanced models on the supplied test set.
+1. Review the [Task 9 conclusions](docs/13-task9-evaluation-and-enhancement.md) and check the technical and planning outcomes against the business case.
+2. Use the held-out evidence in the final presentation. Explain the trade-off between forecast error, booking lead time, simulated failures and hypothetical cost.
+3. Keep the existing test comparison frozen. Use independent engine histories to evaluate future enhancements informed by these results.
 
 | Date | Milestone |
 |---|---|
@@ -215,7 +233,7 @@ Open `index.html` locally. For GitHub Pages, after reviewing and pushing select 
 | 29 October 2026 | Task 4 pipeline executed; prepared local version and model matrices available, team review pending |
 | 12 November 2026 | Progress / Task 6 preparation session |
 | 19 November 2026 | Milestone presentation, per lecturer overview slide 9 |
-| 3 December 2026 | Task 7 design integrated and Task 8 validation baselines recorded |
+| 3 December 2026 | Task 7 design integrated and Tasks 8–9 modeling and evaluation recorded |
 | 21 January 2027 | Final modeling, evaluation, business discussion, and presentation |
 
 Planning: [Google Sheet roadmap](https://docs.google.com/spreadsheets/d/17AP7LQW_lRiLAHCcqhy8QmZdgw_bXJETPD5y3_tOEiU/edit).
@@ -223,3 +241,7 @@ Planning: [Google Sheet roadmap](https://docs.google.com/spreadsheets/d/17AP7LQW
 ## Working practices and AI disclosure
 
 Keep changes and commits meaningful. Do not commit raw datasets, credentials, environments, or notebook checkpoints. Verify claims, distinguish observation from interpretation, and preserve reproducibility. Follow [HFU AI guidance](https://www.hs-furtwangen.de/en/hfu-insights/studying-at-hfu/academic-work-including-with-ai-tools), agree the declaration format with the lecturer, and record substantive assistance and review in the [AI use log](docs/ai-use-log.md).
+
+## AI-use declaration
+
+GR05 used AI assistance for parts of the project documentation and code, including OpenAI Codex for the Tasks 8–9 workflow, figures and reports. The team is responsible for reviewing the methods, results and submitted wording. [AI assistance log](docs/ai-use-log.md)

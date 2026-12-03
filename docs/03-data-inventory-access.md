@@ -1,8 +1,8 @@
 # Task 2 — Data Inventory & Access Report
 
 **Dataset:** NASA N-CMAPSS · Turbofan Engine Degradation Simulation Data Set 2<br>
-**Updated:** 11 November 2026 · V6 progress evidence.<br>
-**Status:** Local source files, format, access steps, volume, relevance and constraints documented; current public source metadata checked. Original download receipt/version match and upstream checksum comparison remain explicitly unverified.
+**Updated:** 3 December 2026 · linked to the frozen Tasks 8–9 data version.<br>
+**Status:** Local source files, format, access steps, volume, relevance and constraints documented. Public source metadata was recorded on 11 November. The original download receipt, release match and upstream checksum are unverified.
 
 ## Sources and access
 
@@ -11,7 +11,7 @@
 | NASA Prognostics Center of Excellence | Original dataset provider | [NASA repository](https://www.nasa.gov/intelligent-systems-division/discovery-and-systems-health/pcoe/pcoe-data-set-repository/) |
 | Arias Chao et al. (2021), Data 6(1), 5 | Scientific description and variable definitions | [Journal paper](https://doi.org/10.3390/data6010005) |
 | Kaggle: `bishals098/nasa-cmapss-2-engine-degradation` | Team-reported acquisition source | [Dataset page](https://www.kaggle.com/datasets/bishals098/nasa-cmapss-2-engine-degradation) |
-| Public Kaggle metadata view | Current source version/license label, checked 11 November | [Metadata endpoint](https://www.kaggle.com/api/v1/datasets/view/bishals098/nasa-cmapss-2-engine-degradation); [compact recorded snapshot](../reports/results/source_metadata.json) |
+| Public Kaggle metadata view | Source version and license label as recorded on 11 November | [Metadata endpoint](https://www.kaggle.com/api/v1/datasets/view/bishals098/nasa-cmapss-2-engine-degradation) · [Recorded snapshot](../reports/results/source_metadata.json) |
 | Local April 2020 preprint and example notebook | Supporting reference material, focused on DS02 | `data/` root; local-only, not Git-tracked |
 | Lecturer PDFs/slides/example | Course requirements and measurement-scale guidance | `tasks/`; local-only, not Git-tracked |
 
@@ -19,7 +19,7 @@ Use your own Kaggle access to download the selected HDF5 files, extract them int
 
 ## Version and license provenance
 
-The public Kaggle metadata currently reports **version 1**, last updated **10 August 2025**, with license label **U.S. Government Works**. The journal explicitly declares the **dataset CC0 1.0**. These source statements are recorded separately; they are not silently treated as the same license or as a legal conclusion.
+The 11 November public Kaggle metadata snapshot recorded **version 1**, last updated **10 August 2025**, with the label **U.S. Government Works**. The journal declares the **dataset CC0 1.0**. [Recorded metadata](../reports/results/source_metadata.json) · [Journal paper](https://doi.org/10.3390/data6010005)
 
 The local files are identified by their exact byte sizes and SHA-256 below. Current online version metadata does not prove the original downloaded files came from that version. No original download receipt or upstream checksum match has been established. These are provenance limitations, not missing values in the measurement arrays. Citation and source links are preserved; no raw data or third-party course materials are published here.
 
@@ -67,6 +67,10 @@ These are dataset-scoped histories, not proof of 19 independent physical engines
 3. Install the pinned project environment and execute Task 3 to inspect arrays/quality.
 4. Execute Task 4 to generate immutable local version directories with X inputs, y labels, identity rows and fitted preprocessing.
 5. Execute Task 5 for source-labelled descriptive analysis; its default tracked reconstruction does not reprocess raw HDF5 or restore within-flight variance.
-6. Use [the current preparation manifest](../reports/results/task4/manifest.json), not an arbitrary local directory, to locate the active version.
+6. Locate the prepared data using the active version in the manifest. The frozen Tasks 8–9 comparison used `task4-v1-f8ab427897d5`. It links the exact data version to the development and test artifacts. [Preparation manifest](../reports/results/task4/manifest.json) · [Frozen selection](../reports/results/task9/selection.json)
 
 Evidence: [Task 3 audit](05-data-understanding.md), [Task 4 preparation](06-data-preparation.md), [Task 5 analysis](07-task5-descriptive-analysis.md), [decision log](decisions.md) and [project checker](../scripts/check_project.py).
+
+## AI-use declaration
+
+GR05 used OpenAI Codex to assist with the documentation and evidence links. The team is responsible for checking the source and provenance statements. [AI assistance log](ai-use-log.md)
