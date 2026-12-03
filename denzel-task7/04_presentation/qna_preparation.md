@@ -48,6 +48,8 @@ Yes, a small one; we documented it. We never tune on test data: models, hyperpar
 
 ## C. Models (Task 7)
 
+> **Status after Task 9 (3 Dec 2026):** C1 below reflects the 26 November plan. For the final presentation, answer with the result: Task 8 fitted the two references, linear regression and random forest; Task 9 froze Lifetime Ridge as the enhancement. Age baseline led validation (RMSE 8.38); Lifetime Ridge led test (10.56) but its booking rule failed on 5 of 7 test engines; linear regression gave the only clear scenario saving (−22.6 % cost per flight, 0/7 failures).
+
 **C1. "Why these models?"**
 Baselines prove ML adds value (mean-RUL and age-based — the second thinks like a fixed schedule). Ridge regression is transparent. Random Forest handles the non-linear, interacting effects of flight conditions and wear and works with little data. Gradient boosting with a cautious quantile is the enhancement candidate because it builds the asymmetric cost into the prediction. → `05_task7_solution_design/01_model_selection.md`.
 

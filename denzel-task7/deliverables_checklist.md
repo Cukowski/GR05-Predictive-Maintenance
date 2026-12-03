@@ -66,10 +66,10 @@
 
 | Deliverable | Where | Status |
 |---|---|---|
-| Model selection (considered & chosen) | [`05_task7_solution_design/01_model_selection.md`](05_task7_solution_design/01_model_selection.md) | ◐ consistent with `docs/01` and the milestone deck; adds boosting as Task 9 candidate |
-| System architecture diagram | [`02_system_workflow.md`](05_task7_solution_design/02_system_workflow.md) | ◐ |
-| Evaluation metrics definition | [`03_evaluation_metrics.md`](05_task7_solution_design/03_evaluation_metrics.md) | ◐ |
-| Experimental plan | [`04_experimental_plan.md`](05_task7_solution_design/04_experimental_plan.md) | ◐ |
+| Model selection (considered & chosen) | [`05_task7_solution_design/01_model_selection.md`](05_task7_solution_design/01_model_selection.md) | ✔ integrated in `docs/09`; 3 Dec notes record what was implemented (linear regression, Lifetime Ridge) |
+| System architecture diagram | [`02_system_workflow.md`](05_task7_solution_design/02_system_workflow.md) | ✔ integrated in `docs/09` |
+| Evaluation metrics definition | [`03_evaluation_metrics.md`](05_task7_solution_design/03_evaluation_metrics.md) | ✔ applied in Task 9 |
+| Experimental plan | [`04_experimental_plan.md`](05_task7_solution_design/04_experimental_plan.md) | ✔ planned-vs-run table added 3 Dec |
 
 The [integrated Task 7 design](../docs/09-task7-solution-design.md) maps all four deliverables and records the current choices.
 
@@ -79,7 +79,7 @@ The [integrated Task 7 design](../docs/09-task7-solution-design.md) maps all fou
 |---|---|
 | Baselines + models + validation setup | [Fixed-validation baseline runner](../scripts/run_task8_baselines.py); [experimental plan](../docs/09-task7-solution-design.md#experimental-plan) |
 | Error analysis ("confusion matrices…") | For regression: per-engine / per-flight-class errors, plus a confusion matrix of **decisions** (removed early / on time / failed) |
-| Enhancement log | Template in experimental plan §4 |
+| Enhancement log | Template in experimental plan §4; completed as the [Task 9 experiment log](../reports/results/task9/experiment-log.csv), including the added E10 Lifetime Ridge runs |
 
 ---
 
@@ -90,6 +90,8 @@ The [integrated Task 7 design](../docs/09-task7-solution-design.md) maps all fou
 3. **Agree numeric success criteria S1–S6.**
 4. **Extend the roadmap** to Tasks 7–9 and the final presentation (21 Jan 2027).
 5. **Start Task 8** with the two baselines, then linear regression and random forest.
+
+*Status 3 Dec:* 1, 2 and 5 done; 3 checked against results but not formally agreed with the lecturer; 4 still open for the final presentation. [Consistency audit](../docs/15-consistency-audit-tasks-1-8.md)
 
 ## 3 December handoff
 

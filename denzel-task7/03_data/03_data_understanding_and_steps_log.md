@@ -55,6 +55,7 @@
 | 13 | 4 | Version and checksum: `task4-v1-f8ab427897d5` | Reproducibility | `manifest.json` | Changed inputs → new version |
 | 13b | 5 | Descriptive analysis on 574 training flights: T48–RUL r negative in 7/7 histories (−0.54 to −0.30); Nc sign varies; no universal threshold | Hypotheses H1–H4 | `docs/07-task5-descriptive-analysis.md`, `analysis.html` | Candidates for modelling |
 | 14 | 7 | Design models, metrics, experiments | Next CRISP-DM phase | [`../05_task7_solution_design/`](../05_task7_solution_design/) | This branch |
+| 15 | 8–9 | Implement, validate, enhance, test | CRISP-DM Modeling + Evaluation | [`docs/10`](../../docs/10-task8-implementation.md)–[`14`](../../docs/14-task9-business-impact.md) | Done 3 Dec 2026 |
 
 ## 4. Raw vs processed — the comparison table (Task 6 requirement)
 

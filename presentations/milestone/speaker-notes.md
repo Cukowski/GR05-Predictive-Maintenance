@@ -4,6 +4,8 @@
 
 Selçuk speaks from 12:23 to 12:30 on slides 1–7. Denzel speaks from 12:30 to 12:37 on slides 8–14. Keep slide 15 on screen from 12:37 to 12:41 for questions. Slides 16–41 support questions and follow-up.
 
+> **Historical script, kept as delivered on 19 November.** Statements such as "we will fit" describe the plan at that date. Task 8 fitted the two references, linear regression and random forest; Task 9 froze Lifetime Ridge as the enhancement. Age baseline led validation (RMSE 8.38); Lifetime Ridge led test (10.56) but its booking rule failed on 5 of 7 test engines; linear regression gave the only clear scenario saving (−22.6 % cost per flight, 0/7 failures). [Final evaluation](../../docs/13-task9-evaluation-and-enhancement.md) · [Business impact](../../docs/14-task9-business-impact.md)
+
 Slide times include a brief pause and slide change. The notes include the same word-for-word scripts as PowerPoint. Read the script text and use the clock cues to guide your delivery.
 
 | Slides | Presenter | Slot | Script length | Average over the slot |

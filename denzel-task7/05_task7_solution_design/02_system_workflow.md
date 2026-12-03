@@ -38,10 +38,11 @@ flowchart TB
     subgraph S2["2 · Modelling layer (Task 7–8)"]
         VER --> PIPE["Pipeline: impute + scale<br>(fitted on training only)"]
         PIPE --> M0["Baselines<br>mean RUL · age-based"]
-        PIPE --> M1["Ridge regression"]
+        PIPE --> M1["Linear regression<br>(Ridge tested in Task 9)"]
         PIPE --> M2["Random Forest"]
         PIPE --> M3["Gradient boosting<br>(cautious quantile)"]
-        M0 & M1 & M2 & M3 --> CV["Engine-grouped CV +<br>fixed validation engines"]
+        PIPE --> M4["Lifetime Ridge<br>(added in Task 9)"]
+        M0 & M1 & M2 & M3 & M4 --> CV["Engine-grouped CV +<br>fixed validation engines"]
     end
 
     subgraph S3["3 · Evaluation layer (Task 7–9)"]

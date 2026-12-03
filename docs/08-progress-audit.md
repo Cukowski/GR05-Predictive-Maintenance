@@ -19,6 +19,7 @@ This map follows Project Tasks V9.0, pp. 1–3, and the lecturer-supplied ChatGP
 | Task 9 | [Validation and enhancement](../docs/11-task9-validation-analysis.md) | Eleven settings assessed using grouped training folds and fixed validation. |
 | Task 9 | [Held-out test and business evaluation](../docs/13-task9-evaluation-and-enhancement.md) | Five frozen comparators, error analysis and simulated booking outcomes. |
 | Task 9 | [Business impact](14-task9-business-impact.md) · [web view](../business.html) | Money saved, costed and changed per policy; business-case hypotheses and criteria S1–S6 checked. |
+| Tasks 1–8 | [Consistency audit](15-consistency-audit-tasks-1-8.md) | Earlier papers checked against the final results; dated notes added; open team items listed. |
 
 ## What the evidence shows
 

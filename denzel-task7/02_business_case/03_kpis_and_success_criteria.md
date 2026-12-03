@@ -51,6 +51,8 @@ A model can look accurate and still be dangerous. Script 02 shows three models w
 | S5 | Robustness | No engine with critical-zone MAE > 2× the average; errors reported per flight class | Test | Few engines → check the worst case |
 | S6 | Reproducibility | Every result regenerated from versioned data + code in one command | Repository | Course requirement; trust |
 
+> **Status after Task 9 (consistency check, 3 Dec 2026).** S1–S6 were never formally agreed with the lecturer, but they were checked against the frozen Task 9 results. Lifetime Ridge (selected): S1, S3, S6 met; S2 partly met (test only); S4 and S5 not met. Linear regression: S1, S4, S5, S6 met; S3 partly met; S2 not met. [Full table](../../docs/14-task9-business-impact.md#4-where-we-stand-against-the-business-case)
+
 **Why these numbers?** S1/S2 follow the course logic "train baseline models first" (Task 8). S3 reflects aviation's safety-first culture. The script 01 sensitivity analysis shows that savings vanish beyond ~30 % relative error, so S1–S3 together keep us in the region where the model pays off.
 
 ## 5. How the KPIs connect (the story for the slide)
