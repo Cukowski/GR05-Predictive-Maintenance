@@ -1,0 +1,18 @@
+kind,id,model,statement,source,evidence,status
+hypothesis,H1,,"An RUL-based booking policy is cheaper per flight than a fixed schedule, with zero failures (toy fleets: 16.7–19.1 % cheaper).","Task 2 business case; Task 7 value & savings, results 1 and 4","Linear regression: -22.6 %, 0/7 failures. Selected Lifetime Ridge: +3.0 %, 5/7 failures.",Partly supported
+hypothesis,H2,,"Models with similar accuracy can produce very different money outcomes, so select on business KPIs, not RMSE alone.","Task 7 value & savings, result 3; KPI file §1","The lowest test RMSE (Lifetime Ridge, 10.56 cycles) gave the costliest model policy; linear regression (12.46 cycles) gave the cheapest.",Supported
+hypothesis,H3,,Late (optimistic) predictions near end of life are the expensive error.,Task 7 KPI file §1 and S3,Critical-zone late rate: Lifetime Ridge 83.0 % → 5 failures; random forest 94.6 % → 4; linear 47.6 % → 0.,Supported
+hypothesis,H4,,Forecast-based removal recovers engine life that a fixed schedule throws away.,Task 7 value lever 2,Life used 79.4 % (fixed) vs 95.4 % (linear); mean wasted life 16.0 → 3.6 cycles.,Supported
+hypothesis,H5,,"With few engines, a trigger tuned on validation may not hold on new engines.","Task 7 value & savings, result 5",Lifetime Ridge: -19.7 % and 0/4 failures on validation → +3.0 % and 5/7 on test.,Supported (risk occurred)
+success criterion,S1,Lifetime Ridge,RMSE ≥ 40 % below the constant-RUL baseline,Task 7 KPIs and success criteria §4,"validation −60.3 %, test −55.5 %",Met
+success criterion,S2,Lifetime Ridge,RMSE and mean NASA score below the age baseline,Task 7 KPIs and success criteria §4,"validation RMSE 10.11 vs 8.38, NASA 1.11 vs 1.07; test RMSE 10.56 vs 11.51, NASA 1.87 vs 2.38",Partly met
+success criterion,S3,Lifetime Ridge,0 validation failures and critical-zone late rate ≤ 30 %,Task 7 KPIs and success criteria §4,"0/4 failures, late rate 9.5 %",Met
+success criterion,S4,Lifetime Ridge,Test cost per flight below the fixed schedule,Task 7 KPIs and success criteria §4,+3.0 % with 5/7 failures,Not met
+success criterion,S5,Lifetime Ridge,No history with critical-zone MAE > 2× the average,Task 7 KPIs and success criteria §4,worst DS01:9 17.65 vs limit 17.01 cycles,Not met
+success criterion,S6,Lifetime Ridge,Results regenerate from versioned data and code,Task 7 KPIs and success criteria §4,hashes checked by scripts/check_project.py,Met
+success criterion,S1,Linear regression,RMSE ≥ 40 % below the constant-RUL baseline,Task 7 KPIs and success criteria §4,"validation −46.6 %, test −47.4 %",Met
+success criterion,S2,Linear regression,RMSE and mean NASA score below the age baseline,Task 7 KPIs and success criteria §4,"validation RMSE 13.60 vs 8.38, NASA 2.10 vs 1.07; test RMSE 12.46 vs 11.51, NASA 2.30 vs 2.38",Not met
+success criterion,S3,Linear regression,0 validation failures and critical-zone late rate ≤ 30 %,Task 7 KPIs and success criteria §4,"0/4 failures, late rate 34.5 %",Partly met
+success criterion,S4,Linear regression,Test cost per flight below the fixed schedule,Task 7 KPIs and success criteria §4,-22.6 % with 0/7 failures,Met
+success criterion,S5,Linear regression,No history with critical-zone MAE > 2× the average,Task 7 KPIs and success criteria §4,worst DS01:9 9.52 vs limit 11.91 cycles,Met
+success criterion,S6,Linear regression,Results regenerate from versioned data and code,Task 7 KPIs and success criteria §4,hashes checked by scripts/check_project.py,Met

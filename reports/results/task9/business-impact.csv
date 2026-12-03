@@ -1,0 +1,7 @@
+model,policy,trigger_cycles,histories,failures,flights_flown,life_used_pct,mean_wasted_life_cycles,total_cost_musd,unscheduled_extra_musd,cost_per_flight_kusd,delta_per_flight_kusd,delta_per_1000_flights_musd,life_effect_kusd,failure_effect_kusd,cost_vs_fixed_pct,validation_cost_vs_fixed_pct,validation_failures,validation_histories,median_warning_cycles,test_rmse_cycles,test_late_rate_pct,critical_late_rate_pct
+fixed_schedule,Fixed schedule,62,7,1,431,79.3738,16.0,15.05,1.05,34.9188,0.0,0.0,0.0,0.0,0.0,0.0,0,4,,,,
+mean_rul,Constant RUL,42,7,0,42,7.7348,71.5714,14.0,0.0,333.3333,298.4145,298.4145,323.4145,-25.0,854.5958,933.3333,0,4,79.0,23.6939,54.1436,100.0
+age_based,Age baseline,20,7,2,476,87.6611,9.5714,16.1,2.1,33.8235,-1.0953,-1.0953,-3.3011,2.2059,-3.1366,-11.4286,0,4,16.0,11.5054,67.035,71.4286
+linear_20,Linear regression,5,7,0,518,95.3959,3.5714,14.0,0.0,27.027,-7.8918,-7.8918,-5.8647,-2.027,-22.6003,-22.7414,0,4,8.0,12.4608,53.7753,47.619
+forest_20,Random forest,10,7,4,530,97.6059,1.8571,18.2,4.2,34.3396,-0.5792,-0.5792,-6.5226,5.9434,-1.6586,-22.9814,0,4,5.0,14.6391,68.3241,94.5578
+lifetime_ridge_a100,Lifetime Ridge,5,7,5,535,98.5267,1.1429,19.25,5.25,35.9813,1.0625,1.0625,-6.788,7.8505,3.0428,-19.7411,0,4,4.0,10.5554,81.5838,82.9932

@@ -161,6 +161,7 @@ def check_model_evidence(task4):
     reports = [
         '10-task8-implementation.md', '11-task9-validation-analysis.md',
         '12-task9-test-evaluation.md', '13-task9-evaluation-and-enhancement.md',
+        '14-task9-business-impact.md',
     ]
     for name in reports:
         markdown = (ROOT / 'docs' / name).read_text()
@@ -190,7 +191,7 @@ def main():
     count=re.search(r'Ran (\d+) tests?',tests.stderr)
     record('Automated unit tests',(count.group(1) if count else 'All')+' tests passed: chunk statistics, semantics, causality, split safety, transforms and version integrity')
     pages={}
-    for name in ['index.html','findings.html','preparation.html','analysis.html','progress.html']:
+    for name in ['index.html','findings.html','preparation.html','analysis.html','progress.html','business.html']:
         p=Page();p.feed((ROOT/name).read_text());assert not p.stack,name;pages[name]=p
     links=0
     for name,p in pages.items():

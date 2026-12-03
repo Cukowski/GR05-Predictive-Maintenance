@@ -1,0 +1,102 @@
+# Task 9 — Business impact of the evaluated models
+
+**GR05 · Industrial Analytics · HFU · 3 December 2026**<br>
+**Prepared by:** Denzel Gregory Pragassa, for team review with Selçuk Ata Aksoy · Web view: [business.html](../business.html)
+
+This report translates the frozen Task 9 results into money. It answers three questions: what did each model **save**, what did it **cost**, and what **changed** between validation and the held-out test. It then compares the outcome with the business case from Tasks 2 and 7. All figures are read from the saved results by [`scripts/build_task9_business_page.py`](../scripts/build_task9_business_page.py); no model was refitted.
+
+> **Scope.** Seven simulated N-CMAPSS engine histories and hypothetical costs: USD 2.0 M per planned shop visit, plus 40 % and USD 0.25 M disruption when a removal is unscheduled ([config](../config/modeling.json)). These are scenario results, not measured airline savings.
+
+## 1. Saved, costed, changed
+
+| | Policy | Result vs fixed schedule |
+|---|---|---|
+| **Saved** | Linear regression | **−USD 7.89 k per flight (−22.6 %)**, 0/7 failures, 95.4 % of life used. About USD 7.9 M less per 1,000 flights in the scenario. |
+| **Costed** | Lifetime Ridge (selected on accuracy) | **+USD 1.06 k per flight (+3.0 %)**, 5/7 failures. Unscheduled removals added USD 5.25 M. |
+| **Changed** | Lifetime Ridge, validation → test | −19.7 % with 0/4 failures → +3.0 % with 5/7 failures. |
+
+The reference is the fixed schedule of 62 flights learned from training lifetimes: USD 34.92 k per flight, 1/7 failures, 79.4 % of life used.
+
+![Change in cost per flight versus the fixed schedule](../reports/figures/task9/business-cost-change.svg)
+
+## 2. Where the money moves
+
+Each engine receives one shop visit. Cost per flight therefore falls when more flights are flown before removal, and rises with each unscheduled removal (USD 1.05 M extra each). The change versus the fixed schedule splits exactly into these two effects.
+
+| Policy | Life effect | Failure effect | Net, USD k / flight |
+|---|---:|---:|---:|
+| Age baseline | −3.30 | +2.21 | **−1.10** |
+| Linear regression | −5.86 | −2.03 | **−7.89** |
+| Random forest | −6.52 | +5.94 | **−0.58** |
+| Lifetime Ridge | −6.79 | +7.85 | **+1.06** |
+
+![Where the money moves](../reports/figures/task9/business-levers.svg)
+
+| Policy | Trigger, cycles | Failures | Life used | Total cost, USD M | Unscheduled extra, USD M | USD k / flight | vs fixed |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Fixed schedule | 62 | 1/7 | 79.4 % | 15.05 | 1.05 | 34.92 | Reference |
+| Age baseline | 20 | 2/7 | 87.7 % | 16.10 | 2.10 | 33.82 | −3.1 % |
+| Linear regression | 5 | 0/7 | 95.4 % | 14.00 | 0.00 | 27.03 | −22.6 % |
+| Random forest | 10 | 4/7 | 97.6 % | 18.20 | 4.20 | 34.34 | −1.7 % |
+| **Lifetime Ridge** (selected) | 5 | 5/7 | 98.5 % | 19.25 | 5.25 | 35.98 | +3.0 % |
+| Constant RUL | 42 | 0/7 | 7.7 % | 14.00 | 0.00 | 333.33 | +854.6 % |
+
+## 3. Accuracy is not money
+
+Lifetime Ridge had the lowest held-out RMSE (10.56 cycles) but predicted late on 81.6 % of flights and 83.0 % of flights in the last 20 cycles. Linear regression had a higher RMSE (12.46) and a lower late rate near end of life (47.6 %). The booking decision is made near end of life, so the cautious model saved money and the accurate one did not.
+
+![Accuracy versus cost](../reports/figures/task9/business-accuracy-vs-cost.svg)
+
+## 4. Where we stand against the business case
+
+| # | What we expected | Source | What we observed | Verdict |
+|---|---|---|---|---|
+| H1 | An RUL-based booking policy is cheaper per flight than a fixed schedule, with zero failures (toy fleets: 16.7–19.1 % cheaper). | Task 2 business case; Task 7 value & savings, results 1 and 4 | Linear regression: −22.6 %, 0/7 failures. Selected Lifetime Ridge: +3.0 %, 5/7 failures. | 🟡 Partly supported |
+| H2 | Models with similar accuracy can produce very different money outcomes, so select on business KPIs, not RMSE alone. | Task 7 value & savings, result 3; KPI file §1 | The lowest test RMSE (Lifetime Ridge, 10.56 cycles) gave the costliest model policy; linear regression (12.46 cycles) gave the cheapest. | ✅ Supported |
+| H3 | Late (optimistic) predictions near end of life are the expensive error. | Task 7 KPI file §1 and S3 | Critical-zone late rate: Lifetime Ridge 83.0 % → 5 failures; random forest 94.6 % → 4; linear 47.6 % → 0. | ✅ Supported |
+| H4 | Forecast-based removal recovers engine life that a fixed schedule throws away. | Task 7 value lever 2 | Life used 79.4 % (fixed) vs 95.4 % (linear); mean wasted life 16.0 → 3.6 cycles. | ✅ Supported |
+| H5 | With few engines, a trigger tuned on validation may not hold on new engines. | Task 7 value & savings, result 5 | Lifetime Ridge: −19.7 % and 0/4 failures on validation → +3.0 % and 5/7 on test. | 🟡 Supported (risk occurred) |
+
+Proposed success criteria from [Task 7](../denzel-task7/02_business_case/03_kpis_and_success_criteria.md). They were team proposals, not targets agreed with the lecturer.
+
+| # | Criterion | Lifetime Ridge (selected) | Linear regression |
+|---|---|---|---|
+| S1 | RMSE ≥ 40 % below the constant-RUL baseline | ✅ Met: validation −60.3 %, test −55.5 % | ✅ Met: validation −46.6 %, test −47.4 % |
+| S2 | RMSE and mean NASA score below the age baseline | 🟡 Partly met: validation RMSE 10.11 vs 8.38, NASA 1.11 vs 1.07; test RMSE 10.56 vs 11.51, NASA 1.87 vs 2.38 | ❌ Not met: validation RMSE 13.60 vs 8.38, NASA 2.10 vs 1.07; test RMSE 12.46 vs 11.51, NASA 2.30 vs 2.38 |
+| S3 | 0 validation failures and critical-zone late rate ≤ 30 % | ✅ Met: 0/4 failures, late rate 9.5 % | 🟡 Partly met: 0/4 failures, late rate 34.5 % |
+| S4 | Test cost per flight below the fixed schedule | ❌ Not met: +3.0 % with 5/7 failures | ✅ Met: −22.6 % with 0/7 failures |
+| S5 | No history with critical-zone MAE > 2× the average | ❌ Not met: worst DS01:9 17.65 vs limit 17.01 cycles | ✅ Met: worst DS01:9 9.52 vs limit 11.91 cycles |
+| S6 | Results regenerate from versioned data and code | ✅ Met: hashes checked by scripts/check_project.py | ✅ Met: hashes checked by scripts/check_project.py |
+
+**Summary.** The business case's central claim, that a forecast-based booking rule can be cheaper than a fixed schedule without more failures, is consistent with the linear-regression result (−22.6 %, close to the toy-fleet estimate of 16.7–19.1 %). The model we selected on validation accuracy did not deliver it. The Task 7 warnings about RMSE-only selection and fragile thresholds both materialised.
+
+## 5. Scaling the scenario (illustration only)
+
+The Task 7 savings formula ([value and savings §4](../denzel-task7/02_business_case/02_value_and_savings.md)) with the test-scenario failure rates and life used, for a hypothetical operator with 20 removals a year and USD 2.0 M shop visits. Positive = saving per year versus the fixed schedule.
+
+| Policy | Lever 1, avoided unscheduled removals | Lever 2, fewer shop visits | Total, USD M / year |
+|---|---:|---:|---:|
+| Age baseline | −3.0 | +3.8 | **+0.8** |
+| Linear regression | +3.0 | +6.7 | **+9.7** |
+| Random forest | −9.0 | +7.5 | **−1.5** |
+| Lifetime Ridge | −12.0 | +7.8 | **−4.2** |
+
+Each failure rate rests on seven histories, so a single engine moves it by 14 percentage points. Read this as a sense of scale, not a forecast.
+
+## 6. Verdict and next step
+
+Forecast-based booking is **promising but not proven**. In the next modeling cycle: select on near-end late rate and scenario cost as well as RMSE; test a cautious (lower-quantile) lifetime estimate and a larger buffer; evaluate on a fresh, independent fleet; and obtain operator cost and lead-time data before claiming savings. [Final evaluation](13-task9-evaluation-and-enhancement.md)
+
+## Data and sources
+
+- Derived tables: [business-impact.csv](../reports/results/task9/business-impact.csv), [business-hypotheses.csv](../reports/results/task9/business-hypotheses.csv). Inputs: [test-policy.csv](../reports/results/task9/test-policy.csv), [validation-policy.csv](../reports/results/task9/validation-policy.csv), [test-metrics.csv](../reports/results/task9/test-metrics.csv), [development-metrics.csv](../reports/results/task9/development-metrics.csv), [test-error-breakdown.csv](../reports/results/task9/test-error-breakdown.csv).
+- Air Cargo Week (2025). [The real cost of AOG](https://aircargoweek.com/the-real-cost-of-aog/) — unplanned removals 30–50 % dearer than planned.
+- Air Cargo Week (20 March 2026). [The true cost of engine maintenance](https://aircargoweek.com/the-true-cost-of-engine-maintenance/) — narrow-body performance-restoration shop visit USD 0.5–1.5 M excl. LLPs.
+- IATA (January 2026). [Maintenance Cost data eXchange (MCX) — Executive Report, FY2024 Data, public version](https://www.iata.org/contentassets/8437020db31a4717b70677d9b06b1a45/fy2024-mcx-report_public.pdf) — USD 104 bn MRO spend in 2024; engines about 50 %.
+- Spiegel, S., Mueller, F., Weismann, D., & Bird, J. (2018). [Cost-sensitive learning for predictive maintenance](https://arxiv.org/abs/1809.10979). arXiv:1809.10979.
+- Arias Chao, M., Kulkarni, C., Goebel, K., & Fink, O. (2021). [Aircraft engine run-to-failure dataset under real flight conditions for prognostics and diagnostics](https://doi.org/10.3390/data6010005). *Data*, 6(1), 5.
+- Full register: [references.md](references.md).
+
+## AI-use declaration
+
+Claude (Anthropic) assisted Denzel with this report, the business-impact web page and charts, the generating script, and a check of the reference register. All numbers are read from the team's saved Task 9 outputs. The team is responsible for reviewing the interpretation and submitted wording. [AI assistance log](ai-use-log.md)

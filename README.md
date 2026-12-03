@@ -13,7 +13,7 @@ The lecturer approved the topic and dataset. Task 1 and both Task 2 reports docu
 
 DS01 and DS02 are available locally under `data/raw/`. Task 4 prepares 1,542 flight rows across training (574), validation (343), test (543), and quarantine (82). It produces a 20-column starting set and a 50-column set for later experiments. The original local download-version match and cross-subset independence remain unproven.
 
-**Tasks 7–9** cover the design, model training, validation and the frozen test comparison. The age baseline had the lowest fixed-validation RMSE at **8.38 cycles**. Lifetime Ridge had the lowest test RMSE at **10.56 cycles**. Its booking policy still produced **five simulated failures across seven test histories**. [Task 8 implementation](docs/10-task8-implementation.md) · [Task 9 final evaluation](docs/13-task9-evaluation-and-enhancement.md)
+**Tasks 7–9** cover the design, model training, validation and the frozen test comparison. The age baseline had the lowest fixed-validation RMSE at **8.38 cycles**. Lifetime Ridge had the lowest test RMSE at **10.56 cycles**. Its booking policy still produced **five simulated failures across seven test histories**. [Task 8 implementation](docs/10-task8-implementation.md) · [Task 9 final evaluation](docs/13-task9-evaluation-and-enhancement.md) · [Task 9 business impact](business.html)
 
 ## Milestone presentation archive
 
@@ -93,6 +93,7 @@ Prepare the versioned data first. Development fits the reference models and the 
 python scripts/run_task8_task9.py develop
 python scripts/run_task8_task9.py evaluate
 python scripts/build_task9_figures.py
+python scripts/build_task9_business_page.py
 ```
 
 The tracked CSV and JSON files support review without rerunning training. For a separate reproduction, pass the same `--output-root` directory to both model commands and to the figure script. [Task 8 implementation](docs/10-task8-implementation.md#4-save-the-models-and-hand-off-to-evaluation) · [Frozen selection](reports/results/task9/selection.json) · [Held-out evaluation](docs/12-task9-test-evaluation.md)
@@ -133,6 +134,7 @@ Operating conditions come from real flight profiles; engine degradation and sens
 | [docs/10-task8-implementation.md](docs/10-task8-implementation.md), [scripts/run_task8_task9.py](scripts/run_task8_task9.py) | Train the references and regressors, assess on fixed validation and save the fitted models |
 | [docs/11-task9-validation-analysis.md](docs/11-task9-validation-analysis.md), [experiment log](reports/results/task9/experiment-log.csv) | Grouped CV, eleven configurations and the frozen selection |
 | [docs/12-task9-test-evaluation.md](docs/12-task9-test-evaluation.md), [docs/13-task9-evaluation-and-enhancement.md](docs/13-task9-evaluation-and-enhancement.md) | Held-out errors, booking-alert confusion counts, business scenario and final assessment |
+| [docs/14-task9-business-impact.md](docs/14-task9-business-impact.md), [business.html](business.html), [scripts/build_task9_business_page.py](scripts/build_task9_business_page.py) | Money saved, costed and changed per policy, compared with the business case and success criteria |
 | [docs/glossary.md](docs/glossary.md), [docs/decisions.md](docs/decisions.md), [docs/references.md](docs/references.md), [docs/literature-notes.md](docs/literature-notes.md) | Plain-language terms, explicit decisions and source register |
 | [scripts/run_notebooks.py](scripts/run_notebooks.py), [scripts/build_reports.py](scripts/build_reports.py), [scripts/check_project.py](scripts/check_project.py) | End-to-end execution, report rebuilding and repeatable validation |
 | [docs/ai-use-log.md](docs/ai-use-log.md) | Concise AI assistance and review disclosure |
@@ -172,6 +174,7 @@ GR05-Predictive-Maintenance/
 │   ├── 11-task9-validation-analysis.md
 │   ├── 12-task9-test-evaluation.md
 │   ├── 13-task9-evaluation-and-enhancement.md
+│   ├── 14-task9-business-impact.md
 │   ├── glossary.md
 │   ├── literature-notes.md
 │   ├── decisions.md
@@ -217,7 +220,7 @@ Install `requirements-presentation.txt` for deck regeneration; omit `--presentat
 
 ## Project website
 
-The [homepage](index.html) summarizes the project and presents the [main modeling findings](index.html#findings). The [data findings](findings.html), [preparation walkthrough](preparation.html) and [descriptive dashboard](analysis.html) cover the earlier analysis in detail. The [progress map](progress.html) links every task through Task 9 to its evidence. All pages use static HTML. Optional JavaScript handles turbine motion and engine-table filters, with support for reduced-motion preferences.
+The [homepage](index.html) summarizes the project and presents the [main modeling findings](index.html#findings). The [data findings](findings.html), [preparation walkthrough](preparation.html) and [descriptive dashboard](analysis.html) cover the earlier analysis in detail. The [progress map](progress.html) links every task through Task 9 to its evidence, and the [business-impact page](business.html) shows what each model saved or cost in the planning scenario. All pages use static HTML. Optional JavaScript handles turbine motion and engine-table filters, with support for reduced-motion preferences.
 
 Open `index.html` locally. To publish from the repository root on GitHub Pages, select **Settings → Pages → Deploy from a branch → main → /(root)**. The default Pages address for this repository is `https://cukowski.github.io/GR05-Predictive-Maintenance/`. [Publishing-source instructions](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
 
@@ -244,4 +247,4 @@ Keep changes and commits meaningful. Do not commit raw datasets, credentials, en
 
 ## AI-use declaration
 
-GR05 used AI assistance for parts of the project documentation and code, including OpenAI Codex for the Tasks 8–9 workflow, figures and reports. The team is responsible for reviewing the methods, results and submitted wording. [AI assistance log](docs/ai-use-log.md)
+GR05 used AI assistance for parts of the project documentation and code, including OpenAI Codex for the Tasks 8–9 workflow, figures and reports, and Claude (Anthropic) for the Task 9 business-impact page and the reference check. The team is responsible for reviewing the methods, results and submitted wording. [AI assistance log](docs/ai-use-log.md)
