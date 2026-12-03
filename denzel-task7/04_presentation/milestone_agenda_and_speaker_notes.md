@@ -77,7 +77,7 @@ Order matters — each slide builds on the previous:
 | 26 | **Enhancement candidate — gradient boosting with a cautious (quantile) prediction** | "Predicts a deliberately careful RUL — matches the asymmetric cost." Task 9. |
 | 27 | **Why not deep learning (yet)?** — LSTM/CNN are state of the art on N-CMAPSS, but need many trajectories; we have six training groups; less interpretable | Shows we know the literature. |
 
-Matches the milestone deck: slide 34 (Selçuk, linear regression), slide 36 (Denzel, random forest).
+Matches the milestone deck: slide 34 (Selçuk, linear regression), slide 36 (Denzel, random forest). *3 Dec note: Task 8 implemented ordinary linear regression, not Ridge; for the final presentation add the Task 9 enhancement (Lifetime Ridge) and the business result.*
 
 ## Section 6 — Solution plan & next steps (Task 6: "Explain next steps including timeline")
 

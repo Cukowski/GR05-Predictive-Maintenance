@@ -2,7 +2,7 @@
 
 **Thursday 19 November 2026 · 12:23–12:41 (Berlin time)**
 
-This guide records the milestone route, rehearsal material and the state of the analysis at that point. The project has since completed Tasks 8–9. [Current model evaluation](../../docs/13-task9-evaluation-and-enhancement.md) · [Current progress map](../../progress.html)
+This guide records the milestone route, rehearsal material and the state of the analysis at that point. The project has since completed Tasks 8–9. Task 8 fitted the two references, linear regression and random forest; Task 9 froze Lifetime Ridge as the enhancement. Age baseline led validation (RMSE 8.38); Lifetime Ridge led test (10.56) but its booking rule failed on 5 of 7 test engines; linear regression gave the only clear scenario saving (−22.6 % cost per flight, 0/7 failures). [Current model evaluation](../../docs/13-task9-evaluation-and-enhancement.md) · [Current progress map](../../progress.html)
 
 | Slot | Presenter | Slides | Focus |
 | --- | --- | --- | --- |
@@ -103,7 +103,7 @@ Practise this without memorizing every number. Be able to explain why each numbe
 
 **What about the other sensors?** Their correlations differ; core speed even changes sign across training histories. A universal threshold is not justified. Small pooled delta correlations do not prove the absence of nonlinear predictive information.
 
-**Why linear regression and random forest?** Linear regression is transparent; random forest is a manageable nonlinear comparison. Neither has been fitted here. Both must be compared on the same group-aware protocol against simple constants.
+**Why linear regression and random forest?** Linear regression is transparent; random forest is a manageable nonlinear comparison. Neither has been fitted here *(as of 19 November; both were fitted in Task 8)*. Both must be compared on the same group-aware protocol against simple constants.
 
 **What is MAE/RMSE?** MAE averages absolute cycle errors; RMSE emphasizes larger errors and remains in cycles. Report per-engine and macro-average errors as well as overall results.
 

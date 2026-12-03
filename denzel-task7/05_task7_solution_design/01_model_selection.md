@@ -30,7 +30,7 @@
 |---|---|---|---|---|---|---|
 | **Mean-RUL baseline** | Always predicts the training average | — | ✔✔ | none | — | **Chosen** (floor) |
 | **Age-based baseline** | Average life minus flights already flown — uses no sensors | — | ✔✔ | none | via buffer | **Chosen** (= "fixed-schedule thinking") |
-| **Ridge (linear) regression** | Weighted sum of features with a penalty against extreme weights | ✘ | ✔✔ | low | via buffer | **Chosen** — transparent reference |
+| **Ridge (linear) regression** | Weighted sum of features with a penalty against extreme weights | ✘ | ✔✔ | low | via buffer | **Chosen** — transparent reference *(implemented as ordinary linear regression in Task 8; Ridge α = 1, 10 tested in Task 9 — see note in §3.1)* |
 | **Random Forest** | Average of many decision trees, each trained on a random sample of flights and features | ✔ | ✔ (feature importance) | low–medium | via buffer; spread of trees | **Chosen** — main non-linear model |
 | **Lifetime Ridge** *(added in Task 9, see addendum)* | Ridge predicts the engine's total lifetime from the flight features; RUL = predicted lifetime − flights already flown | ✘ | ✔✔ | low | via buffer | **Frozen Task 9 enhancement** (selected 3 Dec) |
 | **Gradient boosting** (HistGradientBoosting) | Trees added one after another, each correcting the previous errors | ✔✔ | ✔ (importance) | medium | ✔ **quantile loss** | **Chosen as Task 9 enhancement** |
@@ -49,6 +49,7 @@
 * **How:** each feature gets a weight; the prediction is the weighted sum. The ridge penalty keeps weights small and stable when features are correlated (many of our sensors are).
 * **Business fit:** a planner or auditor can read *"each +1 K in mean T48 lowers predicted RUL by x flights"*. It is the benchmark for whether added complexity is justified.
 * **Limit:** cannot represent the non-linear engine response or the interaction between thrust and wear (toy demo: ~20 % higher RMSE than Random Forest).
+* **What was implemented (3 Dec note):** to match the milestone deck, Task 8 used **ordinary linear regression with an intercept** (Selçuk), not Ridge. Ridge (α = 1 and 10) was tested only as a Task 9 enhancement. On real N-CMAPSS data the toy ranking reversed: linear regression generalised better than random forest (validation RMSE 13.60 vs 17.01; test 12.46 vs 14.64). [Task 8 results](../../docs/10-task8-implementation.md#3-assess-initial-training-and-validation-performance)
 
 ### 3.2 Random Forest — "the main recommendation for our data" (suggested: Denzel's algorithm)
 * **How:** grows hundreds of decision trees ("if T48 > … and altitude < … then …"), each on a random sample of flights and features, and averages their predictions [Breiman, 2001].
@@ -60,16 +61,18 @@
   5. **Spread across trees** → a rough measure of uncertainty that can enlarge the safety buffer for uncertain engines.
 * **Business fit:** in our toy comparison, RF reached the lowest test RMSE (≈ 5.1 vs 7.7 flights for the age baseline) and ≈ 12 % lower cost per flight than a safety-first schedule.
 * **Limits:** cannot predict beyond the RUL range seen in training; piecewise-constant predictions; must be validated by engine groups because it can memorise engine-specific patterns.
+* **What happened (3 Dec note):** this limit materialised. Training RMSE was 7.97 but fixed-validation RMSE 17.01 — the largest train-to-validation gap of the four Task 8 models — and its frozen booking rule failed on 4 of 7 test engines. The toy-fleet advantage did not carry over to the real data.
 
 ### 3.3 Gradient boosting with a cautious quantile — "the enhancement candidate" (Task 9)
 * **How:** builds trees sequentially, each fixing the remaining errors [Friedman, 2001]. With **quantile loss (q = 0.3)** it predicts a value the true RUL exceeds about 70 % of the time — a deliberately careful estimate.
 * **Business fit:** builds the **asymmetric cost** directly into the model instead of only adding a buffer afterwards. Toy result: late-prediction rate fell from ~59 % (RF) to **~37 %**, with two simulated failures on toy test versus four for RF and one for Ridge, and the lowest scenario cost per flight.
 * **Limits:** more hyperparameters; quantile must be chosen on validation, not test.
+* **What happened (3 Dec note):** run in Task 9 as `boost_20` and `boost_q30_20` (q = 0.3). The quantile version cut the validation late rate from 37.9 % to 21.3 %, but its RMSE rose to 20.57 and it was not frozen. [Validation analysis](../../docs/11-task9-validation-analysis.md)
 
 ### 3.4 Suggested split for "one algorithm per student" (Task 6)
 | Student | Algorithm | Story |
 |---|---|---|
-| Selçuk | Ridge regression (+ baselines) | Transparency, benchmark |
+| Selçuk | Ridge regression (+ baselines) — delivered as ordinary linear regression | Transparency, benchmark |
 | Denzel | Random Forest | Non-linearity, flight-profile interactions |
 | Joint (Task 9) | Gradient boosting, quantile | Asymmetric business cost |
 | Joint (Task 9, added 3 Dec) | Lifetime Ridge | Frozen enhancement; see §3.5 |

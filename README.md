@@ -135,6 +135,7 @@ Operating conditions come from real flight profiles; engine degradation and sens
 | [docs/11-task9-validation-analysis.md](docs/11-task9-validation-analysis.md), [experiment log](reports/results/task9/experiment-log.csv) | Grouped CV, eleven configurations and the frozen selection |
 | [docs/12-task9-test-evaluation.md](docs/12-task9-test-evaluation.md), [docs/13-task9-evaluation-and-enhancement.md](docs/13-task9-evaluation-and-enhancement.md) | Held-out errors, booking-alert confusion counts, business scenario and final assessment |
 | [docs/14-task9-business-impact.md](docs/14-task9-business-impact.md), [business.html](business.html), [scripts/build_task9_business_page.py](scripts/build_task9_business_page.py) | Money saved, costed and changed per policy, compared with the business case and success criteria |
+| [docs/15-consistency-audit-tasks-1-8.md](docs/15-consistency-audit-tasks-1-8.md) | Tasks 1–8 papers checked against the final results, with dated corrections and open team items |
 | [docs/glossary.md](docs/glossary.md), [docs/decisions.md](docs/decisions.md), [docs/references.md](docs/references.md), [docs/literature-notes.md](docs/literature-notes.md) | Plain-language terms, explicit decisions and source register |
 | [scripts/run_notebooks.py](scripts/run_notebooks.py), [scripts/build_reports.py](scripts/build_reports.py), [scripts/check_project.py](scripts/check_project.py) | End-to-end execution, report rebuilding and repeatable validation |
 | [docs/ai-use-log.md](docs/ai-use-log.md) | Concise AI assistance and review disclosure |
@@ -175,6 +176,7 @@ GR05-Predictive-Maintenance/
 │   ├── 12-task9-test-evaluation.md
 │   ├── 13-task9-evaluation-and-enhancement.md
 │   ├── 14-task9-business-impact.md
+│   ├── 15-consistency-audit-tasks-1-8.md
 │   ├── glossary.md
 │   ├── literature-notes.md
 │   ├── decisions.md

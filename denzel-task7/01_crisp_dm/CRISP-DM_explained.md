@@ -54,8 +54,8 @@ flowchart LR
 | 2 Data Understanding | **Task 2** Data Inventory & Access, **Task 3** Data Understanding, **Task 5** Initial Descriptive Analysis | Data Inventory & Access Report, EDA notebook (`findings.html`), descriptive dashboard | Done (`findings.html`, `analysis.html`); reader-friendly summary in [`../03_data/`](../03_data/) |
 | 3 Data Preparation | **Task 4** Data Preparation | `preparation.html`, `notebooks/02-preprocessing.ipynb`, `docs/06-data-preparation.md`, version `task4-v1-f8ab427897d5` | Done |
 | *(checkpoint)* | **Task 6** Milestone Presentation | Slides | Done; agenda reworked in [`../04_presentation/`](../04_presentation/) |
-| 4 Modeling | **Task 7** Solution Design, **Task 8** Implementation | Model selection, architecture, metrics, experimental plan, baseline + models | Task 7 in [`../05_task7_solution_design/`](../05_task7_solution_design/) |
-| 5 Evaluation | **Task 9** Evaluation & Enhancement | Validation report, enhancement log, test report, error analysis | Planned |
+| 4 Modeling | **Task 7** Solution Design, **Task 8** Implementation | Model selection, architecture, metrics, experimental plan, baseline + models | Done (3 Dec): Task 7 in [`../05_task7_solution_design/`](../05_task7_solution_design/) and [`docs/09`](../../docs/09-task7-solution-design.md); Task 8 in [`docs/10`](../../docs/10-task8-implementation.md) |
+| 5 Evaluation | **Task 9** Evaluation & Enhancement | Validation report, enhancement log, test report, error analysis | Done (3 Dec): [`docs/11`–`14`](../../docs/13-task9-evaluation-and-enhancement.md) |
 | 6 Deployment | (not a graded task) | Deployment *concept*: how a maintenance planner would use the output | Concept in Task 7 workflow |
 
 \* Status as understood by Denzel on 26 Nov 2026 — confirm with Selçuk.

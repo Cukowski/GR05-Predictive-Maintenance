@@ -47,7 +47,7 @@ If a relationship were **linear**, doubling the cause would double the effect, a
 | **Data understanding** | A high sensor value is ambiguous: *demanding flight* or *worn engine*? Plots of raw sensors over time mix both. |
 | **Data preparation (Task 4)** | Keep flight conditions (W) as features; build flight-level means/spreads; physically motivated ratios (e.g. pressure ratios, T48−T50) that partly cancel operating-condition effects. Exclude θ and x_v (not available in reality). |
 | **Model choice (Task 7)** | A straight-line model can only approximate F. Tree ensembles (Random Forest, gradient boosting) can represent non-linear effects and interactions without us writing the equations. We still keep a linear model as a **transparent reference**. |
-| **Evidence** | Toy demo `06_code/04_…py`: Random Forest ≈ 20 % lower RMSE than linear; flight conditions help the linear model. |
+| **Evidence** | Toy demo `06_code/04_…py`: Random Forest ≈ 20 % lower RMSE than linear; flight conditions help the linear model. **Real data (Task 8–9, 3 Dec):** the reverse — linear regression beat random forest on validation (RMSE 13.60 vs 17.01) and test (12.46 vs 14.64). With six training engine groups, the forest overfitted; non-linearity did not pay off yet. |
 
 ## 4. Note 2 — validation depends on the flight profile
 

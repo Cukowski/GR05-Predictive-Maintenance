@@ -90,6 +90,10 @@ Trigger tuned on validation engines = 5 flights lead time + 7 flights buffer. On
 
 **Honest reading:** all ML models beat both baselines on accuracy and cost. But triggers tuned to ≤ 2 % failures on validation engines did not fully hold on test engines (2–4 of 30 failed; the safety-first schedule also had 3). With few engines, thresholds are uncertain → our design adds margin and favours the cautious model (see Task 7 docs).
 
+### Result 6 — real N-CMAPSS test engines (Task 9, added 3 Dec 2026)
+
+Results 1–5 come from the toy fleet. The same cost model on the seven real held-out N-CMAPSS histories gave: linear regression **−22.6 %** cost per flight with 0/7 failures; the selected Lifetime Ridge **+3.0 %** with 5/7 failures; random forest −1.7 % with 4/7. The fixed reference here is a 62-cycle schedule learned from training lifetimes (1/7 failures), not the ≤ 2 % safety-first interval used in the toy runs, so the percentages are not directly comparable. The direction of the toy result held for the cautious model; the toy ranking of models did not. [Business impact](../../docs/14-task9-business-impact.md)
+
 ## 4. From scenario to a company: the savings formula
 
 Because N-CMAPSS uses accelerated ageing, absolute dollars per cycle do not transfer. The *structure* of the saving does. For a real operator:
