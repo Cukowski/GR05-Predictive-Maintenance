@@ -1,0 +1,36 @@
+
+Data source: toy fleet (illustrative only)
+Engines  train=70  valid=0  test=30   features=14   RUL cap=50.0
+
+VALIDATION KPIs (used for choosing models and triggers)
+                                      MAE_cycles  RMSE_cycles  bias_cycles(+late)  NASA_score_mean  PHM21_score  late_rate  alpha20_accuracy  MAE_critical(RUL<=20)  late_rate_critical(RUL<=20)
+model
+0a Baseline (mean RUL)                     16.76        19.73               -2.10             5.39        12.56       0.48              0.19                  20.29                         1.00
+0b Baseline (age-based)                     7.09         8.27                0.27             1.02         4.65       0.52              0.54                   6.51                         0.57
+1 Ridge regression                          5.52         7.40               -2.02             0.74         4.07       0.43              0.73                   3.44                         0.61
+2 Random Forest                             5.27         7.42               -2.10             0.73         4.07       0.45              0.76                   2.61                         0.67
+3 Gradient boosting                         5.18         7.38               -2.10             0.72         4.05       0.45              0.77                   2.44                         0.65
+4 Gradient boosting (cautious q=0.3)        5.53         7.81               -3.88             0.74         4.28       0.30              0.74                   2.19                         0.49
+
+TEST KPIs (reported once, never used for choices)
+                                      MAE_cycles  RMSE_cycles  bias_cycles(+late)  NASA_score_mean  PHM21_score  late_rate  alpha20_accuracy  MAE_critical(RUL<=20)  late_rate_critical(RUL<=20)
+model
+0a Baseline (mean RUL)                     16.20        18.98               -1.14             4.99        11.98       0.49              0.19                  20.29                         1.00
+0b Baseline (age-based)                     6.26         7.66                2.06             0.98         4.32       0.62              0.64                   6.20                         0.67
+1 Ridge regression                          4.95         6.48               -0.78             0.64         3.56       0.47              0.76                   3.75                         0.62
+2 Random Forest                             4.63         6.34               -1.02             0.60         3.47       0.49              0.80                   2.71                         0.70
+3 Gradient boosting                         4.63         6.39               -1.07             0.61         3.50       0.47              0.79                   2.56                         0.64
+4 Gradient boosting (cautious q=0.3)        4.81         6.61               -2.80             0.60         3.60       0.32              0.79                   2.29                         0.51
+
+BUSINESS OUTCOME on test engines (trigger chosen on validation, <=2 % failure constraint)
+                                          policy  trigger_chosen_on_validation  failures_in_service  mean_wasted_life_cycles  life_used_%  cost_per_cycle_kusd  cost_vs_safe_fixed_%
+                          0a Baseline (mean RUL)                          31.0                    0                    56.97         9.53               333.33                704.96
+                         0b Baseline (age-based)                          20.0                    3                    12.13        80.73                41.41                  0.00
+                              1 Ridge regression                          15.0                    0                     7.33        88.35                35.95                -13.19
+                                 2 Random Forest                          12.0                    2                     5.90        90.63                36.27                -12.40
+                             3 Gradient boosting                          12.0                    1                     5.87        90.68                35.64                -13.94
+            4 Gradient boosting (cautious q=0.3)                          10.0                    3                     4.60        92.69                36.07                -12.91
+Reference: fixed interval, safety-first (51 fl.)                           NaN                    3                    12.13        80.73                41.41                  0.00
+
+Model with best validation NASA score (non-baseline): 3 Gradient boosting
+Saved to /home/claude/branch/denzel-task7/06_code/outputs

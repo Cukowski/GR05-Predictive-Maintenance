@@ -11,7 +11,9 @@ Estimating aircraft engine **Remaining Useful Life (RUL), in flight cycles**, us
 
 The lecturer approved the topic and dataset. Task 1 and both Task 2 reports document the scope, working roles, success criteria and source constraints. **Tasks 3–5** have executed notebooks, reproducible evidence, and separate findings, preparation and analysis pages. Task 4 produced versioned local flight datasets and fitted preprocessing. The milestone PDF and standalone Python submission are available below.
 
-DS01 and DS02 are available locally under `data/raw/`. The analysis scans every numeric field and reports structure, engine/flight counts, RUL label checks, summary statistics, and six data quality dimensions. Sampled distributions and outlier/duplicate diagnostics are labelled with their scope. Task 4 prepares 1,542 flight rows: 574 training, 343 validation, 543 test, and 82 quarantined for a possible cross-subset test-history link. It fits preprocessing only, with 50 candidate model columns and a simpler 20-column baseline selection. No RUL prediction model, MAE/RMSE result, or measured maintenance savings is claimed. Current source version/license labels are recorded. The original local download-version match and cross-subset independence remain unproven.
+DS01 and DS02 are available locally under `data/raw/`. Task 4 prepares 1,542 flight rows across training (574), validation (343), test (543), and quarantine (82). It produces a 20-column starting set and a 50-column set for later experiments. The original local download-version match and cross-subset independence remain unproven.
+
+**Task 7** defines the modeling approach, system workflow, metrics, and experimental plan. **Task 8** has started with the two no-sensor baselines on fixed validation. The age-based reference scored 8.38 cycles RMSE and is the benchmark for the linear regression and random forest comparison. [Solution design](docs/09-task7-solution-design.md) · [Baseline validation results](reports/results/task8/baseline-validation.csv)
 
 ## Presentation readiness — V6
 
@@ -87,7 +89,7 @@ To regenerate the presentation, install optional dependencies with `python -m pi
 
 **How accurately can machine-learning regression models estimate the remaining useful life of simulated aircraft engines using N-CMAPSS sensor and operational data, compared with a simple baseline?**
 
-Follow **CRISP-DM**: business understanding → data understanding → preparation → modeling → evaluation → business implications. Start with a manageable DS01 pilot, candidate operating/sensor channels, and simple baselines before comparing regression models such as linear regression or random forest. Define the prediction point, separate engines across training/validation/test, and fit preprocessing only on training engines. Report MAE/RMSE in flight cycles and per-engine errors later.
+Follow **CRISP-DM** from the planner's maintenance decision through data understanding, preparation, modeling and evaluation. Use DS01 and DS02 to compare linear regression and random forest against the same baselines. Predict after each completed flight, separate related engine histories across splits, and fit preprocessing on training data.
 
 Operating conditions come from real flight profiles; engine degradation and sensor responses are **simulated**. This is an offline academic project. Real-world aviation suitability and demonstrated financial benefits are outside scope. Dataset-scoped engine histories across subsets must not automatically be treated as independent engines.
 
@@ -115,6 +117,8 @@ Operating conditions come from real flight profiles; engine degradation and sens
 | [src/preprocessing.py](src/preprocessing.py), [config/preprocessing.json](config/preprocessing.json) | Flight preparation and explicit split/feature policies |
 | [scripts/prepare_data.py](scripts/prepare_data.py), [scripts/build_task4_report.py](scripts/build_task4_report.py) | Create/verify local data versions and rebuild Task 4 report/page |
 | [docs/08-progress-audit.md](docs/08-progress-audit.md), [progress.html](progress.html) | V6 Task 1–5 evidence audit and progress-session route |
+| [docs/09-task7-solution-design.md](docs/09-task7-solution-design.md) | Task 7 deliverables and Tasks 8–9 experimental plan |
+| [scripts/run_task8_baselines.py](scripts/run_task8_baselines.py), [baseline-validation.csv](reports/results/task8/baseline-validation.csv) | Reproduce and inspect the first Task 8 validation comparison |
 | [docs/glossary.md](docs/glossary.md), [docs/decisions.md](docs/decisions.md), [docs/references.md](docs/references.md), [docs/literature-notes.md](docs/literature-notes.md) | Plain-language terms, explicit decisions and source register |
 | [scripts/run_notebooks.py](scripts/run_notebooks.py), [scripts/build_reports.py](scripts/build_reports.py), [scripts/check_project.py](scripts/check_project.py) | End-to-end execution, report rebuilding and repeatable validation |
 | [docs/ai-use-log.md](docs/ai-use-log.md) | Concise AI assistance and review disclosure |
@@ -201,9 +205,9 @@ Open `index.html` locally. For GitHub Pages, after reviewing and pushing select 
 
 ## Next steps and milestones
 
-1. Use [the current progress audit](docs/08-progress-audit.md) for 12 November; review the reports and practise explaining rows, labels, features and splits.
-2. Rehearse both seven-minute milestone segments and the handoff. Review the documented source and independence limits.
-3. Train a transparent baseline on the smaller feature selection, then compare a simple regressor using development-engine validation before final test.
+1. Use the [Task 7 design](docs/09-task7-solution-design.md) for the model, feature and evaluation choices.
+2. Compare the Task 8 linear regression and random forest on the same fixed validation split as the [two baselines](reports/results/task8/baseline-validation.csv).
+3. Use validation findings to select Task 9 enhancements. Record the choices before measuring initial and enhanced models on the supplied test set.
 
 | Date | Milestone |
 |---|---|
@@ -211,6 +215,7 @@ Open `index.html` locally. For GitHub Pages, after reviewing and pushing select 
 | 29 October 2026 | Task 4 pipeline executed; prepared local version and model matrices available, team review pending |
 | 12 November 2026 | Progress / Task 6 preparation session |
 | 19 November 2026 | Milestone presentation, per lecturer overview slide 9 |
+| 3 December 2026 | Task 7 design integrated and Task 8 validation baselines recorded |
 | 21 January 2027 | Final modeling, evaluation, business discussion, and presentation |
 
 Planning: [Google Sheet roadmap](https://docs.google.com/spreadsheets/d/17AP7LQW_lRiLAHCcqhy8QmZdgw_bXJETPD5y3_tOEiU/edit).

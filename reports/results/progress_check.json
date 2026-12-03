@@ -1,10 +1,10 @@
 {
-  "checked_at": "2026-11-18T18:49:01.372508+01:00",
+  "checked_at": "2026-12-03T10:07:01.052243+01:00",
   "status": "passed",
   "raw_hashes_checked": true,
   "local_data_checked": true,
   "http_checked": true,
-  "checker_sha256": "af1d7684ac7c5314055c712377d70d3716e7af67e63e235485b9fe59862d5c89",
+  "checker_sha256": "f27a2f74af5ee50f7ec6c4cef4a101b6c9ea30b32104d3b24fa658b7b01531c7",
   "prepared_version": "task4-v1-f8ab427897d5",
   "results": [
     {
@@ -20,7 +20,7 @@
     {
       "check": "HTML and documentation links",
       "status": "passed",
-      "detail": "293 local references checked; HTML tags/IDs and image alternatives valid"
+      "detail": "319 local references checked; HTML tags/IDs and image alternatives valid"
     },
     {
       "check": "Executed notebooks",
@@ -53,6 +53,11 @@
       "detail": "Tracked source hashes and current Task 4 version match; training insights recalculated; six analysis charts present"
     },
     {
+      "check": "Task 7 design and Task 8 baseline evidence",
+      "status": "passed",
+      "detail": "Four design deliverables; both baseline scores reproduced on fixed validation"
+    },
+    {
       "check": "Progress/milestone dates and presentation artifacts",
       "status": "passed",
       "detail": "19 Nov 12:23\u201312:41, 7+7+4 minutes, 15 live/Q&A slides, 41 total. Topic counts, speaker scripts, source links, PDF page counts, embedded motion and click transitions verified."
@@ -82,14 +87,13 @@
   ],
   "tasks_1_to_5": "technical deliverables available for progress review",
   "human_actions": [
-    "Confirm working roles and speaking allocation",
-    "Review explanations and rehearse for 19 November",
-    "Preview PPTX in presentation application"
+    "Review Task 7 model roles and proposed business KPI targets",
+    "Review the Tasks 8\u20139 error analysis and final presentation narrative"
   ],
   "limitations": [
     "Original local download-version match/upstream reference checksum not established",
     "Cross-subset independence unresolved",
-    "No predictive model trained or operational/business outcomes measured",
+    "Sensor-based regressor comparison and operational outcome measurement remain pending",
     "Static website source checked locally; external deployment not performed"
   ]
 }

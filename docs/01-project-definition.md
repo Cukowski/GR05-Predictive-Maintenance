@@ -19,11 +19,11 @@ RUL is a numerical count of remaining flight cycles, not a fault-class label. Th
 1. Explain N-CMAPSS DS01/DS02 sources, schema, units, scales and quality limitations.
 2. Prepare reproducible flight-level features from the two local files, maintaining source identity.
 3. Preserve supplied test histories, group equal unit IDs conservatively across subsets, and quarantine DS02 development unit 10 because the same ID is supplied test in DS01.
-4. Establish transparent constant RUL references; then compare linear regression and random forest using development-engine validation.
+4. Establish constant and age-based RUL references, then compare linear regression and random forest using development-engine validation.
 5. Report errors in cycles, engine-level differences, overoptimistic estimates and limitations.
 6. Explain plausible maintenance-planning implications without claiming measured savings or operational suitability.
 
-Tasks 3–5 currently provide the data evidence and preparation; objective 4's predictive model experiments and objective 5's model scores remain later work. The integrated representation has 1,542 flight rows, 45 numeric candidates and a 20-column simpler modeling selection after transformation. DS01-only refitting remains a possible sensitivity experiment.
+Tasks 3–5 provide the data evidence and preparation. Task 7 sets the comparison protocol, and the two no-sensor references have fixed-validation scores. The integrated representation has 1,542 flight rows, 45 numeric candidates and a 20-column starting set after transformation. DS01-only refitting remains a possible sensitivity experiment. [Solution design](09-task7-solution-design.md)
 
 Constraints: two students; few independent engine groups; source/mission shift; simulated degradation and responses; whole-flight phase mixing; unresolved cross-subset identity. Deep learning, production deployment and operational aviation validation are outside the initial scope. No substantial raw dataset is committed to Git.
 
@@ -46,7 +46,7 @@ These roles do not imply lecturer approval or assert that each person independen
 | Reproducible input identity | Local raw SHA-256, schema/quality exports, prepared-version manifest | Available |
 | Leakage-resistant representation | Flight-end features; no target/hidden health in X; group-separated splits; training-only fitted preparation | Implemented and checked |
 | Complete descriptive evidence | Executed notebook, statistics, grouping, charts, documented findings/limits | Available |
-| Baseline-relative RUL performance | Compare MAE/RMSE in cycles against mean/median constant references on development groups | Planned; no scores yet |
+| Baseline-relative RUL performance | Compare MAE and RMSE in cycles against the training mean and age-based references on development groups | Reference scores recorded for the fixed-validation split |
 | Engine-level generalization | Per-engine errors and macro averages, with optimism/underprediction analysis | Planned |
 | Honest business interpretation | Separate observed statistics, proposed modeling, and hypothetical value | Applied in reports/slides |
 

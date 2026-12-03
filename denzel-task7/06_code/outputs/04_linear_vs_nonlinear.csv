@@ -1,0 +1,7 @@
+features,model,RMSE,NASA_score,late_rate
+sensors only,Linear (Ridge),8.012,0.946,0.539
+sensors only,Random Forest,6.458,0.663,0.552
+sensors + flight conditions,Linear (Ridge),7.692,0.889,0.534
+sensors + flight conditions,Random Forest,6.377,0.65,0.553
+sensors + conditions + history,Linear (Ridge),7.655,0.882,0.532
+sensors + conditions + history,Random Forest,6.441,0.661,0.549

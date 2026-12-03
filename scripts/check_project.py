@@ -210,6 +210,18 @@ def main():
     assert info['training_flights']==574 and info['conservative_groups']==6
     assert len(list((ROOT/'reports/figures/task5').glob('0*.svg')))==6
     record('Task 5 provenance and findings','Tracked source hashes and current Task 4 version match; training insights recalculated; six analysis charts present')
+    design = (ROOT/'docs/09-task7-solution-design.md').read_text()
+    for section in ('Model selection','System architecture','Evaluation metrics','Experimental plan'):
+        assert f'## {section}\n' in design, section
+    baselines = pd.read_csv(ROOT/'reports/results/task8/baseline-validation.csv')
+    assert baselines.model.tolist() == ['mean_rul', 'age_based']
+    assert baselines.prepared_version.eq(manifest['version_id']).all()
+    if not args.skip_local_data:
+        from run_task8_baselines import run_baselines
+        pd.testing.assert_frame_equal(run_baselines(), baselines, atol=1e-8, rtol=1e-8)
+    record('Task 7 design and Task 8 baseline evidence', 'Four design deliverables; ' +
+           ('verified baseline export structure and version' if args.skip_local_data else
+            'both baseline scores reproduced on fixed validation'))
     full_slides, live_slides = check_milestone()
     forbidden=['Milestone: 12 Nov working date','Working presentation date: **12 November','presentation is tomorrow','P2 definition/unit requires source confirmation']
     for path in [ROOT/'README.md',ROOT/'presentations/milestone/readiness-guide.md',*(ROOT/'docs').glob('*.md'),*(ROOT).glob('*.html')]:
@@ -239,8 +251,9 @@ def main():
     report=dict(checked_at=datetime.now(ZoneInfo('Europe/Berlin')).isoformat(),status='passed',raw_hashes_checked=args.raw_hashes and not args.skip_local_data,
         local_data_checked=not args.skip_local_data,http_checked=args.http_check,checker_sha256=sha256(Path(__file__)),prepared_version=manifest['version_id'],results=results,notebooks=notebook_data,
         tasks_1_to_5='technical deliverables available for progress review',
-        human_actions=['Confirm working roles and speaking allocation','Review explanations and rehearse for 19 November','Preview PPTX in presentation application'],
-        limitations=['Original local download-version match/upstream reference checksum not established','Cross-subset independence unresolved','No predictive model trained or operational/business outcomes measured','Static website source checked locally; external deployment not performed'])
+        human_actions=['Review Task 7 model roles and proposed business KPI targets',
+                       'Review the Tasks 8–9 error analysis and final presentation narrative'],
+        limitations=['Original local download-version match/upstream reference checksum not established','Cross-subset independence unresolved','Sensor-based regressor comparison and operational outcome measurement remain pending','Static website source checked locally; external deployment not performed'])
     if args.write_report:
         dest=ROOT/'reports/results/progress_check.json';dest.write_text(json.dumps(report,indent=2)+'\n')
         print('Wrote',dest.relative_to(ROOT))

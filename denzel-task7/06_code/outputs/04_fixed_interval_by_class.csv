@@ -1,0 +1,4 @@
+flight_class,engines,failure_rate_pct,mean_wasted_flights
+1,35,0.0,22.0
+2,38,0.0,15.6
+3,47,2.1,11.3

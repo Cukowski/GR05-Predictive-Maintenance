@@ -2,7 +2,7 @@
 
 **GR05 · Industrial Analytics · WS 2026/27**<br>
 **Team:** Selçuk Ata Aksoy and Denzel Gregory Pragassa<br>
-**Updated:** 11 November 2026 · prepared for the 12 November progress session.<br>
+**Updated:** 3 December 2026 · decision rule and baseline comparison added after the milestone.<br>
 **Scope:** Offline student research; topic/dataset approved as reported by the team. No externally deployed system or measured economic outcome is claimed.
 
 ## Business problem and theoretical context
@@ -25,9 +25,11 @@ The industrial stakeholders are illustrative users, not organisations we claim t
 
 ## Research question and decision scenario
 
-**How accurately can classical regression models estimate engine RUL from operating/sensor data compared with simple constant baselines?**
+**How accurately can classical regression models estimate engine RUL from operating and sensor data compared with constant and age-based baselines?**
 
-Decision scenario: after a completed flight, a planner could review an RUL estimate alongside other approved maintenance information. Overestimation could encourage excessive confidence in remaining life; underestimation could prompt premature work. These are hypothetical implications, not observed errors or financial effects from this project. The dataset has no verified maintenance costs, downtime outcomes or economic intervention records.
+After a completed flight, the planner reviews the RUL estimate. In the decision simulation, an estimate at or below **lead time + buffer** prompts a booking. Longer lead time allows a shop slot and spare engine to be arranged. Overestimation can delay that booking and underestimation can waste usable flights.
+
+The toy-fleet demonstrations illustrate this trade-off. In two runs, the booking policy, using hypothetical costs, was around 16.7–19.1% cheaper per flight than the scenario's safety-first fixed interval, with zero simulated failures in those predictive-policy runs. N-CMAPSS supplies no verified maintenance costs or intervention outcomes. [Scenario inputs and results](../denzel-task7/02_business_case/02_value_and_savings.md)
 
 ## KPIs and success criteria
 
@@ -35,9 +37,10 @@ Decision scenario: after a completed flight, a planner could review an RUL estim
 |---|---|---|
 | MAE in flight cycles | Average absolute prediction error | Later model evaluation |
 | RMSE in flight cycles | Greater emphasis on large cycle errors | Later model evaluation |
-| Baseline-relative difference | Does a regressor improve on a constant mean/median reference? | Later development validation |
+| Baseline-relative difference | Does a regressor improve on the constant mean and age-based references? | References measured on fixed validation |
 | Per-engine errors and macro averages | Prevent repeated flights from masking engine differences | Later evaluation |
-| RUL optimism / error distribution | Examine potentially misleading overestimates | Later evaluation |
+| Mean NASA score and late-prediction rate | Compare the magnitude and frequency of optimistic RUL errors | Baseline scores recorded |
+| Simulated maintenance outcomes | Count failures, wasted life and hypothetical cost per flight | Compare policies after validation |
 | Split and preprocessing integrity | No related engine across active splits; training-only learned transforms | Implemented and tested |
 | Reproducibility and traceability | Raw identity, versioned features, executed outputs, source limits | Implemented and documented |
 
@@ -61,7 +64,7 @@ Task 5 uses 574 training flights, seven source histories but six conservative en
 - Current Kaggle metadata and its different license label are recorded in the inventory; the exact original download-version match is unproven.
 - The team must review the narrative and be able to explain individual contributions, including AI assistance.
 
-Next: compare constant baselines, linear regression and random forest using development-engine validation, then reserve supplied test for final model evaluation. No predictive model has yet been trained.
+Next, run linear regression and random forest on the same validation split as the two benchmarks. Assess the estimated remaining life and the consequences of acting on it. [Task 7 design](09-task7-solution-design.md) · [Baseline scores](../reports/results/task8/baseline-validation.csv)
 
 ## Sources
 

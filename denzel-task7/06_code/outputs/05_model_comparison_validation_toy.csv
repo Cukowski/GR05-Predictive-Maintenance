@@ -1,0 +1,7 @@
+model,MAE_cycles,RMSE_cycles,bias_cycles(+late),NASA_score_mean,PHM21_score,late_rate,alpha20_accuracy,MAE_critical(RUL<=20),late_rate_critical(RUL<=20)
+0a Baseline (mean RUL),16.726,19.618,-0.0,5.67,12.644,0.51,0.21,22.397,1.0
+0b Baseline (age-based),7.089,8.272,0.273,1.024,4.648,0.516,0.542,6.514,0.571
+1 Ridge regression,4.931,6.222,0.102,0.641,3.432,0.535,0.747,4.055,0.578
+2 Random Forest,4.344,5.759,0.021,0.561,3.16,0.539,0.808,2.593,0.682
+3 Gradient boosting,4.353,5.837,-0.026,0.568,3.202,0.541,0.805,2.462,0.639
+4 Gradient boosting (cautious q=0.3),4.7,6.447,-2.574,0.576,3.512,0.349,0.794,2.178,0.484

@@ -1,6 +1,6 @@
 # GR05 decision and limitation record
 
-Updated 11 November 2026. This records implemented choices and explicit working proposals; it does not claim lecturer/team approval beyond the topic/dataset approval reported by the team.
+Updated 3 December 2026. This records the implemented choices and working proposals.
 
 | Decision / state | Rationale | Evidence / next action |
 |---|---|---|
@@ -16,6 +16,9 @@ Updated 11 November 2026. This records implemented choices and explicit working 
 | Training-only imputation/scaling | Avoid held-out information influencing preparation | Parameter checks and tests; y stays unchanged |
 | Feature history uses current/prior flights only | Respect the prediction point | Future-change invariance test |
 | Keep a 20-column baseline selection beside 50 candidates | Manageable comparison for a small fleet | No claim that engineering improves accuracy before modeling |
+| Fit the constant mean and age-based references first | The age reference tests whether operating and sensor features add value beyond counting flights | [Task 8 validation evidence](../reports/results/task8/baseline-validation.csv) |
+| Compare ordinary linear regression and random forest on the same features and split | Preserves the milestone model roles and gives a fair comparison | [Task 7 design and Task 9 experiments](09-task7-solution-design.md) |
+| Fit on training data and select models and thresholds on development results | Keeps the supplied test set for the locked comparison | Report initial and enhanced model results on the same test flights |
 | Task 5 reconstruction is descriptive input only | Cycle means cannot restore within-flight variance | Default tracked source; explicit full Task 4 option |
 | H1–H4 assessment is exploratory/descriptive | Dependent flights and few groups do not support independent-observation significance claims | No causal/p-value claims; results motivate future comparisons |
 | Prior test/validation inspection is disclosed | Those partitions were already examined for data understanding/review | Not a blinded confirmatory study; avoid adaptive tuning to test |

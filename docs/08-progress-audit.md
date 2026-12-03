@@ -35,7 +35,7 @@ Source of requirements: Supplied Project Tasks V6.0, dated 9 November, pp. 1–2
 
 ## Verification
 
-Last automated check: 2026-11-18T18:49:01.372508+01:00; status passed. See [machine-readable results](../reports/results/progress_check.json).
+Last automated check: 2026-12-03T10:07:01.052243+01:00; status passed. See [machine-readable results](../reports/results/progress_check.json).
 
 The checker validates notebook execution/error state, CSV row/count reconciliation, current code/config fingerprints, source hashes, split separation, saved artifact hashes, matrix/target/metadata alignment, training-only fitted parameters, report/website links and presentation dates. With `--raw-hashes`, both complete raw files are SHA-256 checked. `--skip-local-data` exists for fresh clones and explicitly skips the ignored files; it is not an equivalent full local validation.
 

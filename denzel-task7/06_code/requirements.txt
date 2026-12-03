@@ -1,0 +1,5 @@
+# Versions these scripts were tested with (newer versions should also work)
+numpy>=1.26
+pandas>=2.0
+scikit-learn>=1.4
+matplotlib>=3.8

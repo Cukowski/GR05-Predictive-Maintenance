@@ -1,0 +1,8 @@
+policy,engines,failures_in_service,failure_rate_%,mean_wasted_life_cycles,life_used_%,total_cost_musd,cost_per_cycle_kusd,trigger_chosen_on_validation,cost_vs_safe_fixed_%
+0a Baseline (mean RUL),30,0,0.0,56.967,9.529,60.0,333.333,31.0,704.962
+0b Baseline (age-based),30,3,10.0,12.133,80.731,63.15,41.41,20.0,0.0
+1 Ridge regression,30,0,0.0,7.333,88.354,60.0,35.95,15.0,-13.186
+2 Random Forest,30,2,6.667,5.9,90.63,62.1,36.273,12.0,-12.404
+3 Gradient boosting,30,1,3.333,5.867,90.683,61.05,35.639,12.0,-13.935
+4 Gradient boosting (cautious q=0.3),30,3,10.0,4.6,92.695,63.15,36.065,10.0,-12.907
+"Reference: fixed interval, safety-first (51 fl.)",30,3,10.0,12.133,80.731,63.15,41.41,,0.0

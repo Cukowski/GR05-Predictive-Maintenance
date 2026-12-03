@@ -1,0 +1,3 @@
+model,prepared_version,reference_cycles,train_flights,train_groups,validation_flights,validation_groups,mae_cycles,rmse_cycles,nasa_score_mean,late_rate
+mean_rul,task4-v1-f8ab427897d5,41.83449477,574,6,343,3,21.88675958,25.48107057,11.87469633,0.48979592
+age_based,task4-v1-f8ab427897d5,84.66898955,574,6,343,3,7.42540202,8.37804077,1.07396428,0.20699708

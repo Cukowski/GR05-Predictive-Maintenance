@@ -1,0 +1,6 @@
+assumption,value
+planned_shop_visit_musd,2.0
+unscheduled_premium,0.4
+disruption_per_failure_musd,0.25
+lead_time_cycles,5.0
+unscheduled_event_musd (derived),3.05

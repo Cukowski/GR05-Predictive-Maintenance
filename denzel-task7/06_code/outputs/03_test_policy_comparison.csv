@@ -1,0 +1,5 @@
+policy,engines,failures_in_service,failure_rate_%,mean_wasted_life_cycles,life_used_%,total_cost_musd,cost_per_cycle_kusd,cost_vs_safe_fixed_%
+1 Corrective (run to failure),20,20,100.0,0.0,100.0,61.0,45.455,13.636
+"2 Fixed interval, safety-first (50 fl.)",20,0,0.0,17.1,74.516,40.0,40.0,0.0
+3 Predictive (trigger RUL<=12),20,0,0.0,7.05,89.493,40.0,33.306,-16.736
+4 Oracle (perfect foresight),20,0,0.0,5.0,92.548,40.0,32.206,-19.485
