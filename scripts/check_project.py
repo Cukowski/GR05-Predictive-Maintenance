@@ -174,7 +174,7 @@ def main():
     parser.add_argument('--raw-hashes',action='store_true')
     parser.add_argument('--skip-local-data',action='store_true')
     parser.add_argument('--write-report',action='store_true')
-    parser.add_argument('--http-check',action='store_true',help='Briefly serve five pages on loopback and check HTTP responses; server is closed afterwards')
+    parser.add_argument('--http-check',action='store_true',help='Briefly serve the project pages on loopback and check HTTP responses')
     args=parser.parse_args()
     results=[]
     def record(name,detail):
@@ -193,6 +193,8 @@ def main():
     pages={}
     for name in ['index.html','findings.html','preparation.html','analysis.html','progress.html','business.html']:
         p=Page();p.feed((ROOT/name).read_text());assert not p.stack,name;pages[name]=p
+    for name in ['index.html','progress.html']:
+        assert 'business.html' in pages[name].links, (name, 'Missing business-impact link')
     links=0
     for name,p in pages.items():
         for ref in p.links:
@@ -306,12 +308,14 @@ def main():
         with ThreadingHTTPServer(('127.0.0.1',0),handler) as server:
             thread=Thread(target=server.serve_forever,daemon=True);thread.start()
             try:
-                for name in [*pages,'assets/site.css','assets/findings.css','assets/site.js','assets/findings.js','assets/favicon.svg']:
+                for name in [*pages,'assets/site.css','assets/findings.css','assets/business.css',
+                             'assets/site.js','assets/findings.js','assets/favicon.svg']:
                     with urllib.request.urlopen(f'http://127.0.0.1:{server.server_port}/{name}',timeout=10) as response:
                         assert response.status==200,name
                         assert response.read(),name
             finally:server.shutdown();thread.join()
-        record('Local website HTTP smoke check','Five current pages plus styles/scripts/favicon returned HTTP 200; temporary loopback server closed')
+        record('Local website HTTP smoke check',
+               f'{len(pages)} current pages plus styles, scripts and favicon returned HTTP 200.')
     report=dict(checked_at=datetime.now(ZoneInfo('Europe/Berlin')).isoformat(),status='passed',raw_hashes_checked=args.raw_hashes and not args.skip_local_data,
         local_data_checked=not args.skip_local_data,http_checked=args.http_check,checker_sha256=sha256(Path(__file__)),prepared_version=manifest['version_id'],results=results,notebooks=notebook_data,
         tasks_1_to_5='technical deliverables available for progress review',

@@ -96,7 +96,7 @@ python scripts/build_task9_figures.py
 python scripts/build_task9_business_page.py
 ```
 
-The tracked CSV and JSON files support review without rerunning training. For a separate reproduction, pass the same `--output-root` directory to both model commands and to the figure script. [Task 8 implementation](docs/10-task8-implementation.md#4-save-the-models-and-hand-off-to-evaluation) · [Frozen selection](reports/results/task9/selection.json) · [Held-out evaluation](docs/12-task9-test-evaluation.md)
+The tracked CSV and JSON files support review without rerunning training. For a separate model run, pass the same `--output-root` directory to both model commands and to the figure script. The business-impact builder reads the saved results in the repository. [Task 8 implementation](docs/10-task8-implementation.md#4-save-the-models-and-hand-off-to-evaluation) · [Frozen selection](reports/results/task9/selection.json) · [Held-out evaluation](docs/12-task9-test-evaluation.md)
 
 ## Problem and approach
 
@@ -158,6 +158,7 @@ GR05-Predictive-Maintenance/
 ├── findings.html
 ├── preparation.html
 ├── analysis.html
+├── business.html
 ├── progress.html
 ├── config/
 ├── assets/

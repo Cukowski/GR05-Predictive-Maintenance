@@ -49,7 +49,7 @@
 * **How:** each feature gets a weight; the prediction is the weighted sum. The ridge penalty keeps weights small and stable when features are correlated (many of our sensors are).
 * **Business fit:** a planner or auditor can read *"each +1 K in mean T48 lowers predicted RUL by x flights"*. It is the benchmark for whether added complexity is justified.
 * **Limit:** cannot represent the non-linear engine response or the interaction between thrust and wear (toy demo: ~20 % higher RMSE than Random Forest).
-* **What was implemented (3 Dec note):** to match the milestone deck, Task 8 used **ordinary linear regression with an intercept** (Selçuk), not Ridge. Ridge (α = 1 and 10) was tested only as a Task 9 enhancement. On real N-CMAPSS data the toy ranking reversed: linear regression generalised better than random forest (validation RMSE 13.60 vs 17.01; test 12.46 vs 14.64). [Task 8 results](../../docs/10-task8-implementation.md#3-assess-initial-training-and-validation-performance)
+* **What was implemented (3 Dec note).** Task 8 used **ordinary linear regression with an intercept**, the model assigned to Selçuk for the milestone. Task 9 tested Ridge at α = 1 and 10 as an enhancement. On simulated N-CMAPSS histories, linear regression had lower RMSE than random forest on validation (13.60 vs 17.01 cycles) and test (12.46 vs 14.64 cycles). [Task 8 results](../../docs/10-task8-implementation.md#3-assess-initial-training-and-validation-performance)
 
 ### 3.2 Random Forest — "the main recommendation for our data" (suggested: Denzel's algorithm)
 * **How:** grows hundreds of decision trees ("if T48 > … and altitude < … then …"), each on a random sample of flights and features, and averages their predictions [Breiman, 2001].
@@ -61,7 +61,7 @@
   5. **Spread across trees** → a rough measure of uncertainty that can enlarge the safety buffer for uncertain engines.
 * **Business fit:** in our toy comparison, RF reached the lowest test RMSE (≈ 5.1 vs 7.7 flights for the age baseline) and ≈ 12 % lower cost per flight than a safety-first schedule.
 * **Limits:** cannot predict beyond the RUL range seen in training; piecewise-constant predictions; must be validated by engine groups because it can memorise engine-specific patterns.
-* **What happened (3 Dec note):** this limit materialised. Training RMSE was 7.97 but fixed-validation RMSE 17.01 — the largest train-to-validation gap of the four Task 8 models — and its frozen booking rule failed on 4 of 7 test engines. The toy-fleet advantage did not carry over to the real data.
+* **What happened (3 Dec note).** Random forest had the largest train-to-validation RMSE gap of the four Task 8 models, from 7.97 to 17.01 cycles. Its frozen booking rule produced four simulated failures in seven N-CMAPSS test histories.
 
 ### 3.3 Gradient boosting with a cautious quantile — "the enhancement candidate" (Task 9)
 * **How:** builds trees sequentially, each fixing the remaining errors [Friedman, 2001]. With **quantile loss (q = 0.3)** it predicts a value the true RUL exceeds about 70 % of the time — a deliberately careful estimate.

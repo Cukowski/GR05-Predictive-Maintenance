@@ -140,22 +140,27 @@ def criteria(money, metrics, dev, breakdown):
         rows.append((name, "S5", "No history with critical-zone MAE > 2× the average",
                      f"worst {worst.segment} {worst.critical_mae_cycles:.2f} vs limit {limit:.2f} cycles",
                      "Met" if worst.critical_mae_cycles <= limit else "Not met"))
-        rows.append((name, "S6", "Results regenerate from versioned data and code",
-                     "hashes checked by scripts/check_project.py", "Met"))
+        rows.append((name, "S6", "Regenerate results from versioned data and code in one command",
+                     "Development, evaluation and figure generation run as separate commands.",
+                     "Partly met"))
     return pd.DataFrame(rows, columns=["model", "id", "criterion", "evidence", "status"])
 
 
 def hypotheses(money, metrics):
     m, lin, sel, fixed = money, money.loc["linear_20"], money.loc[SELECTED], money.loc["fixed_schedule"]
-    best_rmse = metrics.loc[ORDER[1:]].rmse_cycles.idxmin()
+    best_rmse = metrics.rmse_cycles.idxmin()
+    cost_best_rmse = m.loc[best_rmse].cost_per_flight_kusd
     rows = [
         ("H1", "An RUL-based booking policy is cheaper per flight than a fixed schedule, with zero failures (toy fleets: 16.7–19.1 % cheaper).",
          "Task 2 business case; Task 7 value & savings, results 1 and 4",
          f"Linear regression: {lin.cost_vs_fixed_pct:+.1f} %, {lin.failures}/7 failures. Selected Lifetime Ridge: {sel.cost_vs_fixed_pct:+.1f} %, {sel.failures}/7 failures.",
          "Partly supported"),
-        ("H2", "Models with similar accuracy can produce very different money outcomes, so select on business KPIs, not RMSE alone.",
+        ("H2", "Forecast accuracy and maintenance cost can rank policies differently.",
          "Task 7 value & savings, result 3; KPI file §1",
-         f"The lowest test RMSE ({LABELS[best_rmse]}, {metrics.rmse_cycles[best_rmse]:.2f} cycles) gave the costliest model policy; linear regression ({lin.test_rmse_cycles:.2f} cycles) gave the cheapest.",
+         f"{LABELS[best_rmse]} had the lowest test RMSE ({metrics.rmse_cycles[best_rmse]:.2f} cycles). "
+         f"Its booking policy cost USD {cost_best_rmse:.2f} k per flight. "
+         f"Linear regression cost USD {lin.cost_per_flight_kusd:.2f} k, the lowest in the scenario. "
+         f"Constant RUL cost USD {m.loc['mean_rul'].cost_per_flight_kusd:.2f} k, the highest.",
          "Supported"),
         ("H3", "Late (optimistic) predictions near end of life are the expensive error.",
          "Task 7 KPI file §1 and S3",
@@ -406,7 +411,7 @@ def write_html(money, crit, hyp, ops, charts, fixed, lin, sel, extra, config, li
       <p class="eyebrow"><span class="status-dot orange" aria-hidden="true"></span> TASK 9 · BUSINESS EVALUATION · HELD-OUT TEST</p>
       <h1 id="hero-title">What is a forecast<br><em>worth?</em></h1>
       <p class="hero-description">We trained, tested and observed five forecasts, then let each one book engine shop visits in a simulation. This page shows what each choice saved, what it cost and what changed between validation and test.</p>
-      <p class="source-note">Seven simulated engine histories from NASA N-CMAPSS and hypothetical costs: USD {config['planned_shop_visit_musd']:.1f} M per planned shop visit, plus {100*config['unscheduled_premium']:.0f} % and USD {config['disruption_per_failure_musd']:.2f} M when a removal is unscheduled. These are scenario figures, not measured airline savings.</p>
+      <p class="source-note">The test uses seven simulated engine histories from NASA N-CMAPSS. The scenario assumes USD {config['planned_shop_visit_musd']:.1f} M per planned shop visit, a {100*config['unscheduled_premium']:.0f} % premium and USD {config['disruption_per_failure_musd']:.2f} M in disruption costs for each unscheduled removal.</p>
     </section>
 
     <div class="spec-strip">
@@ -414,18 +419,18 @@ def write_html(money, crit, hyp, ops, charts, fixed, lin, sel, extra, config, li
         <div><dt>SAVED · LINEAR REGRESSION</dt><dd class="save">{lin.cost_vs_fixed_pct:+.1f} %</dd><p>cost per flight, {lin.failures}/7 failures</p></div>
         <div><dt>COST · SELECTED LIFETIME RIDGE</dt><dd class="cost">{sel.cost_vs_fixed_pct:+.1f} %</dd><p>cost per flight, {sel.failures}/7 failures</p></div>
         <div><dt>CHANGED · RIDGE, VALIDATION → TEST</dt><dd>{sel.validation_cost_vs_fixed_pct:+.1f} → {sel.cost_vs_fixed_pct:+.1f} %</dd><p>{sel.validation_failures}/4 → {sel.failures}/7 failures</p></div>
-        <div><dt>BUSINESS CASE EXPECTED</dt><dd>−16.7 to −19.1 %</dd><p>toy-fleet scenario, Tasks 2 and 7</p></div>
+        <div><dt>EARLIER TOY FLEETS</dt><dd>−16.7 to −19.1 %</dd><p>separate scenarios, Tasks 2 and 7</p></div>
       </dl>
     </div>
 
     <section class="section wrap" aria-labelledby="s1">
       <div class="section-label"><span>01 / SAVED · COSTED · CHANGED</span><span>READ THIS FIRST</span></div>
-      <div class="section-heading"><h2 id="s1">Three numbers<br>that matter.</h2><p>Reference: a fixed schedule that removes every engine after {fixed.trigger_cycles} flights, learned from training lifetimes. It cost USD {fixed.cost_per_flight_kusd:.2f} k per flight and missed one engine.</p></div>
+      <div class="section-heading"><h2 id="s1">Booking outcomes</h2><p>The reference schedules removal after {fixed.trigger_cycles} flights. We chose the longest interval with zero simulated failures on training histories. It cost USD {fixed.cost_per_flight_kusd:.2f} k per flight on test, with one simulated failure.</p></div>
       <div class="findings-grid">
         <article><span class="finding-number save">−USD {lin_save:.2f} k</span><h3>Saved per flight</h3>
           <p>Linear regression booked every engine in time and flew {lin.life_used_pct:.1f} % of available life (fixed: {fixed.life_used_pct:.1f} %). In the scenario that is about USD {lin_save:.1f} M less per 1,000 flights.</p></article>
         <article><span class="finding-number">+USD {sel_cost:.2f} k</span><h3>Extra cost per flight</h3>
-          <p>Lifetime Ridge, chosen on accuracy, alerted too late on {sel.failures} of 7 engines. Unscheduled removals added USD {sel.unscheduled_extra_musd:.2f} M, which outweighed the extra life it flew.</p></article>
+          <p>Lifetime Ridge missed the alert or gave too little warning on {sel.failures} of 7 test histories. Unscheduled removals added USD {sel.unscheduled_extra_musd:.2f} M to that policy’s scenario cost.</p></article>
         <article><span class="finding-number">{sel.validation_failures} → {sel.failures} failures</span><h3>What changed on new engines</h3>
           <p>On validation, Lifetime Ridge looked like a {abs(sel.validation_cost_vs_fixed_pct):.1f} % saving with no failures. On held-out engines it became {sel.cost_vs_fixed_pct:+.1f} %. Its forecasts turned optimistic near end of life.</p></article>
       </div>
@@ -449,8 +454,8 @@ def write_html(money, crit, hyp, ops, charts, fixed, lin, sel, extra, config, li
     </section>
 
     <section class="section wrap" aria-labelledby="s3">
-      <div class="section-label"><span>03 / ACCURACY IS NOT MONEY</span><span>THE KEY LESSON</span></div>
-      <div class="section-heading"><h2 id="s3">The most accurate model<br>was not the cheapest.</h2><p>Lifetime Ridge had the lowest error but predicted late on {sel.test_late_rate_pct:.0f} % of flights. Linear regression was less accurate overall, yet more cautious near end of life, and that is when the booking decision is made.</p></div>
+      <div class="section-label"><span>03 / FORECAST ERROR AND COST</span><span>HELD-OUT TEST</span></div>
+      <div class="section-heading"><h2 id="s3">Accuracy and cost<br>ranked models differently.</h2><p>Lifetime Ridge had the lowest test RMSE and overestimated remaining life on {sel.test_late_rate_pct:.1f} % of flights. Linear regression overestimated less often in the last 20 cycles and had the lowest simulated cost per flight.</p></div>
       <figure class="chart">{charts['business-accuracy-vs-cost.svg']}
         <figcaption>Constant RUL (RMSE 23.69, +854.6 %) is outside the plotted range.</figcaption></figure>
     </section>
@@ -466,7 +471,7 @@ def write_html(money, crit, hyp, ops, charts, fixed, lin, sel, extra, config, li
 {hyp_rows}
           </tbody></table></div>
         <div class="table-scroll"><table class="data checks">
-          <caption>Proposed success criteria S1–S6 (Task 7). They were proposals, not targets agreed with the lecturer.</caption>
+          <caption>Team-proposed criteria S1–S6. S4 uses the 62-cycle Task 9 reference. S6 calls for a single reproduction command.</caption>
           <thead><tr><th scope="col">#</th><th scope="col">Criterion</th><th scope="col">Lifetime Ridge (selected)</th><th scope="col">Linear regression</th></tr></thead>
           <tbody>
 {chr(10).join(crit_rows)}
@@ -483,13 +488,13 @@ def write_html(money, crit, hyp, ops, charts, fixed, lin, sel, extra, config, li
         <tbody>
 {op_rows}
         </tbody></table></div>
-      <p class="source-note">Each failure rate rests on seven histories, so one engine moves it by 14 percentage points. The Task 7 toy fleet gave about USD 7.4 M a year from lever 2 alone; the linear policy gives a similar order of magnitude. Read the table as a sense of scale, never as a forecast.</p>
+      <p class="source-note">The annual illustration estimates failure savings and fewer visits separately. The failure calculation holds removal volume at 20, so their interaction is outside the estimate. Each failure rate comes from seven histories.</p>
     </section>
 
     <section class="progress-section" aria-labelledby="s6">
       <div class="wrap section">
         <div class="section-label"><span>06 / VERDICT &amp; NEXT STEP</span><span>CRISP-DM EVALUATION</span></div>
-        <div class="section-heading"><h2 id="s6">Promising, not proven.</h2><p>A forecast-based booking rule can beat a fixed schedule in this scenario, but only when the model is cautious near end of life. Selecting on overall RMSE picked the wrong model for the business decision.</p></div>
+        <div class="section-heading"><h2 id="s6">What to test next</h2><p>The linear booking policy had the lowest simulated cost and zero failures in this fleet. The next comparison needs independent histories and a selection rule that accounts for near-end errors and booking outcomes.</p></div>
         <ol class="flight-plan">
           <li class="complete"><span class="step-state">KEEP</span><h3>Decision-first evaluation</h3><p>Report money, failures and lead time next to RMSE for every model.</p></li>
           <li class="current"><span class="step-state">CHANGE</span><h3>Select on the business KPI</h3><p>Pre-register near-end late rate and scenario cost as selection criteria.</p></li>
@@ -509,7 +514,7 @@ def write_html(money, crit, hyp, ops, charts, fixed, lin, sel, extra, config, li
         <li>Dataset: Arias Chao, Kulkarni, Goebel &amp; Fink (2021), <a href="https://doi.org/10.3390/data6010005">Data 6(1), 5</a>. Cost-sensitive model selection: Spiegel et al. (2018), <a href="https://arxiv.org/abs/1809.10979">arXiv:1809.10979</a>. Full register: <a href="docs/references.md">references</a>.</li>
         <li>Reproduce: <code>python scripts/build_task9_business_page.py</code> (reads saved results; refits nothing).</li>
       </ul>
-      <p class="source-note">AI-use declaration: Claude (Anthropic) assisted Denzel with this page, its charts, the business-impact report and the reference check, working from the team's saved results. The team is responsible for reviewing the interpretation and wording. <a href="docs/ai-use-log.md">AI assistance log</a></p>
+      <p class="source-note">Claude (Anthropic) assisted Denzel with this page, its charts, the report and the reference check. OpenAI Codex assisted with the integration review and wording corrections. The team is responsible for reviewing the interpretation and wording. <a href="docs/ai-use-log.md">AI assistance log</a></p>
     </section>
   </main>
 
@@ -558,7 +563,7 @@ This report translates the frozen Task 9 results into money. It answers three qu
 | **Costed** | Lifetime Ridge (selected on accuracy) | **+USD {sel_cost:.2f} k per flight ({sel.cost_vs_fixed_pct:+.1f} %)**, {sel.failures}/7 failures. Unscheduled removals added USD {sel.unscheduled_extra_musd:.2f} M. |
 | **Changed** | Lifetime Ridge, validation → test | {sel.validation_cost_vs_fixed_pct:+.1f} % with {sel.validation_failures}/4 failures → {sel.cost_vs_fixed_pct:+.1f} % with {sel.failures}/7 failures. |
 
-The reference is the fixed schedule of {fixed.trigger_cycles} flights learned from training lifetimes: USD {fixed.cost_per_flight_kusd:.2f} k per flight, {fixed.failures}/7 failures, {fixed.life_used_pct:.1f} % of life used.
+The reference schedules removal after {fixed.trigger_cycles} flights, the longest interval with zero simulated failures on the training histories. On test it cost USD {fixed.cost_per_flight_kusd:.2f} k per flight, with {fixed.failures}/7 failures and {fixed.life_used_pct:.1f} % of life used. The earlier toy fleet used its own fixed interval.
 
 ![Change in cost per flight versus the fixed schedule](../reports/figures/task9/business-cost-change.svg)
 
@@ -572,9 +577,9 @@ Each engine receives one shop visit. Cost per flight therefore falls when more f
 
 {nl.join(policy)}
 
-## 3. Accuracy is not money
+## 3. Forecast error and booking cost
 
-Lifetime Ridge had the lowest held-out RMSE ({sel.test_rmse_cycles:.2f} cycles) but predicted late on {sel.test_late_rate_pct:.1f} % of flights and {sel.critical_late_rate_pct:.1f} % of flights in the last 20 cycles. Linear regression had a higher RMSE ({lin.test_rmse_cycles:.2f}) and a lower late rate near end of life ({lin.critical_late_rate_pct:.1f} %). The booking decision is made near end of life, so the cautious model saved money and the accurate one did not.
+Lifetime Ridge had the lowest held-out RMSE ({sel.test_rmse_cycles:.2f} cycles). It overestimated remaining life on {sel.test_late_rate_pct:.1f} % of test flights, including {sel.critical_late_rate_pct:.1f} % of flights within 20 cycles of simulated end of life. Linear regression had a higher RMSE ({lin.test_rmse_cycles:.2f}) and a lower rate of overestimation near end of life ({lin.critical_late_rate_pct:.1f} %). The booking results also depend on each frozen trigger and the five-flight lead time. [Held-out test evaluation](12-task9-test-evaluation.md)
 
 ![Accuracy versus cost](../reports/figures/task9/business-accuracy-vs-cost.svg)
 
@@ -582,11 +587,11 @@ Lifetime Ridge had the lowest held-out RMSE ({sel.test_rmse_cycles:.2f} cycles) 
 
 {nl.join(hyp_md)}
 
-Proposed success criteria from [Task 7](../denzel-task7/02_business_case/03_kpis_and_success_criteria.md). They were team proposals, not targets agreed with the lecturer.
+These are team-proposed criteria. S4 uses the 62-cycle Task 9 reference. S6 calls for a single reproduction command. [Task 7 criteria](../denzel-task7/02_business_case/03_kpis_and_success_criteria.md)
 
 {nl.join(crit_md)}
 
-**Summary.** The business case's central claim, that a forecast-based booking rule can be cheaper than a fixed schedule without more failures, is consistent with the linear-regression result ({lin.cost_vs_fixed_pct:+.1f} %, close to the toy-fleet estimate of 16.7–19.1 %). The model we selected on validation accuracy did not deliver it. The Task 7 warnings about RMSE-only selection and fragile thresholds both materialised.
+**Summary.** Linear regression reduced simulated cost per flight by {abs(lin.cost_vs_fixed_pct):.1f} % against the Task 9 schedule with zero failures. This is directionally consistent with the earlier toy scenarios, which used different fleets and booking rules. The result supports testing the linear policy on an independent fleet.
 
 ## 5. Scaling the scenario (illustration only)
 
@@ -594,11 +599,11 @@ The Task 7 savings formula ([value and savings §4](../denzel-task7/02_business_
 
 {nl.join(ops_md)}
 
-Each failure rate rests on seven histories, so a single engine moves it by 14 percentage points. Read this as a sense of scale, not a forecast.
+This illustration estimates the two effects separately. The failure savings hold removal volume at 20, so the interaction between fewer visits and the failure premium is outside the estimate. Each failure rate comes from seven histories.
 
 ## 6. Verdict and next step
 
-Forecast-based booking is **promising but not proven**. In the next modeling cycle: select on near-end late rate and scenario cost as well as RMSE; test a cautious (lower-quantile) lifetime estimate and a larger buffer; evaluate on a fresh, independent fleet; and obtain operator cost and lead-time data before claiming savings. [Final evaluation](13-task9-evaluation-and-enhancement.md)
+For the next modeling cycle, define selection criteria for near-end overestimation, simulated failures, cost and RMSE. Evaluate a lower-quantile lifetime estimate and a larger booking buffer on an independent fleet. Operator cost and lead-time records would be needed to estimate actual savings. [Final evaluation](13-task9-evaluation-and-enhancement.md)
 
 ## Data and sources
 
@@ -612,7 +617,7 @@ Forecast-based booking is **promising but not proven**. In the next modeling cyc
 
 ## AI-use declaration
 
-Claude (Anthropic) assisted Denzel with this report, the business-impact web page and charts, the generating script, and a check of the reference register. All numbers are read from the team's saved Task 9 outputs. The team is responsible for reviewing the interpretation and submitted wording. [AI assistance log](ai-use-log.md)
+Claude (Anthropic) assisted Denzel with this report, the web page, charts, generator and reference check. OpenAI Codex assisted with the integration review and wording corrections related to the saved Task 9 evidence. The team is responsible for reviewing the interpretation and submitted wording. [AI assistance log](ai-use-log.md)
 """
     text = "\n".join(MINUS.sub("\u2212", line) if "|" in line or not line.startswith(("[", "!")) else line
                      for line in text.split("\n"))

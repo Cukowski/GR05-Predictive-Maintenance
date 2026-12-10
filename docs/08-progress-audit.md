@@ -18,8 +18,9 @@ This map follows Project Tasks V9.0, pp. 1–3, and the lecturer-supplied ChatGP
 | Task 8 | [Model implementation](../docs/10-task8-implementation.md) | Two baselines and two initial regressors fitted, with reproduction instructions. |
 | Task 9 | [Validation and enhancement](../docs/11-task9-validation-analysis.md) | Eleven settings assessed using grouped training folds and fixed validation. |
 | Task 9 | [Held-out test and business evaluation](../docs/13-task9-evaluation-and-enhancement.md) | Five frozen comparators, error analysis and simulated booking outcomes. |
-| Task 9 | [Business impact](14-task9-business-impact.md) · [web view](../business.html) | Money saved, costed and changed per policy; business-case hypotheses and criteria S1–S6 checked. |
-| Tasks 1–8 | [Consistency audit](15-consistency-audit-tasks-1-8.md) | Earlier papers checked against the final results; dated notes added; open team items listed. |
+| Task 9 | [Business impact](../business.html) | Policy costs, booking outcomes and proposed criteria. |
+
+The business-impact report provides the monetary breakdown. The consistency audit tracks how the earlier papers were reconciled with the final results. [Business impact](14-task9-business-impact.md) · [Consistency audit](15-consistency-audit-tasks-1-8.md)
 
 ## What the evidence shows
 
@@ -42,7 +43,7 @@ python scripts/build_progress_report.py
 
 The development step recreates the saved models and selection. The evaluation step verifies the locked configuration and bundle before using test labels. The project checker also verifies the saved model scores against recorded predictions. Use `--skip-local-data` to review tracked evidence from a clone without the local HDF5 and processed files. [Setup and source provenance](../data/README.md)
 
-Last automated check at 2026-12-03T10:53:48.645782+01:00 with status **passed**. See the [machine-readable results](../reports/results/progress_check.json).
+Last automated check at 2026-12-10T09:59:44.012782+01:00 with status **passed**. See the [machine-readable results](../reports/results/progress_check.json).
 
 ## AI-use declaration
 

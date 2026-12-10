@@ -15,7 +15,7 @@ This report translates the frozen Task 9 results into money. It answers three qu
 | **Costed** | Lifetime Ridge (selected on accuracy) | **+USD 1.06 k per flight (+3.0 %)**, 5/7 failures. Unscheduled removals added USD 5.25 M. |
 | **Changed** | Lifetime Ridge, validation → test | −19.7 % with 0/4 failures → +3.0 % with 5/7 failures. |
 
-The reference is the fixed schedule of 62 flights learned from training lifetimes: USD 34.92 k per flight, 1/7 failures, 79.4 % of life used.
+The reference schedules removal after 62 flights, the longest interval with zero simulated failures on the training histories. On test it cost USD 34.92 k per flight, with 1/7 failures and 79.4 % of life used. The earlier toy fleet used its own fixed interval.
 
 ![Change in cost per flight versus the fixed schedule](../reports/figures/task9/business-cost-change.svg)
 
@@ -41,9 +41,9 @@ Each engine receives one shop visit. Cost per flight therefore falls when more f
 | **Lifetime Ridge** (selected) | 5 | 5/7 | 98.5 % | 19.25 | 5.25 | 35.98 | +3.0 % |
 | Constant RUL | 42 | 0/7 | 7.7 % | 14.00 | 0.00 | 333.33 | +854.6 % |
 
-## 3. Accuracy is not money
+## 3. Forecast error and booking cost
 
-Lifetime Ridge had the lowest held-out RMSE (10.56 cycles) but predicted late on 81.6 % of flights and 83.0 % of flights in the last 20 cycles. Linear regression had a higher RMSE (12.46) and a lower late rate near end of life (47.6 %). The booking decision is made near end of life, so the cautious model saved money and the accurate one did not.
+Lifetime Ridge had the lowest held-out RMSE (10.56 cycles). It overestimated remaining life on 81.6 % of test flights, including 83.0 % of flights within 20 cycles of simulated end of life. Linear regression had a higher RMSE (12.46) and a lower rate of overestimation near end of life (47.6 %). The booking results also depend on each frozen trigger and the five-flight lead time. [Held-out test evaluation](12-task9-test-evaluation.md)
 
 ![Accuracy versus cost](../reports/figures/task9/business-accuracy-vs-cost.svg)
 
@@ -52,12 +52,12 @@ Lifetime Ridge had the lowest held-out RMSE (10.56 cycles) but predicted late on
 | # | What we expected | Source | What we observed | Verdict |
 |---|---|---|---|---|
 | H1 | An RUL-based booking policy is cheaper per flight than a fixed schedule, with zero failures (toy fleets: 16.7–19.1 % cheaper). | Task 2 business case; Task 7 value & savings, results 1 and 4 | Linear regression: −22.6 %, 0/7 failures. Selected Lifetime Ridge: +3.0 %, 5/7 failures. | 🟡 Partly supported |
-| H2 | Models with similar accuracy can produce very different money outcomes, so select on business KPIs, not RMSE alone. | Task 7 value & savings, result 3; KPI file §1 | The lowest test RMSE (Lifetime Ridge, 10.56 cycles) gave the costliest model policy; linear regression (12.46 cycles) gave the cheapest. | ✅ Supported |
+| H2 | Forecast accuracy and maintenance cost can rank policies differently. | Task 7 value & savings, result 3; KPI file §1 | Lifetime Ridge had the lowest test RMSE (10.56 cycles). Its booking policy cost USD 35.98 k per flight. Linear regression cost USD 27.03 k, the lowest in the scenario. Constant RUL cost USD 333.33 k, the highest. | ✅ Supported |
 | H3 | Late (optimistic) predictions near end of life are the expensive error. | Task 7 KPI file §1 and S3 | Critical-zone late rate: Lifetime Ridge 83.0 % → 5 failures; random forest 94.6 % → 4; linear 47.6 % → 0. | ✅ Supported |
 | H4 | Forecast-based removal recovers engine life that a fixed schedule throws away. | Task 7 value lever 2 | Life used 79.4 % (fixed) vs 95.4 % (linear); mean wasted life 16.0 → 3.6 cycles. | ✅ Supported |
 | H5 | With few engines, a trigger tuned on validation may not hold on new engines. | Task 7 value & savings, result 5 | Lifetime Ridge: −19.7 % and 0/4 failures on validation → +3.0 % and 5/7 on test. | 🟡 Supported (risk occurred) |
 
-Proposed success criteria from [Task 7](../denzel-task7/02_business_case/03_kpis_and_success_criteria.md). They were team proposals, not targets agreed with the lecturer.
+These are team-proposed criteria. S4 uses the 62-cycle Task 9 reference. S6 calls for a single reproduction command. [Task 7 criteria](../denzel-task7/02_business_case/03_kpis_and_success_criteria.md)
 
 | # | Criterion | Lifetime Ridge (selected) | Linear regression |
 |---|---|---|---|
@@ -66,9 +66,9 @@ Proposed success criteria from [Task 7](../denzel-task7/02_business_case/03_kpis
 | S3 | 0 validation failures and critical-zone late rate ≤ 30 % | ✅ Met: 0/4 failures, late rate 9.5 % | 🟡 Partly met: 0/4 failures, late rate 34.5 % |
 | S4 | Test cost per flight below the fixed schedule | ❌ Not met: +3.0 % with 5/7 failures | ✅ Met: −22.6 % with 0/7 failures |
 | S5 | No history with critical-zone MAE > 2× the average | ❌ Not met: worst DS01:9 17.65 vs limit 17.01 cycles | ✅ Met: worst DS01:9 9.52 vs limit 11.91 cycles |
-| S6 | Results regenerate from versioned data and code | ✅ Met: hashes checked by scripts/check_project.py | ✅ Met: hashes checked by scripts/check_project.py |
+| S6 | Regenerate results from versioned data and code in one command | 🟡 Partly met: Development, evaluation and figure generation run as separate commands. | 🟡 Partly met: Development, evaluation and figure generation run as separate commands. |
 
-**Summary.** The business case's central claim, that a forecast-based booking rule can be cheaper than a fixed schedule without more failures, is consistent with the linear-regression result (−22.6 %, close to the toy-fleet estimate of 16.7–19.1 %). The model we selected on validation accuracy did not deliver it. The Task 7 warnings about RMSE-only selection and fragile thresholds both materialised.
+**Summary.** Linear regression reduced simulated cost per flight by 22.6 % against the Task 9 schedule with zero failures. This is directionally consistent with the earlier toy scenarios, which used different fleets and booking rules. The result supports testing the linear policy on an independent fleet.
 
 ## 5. Scaling the scenario (illustration only)
 
@@ -81,11 +81,11 @@ The Task 7 savings formula ([value and savings §4](../denzel-task7/02_business_
 | Random forest | −9.0 | +7.5 | **−1.5** |
 | Lifetime Ridge | −12.0 | +7.8 | **−4.2** |
 
-Each failure rate rests on seven histories, so a single engine moves it by 14 percentage points. Read this as a sense of scale, not a forecast.
+This illustration estimates the two effects separately. The failure savings hold removal volume at 20, so the interaction between fewer visits and the failure premium is outside the estimate. Each failure rate comes from seven histories.
 
 ## 6. Verdict and next step
 
-Forecast-based booking is **promising but not proven**. In the next modeling cycle: select on near-end late rate and scenario cost as well as RMSE; test a cautious (lower-quantile) lifetime estimate and a larger buffer; evaluate on a fresh, independent fleet; and obtain operator cost and lead-time data before claiming savings. [Final evaluation](13-task9-evaluation-and-enhancement.md)
+For the next modeling cycle, define selection criteria for near-end overestimation, simulated failures, cost and RMSE. Evaluate a lower-quantile lifetime estimate and a larger booking buffer on an independent fleet. Operator cost and lead-time records would be needed to estimate actual savings. [Final evaluation](13-task9-evaluation-and-enhancement.md)
 
 ## Data and sources
 
@@ -99,4 +99,4 @@ Forecast-based booking is **promising but not proven**. In the next modeling cyc
 
 ## AI-use declaration
 
-Claude (Anthropic) assisted Denzel with this report, the business-impact web page and charts, the generating script, and a check of the reference register. All numbers are read from the team's saved Task 9 outputs. The team is responsible for reviewing the interpretation and submitted wording. [AI assistance log](ai-use-log.md)
+Claude (Anthropic) assisted Denzel with this report, the web page, charts, generator and reference check. OpenAI Codex assisted with the integration review and wording corrections related to the saved Task 9 evidence. The team is responsible for reviewing the interpretation and submitted wording. [AI assistance log](ai-use-log.md)

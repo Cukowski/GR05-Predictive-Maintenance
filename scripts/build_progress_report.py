@@ -48,6 +48,8 @@ rows = [
      'docs/11-task9-validation-analysis.md', 'Eleven settings assessed using grouped training folds and fixed validation.'),
     ('Task 9', 'Held-out test and business evaluation',
      'docs/13-task9-evaluation-and-enhancement.md', 'Five frozen comparators, error analysis and simulated booking outcomes.'),
+    ('Task 9', 'Business impact',
+     'business.html', 'Policy costs, booking outcomes and proposed criteria.'),
 ]
 table = '\n'.join(
     f'| {task} | [{name}](../{path}) | {coverage} |' for task, name, path, coverage in rows
@@ -67,6 +69,8 @@ This map follows Project Tasks V9.0, pp. 1–3, and the lecturer-supplied ChatGP
 | Requirement | Evidence | What it covers |
 | --- | --- | --- |
 {table}
+
+The business-impact report provides the monetary breakdown. The consistency audit tracks how the earlier papers were reconciled with the final results. [Business impact](14-task9-business-impact.md) · [Consistency audit](15-consistency-audit-tasks-1-8.md)
 
 ## What the evidence shows
 
@@ -140,7 +144,7 @@ page = f'''<!doctype html>
       </aside>
     </section>
     <nav class="chapter-nav" aria-label="Evidence sections">
-      <div class="wrap"><a href="findings.html">Data understanding</a><a href="preparation.html">Preparation</a><a href="analysis.html">Descriptive findings</a><a href="docs/13-task9-evaluation-and-enhancement.md">Evaluation</a></div>
+      <div class="wrap"><a href="findings.html">Data understanding</a><a href="preparation.html">Preparation</a><a href="analysis.html">Descriptive findings</a><a href="docs/13-task9-evaluation-and-enhancement.md">Evaluation</a><a href="business.html">Business impact</a></div>
     </nav>
     <section class="section wrap">
       <div class="section-label"><span>THE REQUIREMENTS AND THE EVIDENCE</span><span>V9.0 · TASKS 1–9</span></div>

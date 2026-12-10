@@ -28,7 +28,7 @@
       <p class="eyebrow"><span class="status-dot orange" aria-hidden="true"></span> TASK 9 · BUSINESS EVALUATION · HELD-OUT TEST</p>
       <h1 id="hero-title">What is a forecast<br><em>worth?</em></h1>
       <p class="hero-description">We trained, tested and observed five forecasts, then let each one book engine shop visits in a simulation. This page shows what each choice saved, what it cost and what changed between validation and test.</p>
-      <p class="source-note">Seven simulated engine histories from NASA N-CMAPSS and hypothetical costs: USD 2.0 M per planned shop visit, plus 40 % and USD 0.25 M when a removal is unscheduled. These are scenario figures, not measured airline savings.</p>
+      <p class="source-note">The test uses seven simulated engine histories from NASA N-CMAPSS. The scenario assumes USD 2.0 M per planned shop visit, a 40 % premium and USD 0.25 M in disruption costs for each unscheduled removal.</p>
     </section>
 
     <div class="spec-strip">
@@ -36,18 +36,18 @@
         <div><dt>SAVED · LINEAR REGRESSION</dt><dd class="save">−22.6 %</dd><p>cost per flight, 0/7 failures</p></div>
         <div><dt>COST · SELECTED LIFETIME RIDGE</dt><dd class="cost">+3.0 %</dd><p>cost per flight, 5/7 failures</p></div>
         <div><dt>CHANGED · RIDGE, VALIDATION → TEST</dt><dd>−19.7 → +3.0 %</dd><p>0/4 → 5/7 failures</p></div>
-        <div><dt>BUSINESS CASE EXPECTED</dt><dd>−16.7 to −19.1 %</dd><p>toy-fleet scenario, Tasks 2 and 7</p></div>
+        <div><dt>EARLIER TOY FLEETS</dt><dd>−16.7 to −19.1 %</dd><p>separate scenarios, Tasks 2 and 7</p></div>
       </dl>
     </div>
 
     <section class="section wrap" aria-labelledby="s1">
       <div class="section-label"><span>01 / SAVED · COSTED · CHANGED</span><span>READ THIS FIRST</span></div>
-      <div class="section-heading"><h2 id="s1">Three numbers<br>that matter.</h2><p>Reference: a fixed schedule that removes every engine after 62 flights, learned from training lifetimes. It cost USD 34.92 k per flight and missed one engine.</p></div>
+      <div class="section-heading"><h2 id="s1">Booking outcomes</h2><p>The reference schedules removal after 62 flights. We chose the longest interval with zero simulated failures on training histories. It cost USD 34.92 k per flight on test, with one simulated failure.</p></div>
       <div class="findings-grid">
         <article><span class="finding-number save">−USD 7.89 k</span><h3>Saved per flight</h3>
           <p>Linear regression booked every engine in time and flew 95.4 % of available life (fixed: 79.4 %). In the scenario that is about USD 7.9 M less per 1,000 flights.</p></article>
         <article><span class="finding-number">+USD 1.06 k</span><h3>Extra cost per flight</h3>
-          <p>Lifetime Ridge, chosen on accuracy, alerted too late on 5 of 7 engines. Unscheduled removals added USD 5.25 M, which outweighed the extra life it flew.</p></article>
+          <p>Lifetime Ridge missed the alert or gave too little warning on 5 of 7 test histories. Unscheduled removals added USD 5.25 M to that policy’s scenario cost.</p></article>
         <article><span class="finding-number">0 → 5 failures</span><h3>What changed on new engines</h3>
           <p>On validation, Lifetime Ridge looked like a 19.7 % saving with no failures. On held-out engines it became +3.0 %. Its forecasts turned optimistic near end of life.</p></article>
       </div>
@@ -76,8 +76,8 @@
     </section>
 
     <section class="section wrap" aria-labelledby="s3">
-      <div class="section-label"><span>03 / ACCURACY IS NOT MONEY</span><span>THE KEY LESSON</span></div>
-      <div class="section-heading"><h2 id="s3">The most accurate model<br>was not the cheapest.</h2><p>Lifetime Ridge had the lowest error but predicted late on 82 % of flights. Linear regression was less accurate overall, yet more cautious near end of life, and that is when the booking decision is made.</p></div>
+      <div class="section-label"><span>03 / FORECAST ERROR AND COST</span><span>HELD-OUT TEST</span></div>
+      <div class="section-heading"><h2 id="s3">Accuracy and cost<br>ranked models differently.</h2><p>Lifetime Ridge had the lowest test RMSE and overestimated remaining life on 81.6 % of flights. Linear regression overestimated less often in the last 20 cycles and had the lowest simulated cost per flight.</p></div>
       <figure class="chart"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 320" role="img" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" aria-labelledby="accuracy-versus-money-t accuracy-versus-money-d"><title id="accuracy-versus-money-t">Accuracy versus money</title><desc id="accuracy-versus-money-d">Each model&#x27;s held-out RMSE plotted against its policy&#x27;s change in cost per flight.</desc><rect width="760" height="320" fill="#ffffff"/><text x="24" y="28" font-size="15" font-weight="700" fill="#1e2926">Lower error did not mean lower cost</text><line x1="80" x2="720" y1="262.0" y2="262.0" stroke="#cdcec4" stroke-width="1"/><text x="72" y="266.0" font-size="11" fill="#58635d" text-anchor="end">−25 %</text><line x1="80" x2="720" y1="226.7" y2="226.7" stroke="#cdcec4" stroke-width="1"/><text x="72" y="230.7" font-size="11" fill="#58635d" text-anchor="end">−20 %</text><line x1="80" x2="720" y1="191.3" y2="191.3" stroke="#cdcec4" stroke-width="1"/><text x="72" y="195.3" font-size="11" fill="#58635d" text-anchor="end">−15 %</text><line x1="80" x2="720" y1="156.0" y2="156.0" stroke="#cdcec4" stroke-width="1"/><text x="72" y="160.0" font-size="11" fill="#58635d" text-anchor="end">−10 %</text><line x1="80" x2="720" y1="120.7" y2="120.7" stroke="#cdcec4" stroke-width="1"/><text x="72" y="124.7" font-size="11" fill="#58635d" text-anchor="end">−5 %</text><line x1="80" x2="720" y1="85.3" y2="85.3" stroke="#1e2926" stroke-width="1.5"/><text x="72" y="89.3" font-size="11" fill="#58635d" text-anchor="end">0 %</text><line x1="80" x2="720" y1="50.0" y2="50.0" stroke="#cdcec4" stroke-width="1"/><text x="72" y="54.0" font-size="11" fill="#58635d" text-anchor="end">+5 %</text><text x="80.0" y="280" font-size="11" fill="#58635d" text-anchor="middle">10</text><text x="208.0" y="280" font-size="11" fill="#58635d" text-anchor="middle">11</text><text x="336.0" y="280" font-size="11" fill="#58635d" text-anchor="middle">12</text><text x="464.0" y="280" font-size="11" fill="#58635d" text-anchor="middle">13</text><text x="592.0" y="280" font-size="11" fill="#58635d" text-anchor="middle">14</text><text x="720.0" y="280" font-size="11" fill="#58635d" text-anchor="middle">15</text><text x="400" y="306" font-size="11" fill="#58635d" text-anchor="middle">Held-out RMSE, flight cycles (lower = more accurate)</text><text x="18" y="156" font-size="11" fill="#58635d" text-anchor="middle" transform="rotate(-90 18 156)">Cost per flight vs fixed</text><circle cx="272.7" cy="107.5" r="7" fill="#1d6fa5" stroke="#fff" stroke-width="2"><title>Age baseline: RMSE 11.51, cost −3.1 %, 2/7 failures</title></circle><text x="284.7" y="125.5" font-size="12" fill="#1e2926" text-anchor="start">Age baseline · 2/7 failed</text><circle cx="395.0" cy="245.0" r="7" fill="#1d6fa5" stroke="#fff" stroke-width="2"><title>Linear regression: RMSE 12.46, cost −22.6 %, 0/7 failures</title></circle><text x="407.0" y="250.0" font-size="12" fill="#1e2926" text-anchor="start">Linear regression · 0/7 failed</text><circle cx="673.8" cy="97.1" r="7" fill="#1d6fa5" stroke="#fff" stroke-width="2"><title>Random forest: RMSE 14.64, cost −1.7 %, 4/7 failures</title></circle><text x="661.8" y="121.1" font-size="12" fill="#1e2926" text-anchor="end">Random forest · 4/7 failed</text><circle cx="151.1" cy="63.8" r="7" fill="#c3441f" stroke="#fff" stroke-width="2"><title>Lifetime Ridge: RMSE 10.56, cost +3.0 %, 5/7 failures</title></circle><text x="163.1" y="68.8" font-size="12" fill="#1e2926" text-anchor="start">Lifetime Ridge · 5/7 failed</text></svg>
         <figcaption>Constant RUL (RMSE 23.69, +854.6 %) is outside the plotted range.</figcaption></figure>
     </section>
@@ -91,13 +91,13 @@
           <thead><tr><th scope="col">#</th><th scope="col">What we expected</th><th scope="col">What we observed</th><th scope="col">Verdict</th></tr></thead>
           <tbody>
 <tr><th scope="row">H1</th><td>An RUL-based booking policy is cheaper per flight than a fixed schedule, with zero failures (toy fleets: 16.7–19.1 % cheaper).<small>Task 2 business case; Task 7 value &amp; savings, results 1 and 4</small></td><td>Linear regression: −22.6 %, 0/7 failures. Selected Lifetime Ridge: +3.0 %, 5/7 failures.</td><td><span class="badge warn"><span aria-hidden="true">◐</span> Partly supported</span></td></tr>
-<tr><th scope="row">H2</th><td>Models with similar accuracy can produce very different money outcomes, so select on business KPIs, not RMSE alone.<small>Task 7 value &amp; savings, result 3; KPI file §1</small></td><td>The lowest test RMSE (Lifetime Ridge, 10.56 cycles) gave the costliest model policy; linear regression (12.46 cycles) gave the cheapest.</td><td><span class="badge ok"><span aria-hidden="true">✓</span> Supported</span></td></tr>
+<tr><th scope="row">H2</th><td>Forecast accuracy and maintenance cost can rank policies differently.<small>Task 7 value &amp; savings, result 3; KPI file §1</small></td><td>Lifetime Ridge had the lowest test RMSE (10.56 cycles). Its booking policy cost USD 35.98 k per flight. Linear regression cost USD 27.03 k, the lowest in the scenario. Constant RUL cost USD 333.33 k, the highest.</td><td><span class="badge ok"><span aria-hidden="true">✓</span> Supported</span></td></tr>
 <tr><th scope="row">H3</th><td>Late (optimistic) predictions near end of life are the expensive error.<small>Task 7 KPI file §1 and S3</small></td><td>Critical-zone late rate: Lifetime Ridge 83.0 % → 5 failures; random forest 94.6 % → 4; linear 47.6 % → 0.</td><td><span class="badge ok"><span aria-hidden="true">✓</span> Supported</span></td></tr>
 <tr><th scope="row">H4</th><td>Forecast-based removal recovers engine life that a fixed schedule throws away.<small>Task 7 value lever 2</small></td><td>Life used 79.4 % (fixed) vs 95.4 % (linear); mean wasted life 16.0 → 3.6 cycles.</td><td><span class="badge ok"><span aria-hidden="true">✓</span> Supported</span></td></tr>
 <tr><th scope="row">H5</th><td>With few engines, a trigger tuned on validation may not hold on new engines.<small>Task 7 value &amp; savings, result 5</small></td><td>Lifetime Ridge: −19.7 % and 0/4 failures on validation → +3.0 % and 5/7 on test.</td><td><span class="badge warn"><span aria-hidden="true">◐</span> Supported (risk occurred)</span></td></tr>
           </tbody></table></div>
         <div class="table-scroll"><table class="data checks">
-          <caption>Proposed success criteria S1–S6 (Task 7). They were proposals, not targets agreed with the lecturer.</caption>
+          <caption>Team-proposed criteria S1–S6. S4 uses the 62-cycle Task 9 reference. S6 calls for a single reproduction command.</caption>
           <thead><tr><th scope="col">#</th><th scope="col">Criterion</th><th scope="col">Lifetime Ridge (selected)</th><th scope="col">Linear regression</th></tr></thead>
           <tbody>
 <tr><th scope="row">S1</th><td>RMSE ≥ 40 % below the constant-RUL baseline</td><td><span class="badge ok"><span aria-hidden="true">✓</span> Met</span><small>validation −60.3 %, test −55.5 %</small></td><td><span class="badge ok"><span aria-hidden="true">✓</span> Met</span><small>validation −46.6 %, test −47.4 %</small></td></tr>
@@ -105,7 +105,7 @@
 <tr><th scope="row">S3</th><td>0 validation failures and critical-zone late rate ≤ 30 %</td><td><span class="badge ok"><span aria-hidden="true">✓</span> Met</span><small>0/4 failures, late rate 9.5 %</small></td><td><span class="badge warn"><span aria-hidden="true">◐</span> Partly met</span><small>0/4 failures, late rate 34.5 %</small></td></tr>
 <tr><th scope="row">S4</th><td>Test cost per flight below the fixed schedule</td><td><span class="badge bad"><span aria-hidden="true">✕</span> Not met</span><small>+3.0 % with 5/7 failures</small></td><td><span class="badge ok"><span aria-hidden="true">✓</span> Met</span><small>−22.6 % with 0/7 failures</small></td></tr>
 <tr><th scope="row">S5</th><td>No history with critical-zone MAE &gt; 2× the average</td><td><span class="badge bad"><span aria-hidden="true">✕</span> Not met</span><small>worst DS01:9 17.65 vs limit 17.01 cycles</small></td><td><span class="badge ok"><span aria-hidden="true">✓</span> Met</span><small>worst DS01:9 9.52 vs limit 11.91 cycles</small></td></tr>
-<tr><th scope="row">S6</th><td>Results regenerate from versioned data and code</td><td><span class="badge ok"><span aria-hidden="true">✓</span> Met</span><small>hashes checked by scripts/check_project.py</small></td><td><span class="badge ok"><span aria-hidden="true">✓</span> Met</span><small>hashes checked by scripts/check_project.py</small></td></tr>
+<tr><th scope="row">S6</th><td>Regenerate results from versioned data and code in one command</td><td><span class="badge warn"><span aria-hidden="true">◐</span> Partly met</span><small>Development, evaluation and figure generation run as separate commands.</small></td><td><span class="badge warn"><span aria-hidden="true">◐</span> Partly met</span><small>Development, evaluation and figure generation run as separate commands.</small></td></tr>
           </tbody></table></div>
       </div>
     </section>
@@ -122,13 +122,13 @@
 <tr><th scope="row">Random forest</th><td>−9.0</td><td>+7.5</td><td class="cost"><strong>−1.5</strong></td></tr>
 <tr><th scope="row">Lifetime Ridge</th><td>−12.0</td><td>+7.8</td><td class="cost"><strong>−4.2</strong></td></tr>
         </tbody></table></div>
-      <p class="source-note">Each failure rate rests on seven histories, so one engine moves it by 14 percentage points. The Task 7 toy fleet gave about USD 7.4 M a year from lever 2 alone; the linear policy gives a similar order of magnitude. Read the table as a sense of scale, never as a forecast.</p>
+      <p class="source-note">The annual illustration estimates failure savings and fewer visits separately. The failure calculation holds removal volume at 20, so their interaction is outside the estimate. Each failure rate comes from seven histories.</p>
     </section>
 
     <section class="progress-section" aria-labelledby="s6">
       <div class="wrap section">
         <div class="section-label"><span>06 / VERDICT &amp; NEXT STEP</span><span>CRISP-DM EVALUATION</span></div>
-        <div class="section-heading"><h2 id="s6">Promising, not proven.</h2><p>A forecast-based booking rule can beat a fixed schedule in this scenario, but only when the model is cautious near end of life. Selecting on overall RMSE picked the wrong model for the business decision.</p></div>
+        <div class="section-heading"><h2 id="s6">What to test next</h2><p>The linear booking policy had the lowest simulated cost and zero failures in this fleet. The next comparison needs independent histories and a selection rule that accounts for near-end errors and booking outcomes.</p></div>
         <ol class="flight-plan">
           <li class="complete"><span class="step-state">KEEP</span><h3>Decision-first evaluation</h3><p>Report money, failures and lead time next to RMSE for every model.</p></li>
           <li class="current"><span class="step-state">CHANGE</span><h3>Select on the business KPI</h3><p>Pre-register near-end late rate and scenario cost as selection criteria.</p></li>
@@ -148,7 +148,7 @@
         <li>Dataset: Arias Chao, Kulkarni, Goebel &amp; Fink (2021), <a href="https://doi.org/10.3390/data6010005">Data 6(1), 5</a>. Cost-sensitive model selection: Spiegel et al. (2018), <a href="https://arxiv.org/abs/1809.10979">arXiv:1809.10979</a>. Full register: <a href="docs/references.md">references</a>.</li>
         <li>Reproduce: <code>python scripts/build_task9_business_page.py</code> (reads saved results; refits nothing).</li>
       </ul>
-      <p class="source-note">AI-use declaration: Claude (Anthropic) assisted Denzel with this page, its charts, the business-impact report and the reference check, working from the team's saved results. The team is responsible for reviewing the interpretation and wording. <a href="docs/ai-use-log.md">AI assistance log</a></p>
+      <p class="source-note">Claude (Anthropic) assisted Denzel with this page, its charts, the report and the reference check. OpenAI Codex assisted with the integration review and wording corrections. The team is responsible for reviewing the interpretation and wording. <a href="docs/ai-use-log.md">AI assistance log</a></p>
     </section>
   </main>
 

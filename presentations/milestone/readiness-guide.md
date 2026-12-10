@@ -2,7 +2,7 @@
 
 **Thursday 19 November 2026 · 12:23–12:41 (Berlin time)**
 
-This guide records the milestone route, rehearsal material and the state of the analysis at that point. The project has since completed Tasks 8–9. Task 8 fitted the two references, linear regression and random forest; Task 9 froze Lifetime Ridge as the enhancement. Age baseline led validation (RMSE 8.38); Lifetime Ridge led test (10.56) but its booking rule failed on 5 of 7 test engines; linear regression gave the only clear scenario saving (−22.6 % cost per flight, 0/7 failures). [Current model evaluation](../../docs/13-task9-evaluation-and-enhancement.md) · [Current progress map](../../progress.html)
+This guide records the November milestone. The project has since completed Tasks 8–9. Age had the lowest validation RMSE at 8.38 cycles. Lifetime Ridge had the lowest test RMSE at 10.56 cycles and its booking rule produced five simulated failures in seven histories. Linear regression was the only forecast policy that lowered scenario cost per flight and produced zero failures. [Current model evaluation](../../docs/13-task9-evaluation-and-enhancement.md) · [Business impact](../../docs/14-task9-business-impact.md) · [Progress map](../../progress.html)
 
 | Slot | Presenter | Slides | Focus |
 | --- | --- | --- | --- |

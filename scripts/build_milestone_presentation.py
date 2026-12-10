@@ -375,6 +375,10 @@ notes = [
     '\nSelçuk speaks from 12:23 to 12:30 on slides 1–7. Denzel speaks from 12:30 to '
     '12:37 on slides 8–14. Keep slide 15 on screen from 12:37 to 12:41 for questions. '
     'Slides 16–41 support questions and follow-up.',
+    '\n> **Historical script from 19 November.** The script describes the modeling plan at the milestone. '
+    'Tasks 8–9 later implemented that comparison. '
+    '[Final evaluation](../../docs/13-task9-evaluation-and-enhancement.md) · '
+    '[Business impact](../../docs/14-task9-business-impact.md)',
     '\nSlide times include a brief pause and slide change. The notes include the same '
     'word-for-word scripts as PowerPoint. Read the script text and use the clock cues '
     'to guide your delivery.',
