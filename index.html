@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="GR05 compares aircraft engine remaining-life estimates on NASA N-CMAPSS and tests how they affect simulated maintenance bookings.">
+  <meta name="description" content="When should an aircraft engine go in for maintenance? Follow one simulated engine, try two booking decisions and see what happened across seven engine histories.">
   <meta name="theme-color" content="#eeede7">
   <title>GR05 — Predictive Maintenance</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/site.css">
   <script src="assets/site.js" defer></script>
 </head>
-<body>
+<body class="home">
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header wrap">
     <a class="wordmark" href="./" aria-label="GR05 home"><span class="brand-icon" aria-hidden="true">✳</span> GR05<span class="wordmark-detail"> / INDUSTRIAL ANALYTICS</span></a>
@@ -26,12 +26,12 @@
     <section class="hero wrap" aria-labelledby="hero-title">
       <div class="hero-copy">
         <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span> STUDENT RESEARCH · WS 2026/27</p>
-        <h1 id="hero-title">Every cycle<br>tells a <em>story.</em></h1>
-        <p class="hero-description">Estimating an aircraft engine’s remaining life after each flight.</p>
-        <p class="hero-context">We compared machine-learning estimates with simple baselines and tested how the predictions affect maintenance bookings in a simulation.</p>
+        <h1 id="hero-title">How many<br>flights <span>left?</span></h1>
+        <p class="hero-description">Send an engine for maintenance too early and you lose useful flights. Wait too long and you may need a spare at short notice.</p>
+        <p class="hero-context">We used NASA’s simulated engines to ask whether readings like temperature and pressure could help a planner pick the right time.</p>
         <div class="hero-actions">
-          <a class="button primary" href="#findings">See the results <span aria-hidden="true">↘</span></a>
-          <a class="text-link" href="#project">Explore the project <span aria-hidden="true">↘</span></a>
+          <a class="button primary" href="#project">Try a booking decision</a>
+          <a class="text-link" href="#findings">See the results</a>
         </div>
         <p class="hero-footnote">HOCHSCHULE FURTWANGEN UNIVERSITY<br>MANUFACTURING / MAINTENANCE</p>
       </div>
@@ -88,67 +88,108 @@
           </svg>
           <span class="engine-axis" aria-hidden="true">AXIS / 01</span>
         </div>
-        <figcaption class="panel-bottom"><span>ILLUSTRATION · NOT LIVE TELEMETRY</span><button class="motion-toggle" type="button" hidden aria-pressed="false">Pause rotation <span aria-hidden="true">Ⅱ</span></button></figcaption>
+        <figcaption class="panel-bottom"><span>ENGINE FAN · ILLUSTRATION</span><button class="motion-toggle" type="button" hidden aria-pressed="false">Pause rotation <span aria-hidden="true">Ⅱ</span></button></figcaption>
       </figure>
     </section>
 
     <div class="spec-strip">
       <dl class="wrap spec-grid">
-        <div><dt>DATA SOURCE</dt><dd>NASA N-CMAPSS DS01 + DS02</dd></div>
-        <div><dt>PREDICTION TARGET</dt><dd>Remaining flight cycles</dd></div>
-        <div><dt>METHOD</dt><dd>CRISP-DM + regression</dd></div>
-        <div><dt>CURRENT PHASE</dt><dd><span class="status-dot orange" aria-hidden="true"></span> Tasks 8–9 evaluated</dd></div>
+        <div><dt>DATA SOURCE</dt><dd>NASA N-CMAPSS</dd></div>
+        <div><dt>FLIGHTS STUDIED</dt><dd>1,542 across two datasets</dd></div>
+        <div><dt>FINAL TEST</dt><dd>7 engine histories</dd></div>
+        <div><dt>TIME TO ARRANGE A VISIT</dt><dd>5 flights in our simulation</dd></div>
       </dl>
     </div>
 
     <section id="project" class="section wrap project-section" aria-labelledby="project-title">
-      <div class="section-label"><span>01 / THE QUESTION</span><span>FROM SIGNALS TO DECISIONS</span></div>
+      <div class="section-label"><span>ONE ENGINE</span><span>NASA SIMULATION · DS02 / ENGINE 11</span></div>
       <div class="project-grid">
-        <h2 id="project-title">How much life<br>is left?</h2>
         <div class="project-copy">
-          <p class="lead">Can sensor and operating data help us estimate when an engine will reach the end of its useful life?</p>
-          <p>We used NASA’s N-CMAPSS dataset to compare regression models with two simple references. We measured prediction error on held-out histories and evaluated a booking rule that allows five flights to arrange a shop visit.</p>
-          <p class="source-note">N-CMAPSS uses real flight operating profiles and simulated engine degradation. The booking exercise uses hypothetical costs and lead times.</p>
-          <a class="text-link" href="https://doi.org/10.3390/data6010005">Read the dataset paper <span aria-hidden="true">↗</span></a>
+          <h2 id="project-title">Book now or wait?</h2>
+          <p class="lead">Engine 11 just finished flight 52. One forecast says it has <strong>zero flights</strong> left. Another says <strong>about 26</strong>.</p>
+          <p>Both methods use the same rule here. Book a workshop visit the first time the forecast drops to five flights or fewer. It takes another five flights to get a spare engine and a workshop slot.</p>
+          <p>We can replay both choices because we know how the simulation ended. The engine reached the end of its useful life on <strong>flight 59</strong>.</p>
+        </div>
+        <fieldset class="replay">
+          <legend>Choose which forecast to follow for engine 11</legend>
+          <input type="radio" name="booking" id="book-now" checked>
+          <label for="book-now">Book now</label>
+          <input type="radio" name="booking" id="book-later">
+          <label for="book-later">Wait for the other alert</label>
+          <div class="flight-track" aria-hidden="true">
+            <span class="wait-line"></span>
+            <span class="book-mark">Book <b class="early">52</b><b class="late">58</b></span>
+            <span class="visit-mark">Visit <b class="early">57</b><b class="late">63</b></span>
+            <span class="end-mark">Life ends <b>59</b></span>
+          </div>
+          <div class="outcome" aria-live="polite" aria-atomic="true">
+            <div class="early">
+              <h3>Two flights to spare</h3>
+              <p>Linear regression raised the alarm after flight 52. The visit would happen after flight 57. The estimate was seven flights too low, yet the warning came in time.</p>
+            </div>
+            <div class="late">
+              <h3>Four flights too late</h3>
+              <p>Lifetime Ridge first raised the alarm after flight 58. Only one flight remained. The earliest visit would be after flight 63, so the engine needed an unplanned removal.</p>
+            </div>
+          </div>
+        </fieldset>
+      </div>
+    </section>
+
+    <section id="findings" class="progress-section" aria-labelledby="findings-title">
+      <div class="section wrap">
+        <div class="section-label"><span>FINAL TEST</span><span>543 FLIGHTS · SEVEN SIMULATED ENGINES</span></div>
+        <div class="section-heading">
+          <h2 id="findings-title">How often was the<br>visit in time?</h2>
+          <p>We replayed the same seven histories with different plans. A visit had to happen before the engine reached the end of its useful life.</p>
+        </div>
+        <div class="findings-grid">
+          <article>
+            <span class="finding-number">6 of 7</span>
+            <h3>Fixed schedule</h3>
+            <p>Plan every visit for flight 62. That was already too late for engine 11. Other engines still had useful flights left.</p>
+          </article>
+          <article>
+            <span class="finding-number">7 of 7</span>
+            <h3>Linear regression</h3>
+            <p>Estimate the flights left directly from the flight readings. Every warning gave the planner enough time.</p>
+          </article>
+          <article>
+            <span class="finding-number">2 of 7</span>
+            <h3>Lifetime Ridge</h3>
+            <p>Estimate the engine’s total life, then subtract the flights already flown. Two warnings came too late and three never came.</p>
+          </article>
+        </div>
+        <details class="score-explainer">
+          <summary>Why did the forecast with the lowest error score miss five visits?</summary>
+          <p>We scored each forecast after every flight. Our score, called <strong>RMSE</strong>, gives extra weight to large mistakes. Lifetime Ridge scored best across all 543 flights, with 10.56 flights of error by this measure. Linear regression scored 12.46.</p>
+          <p>For a booking, what matters is when the first warning arrives. Engine 11 needed a booking by flight 53 to get a visit before flight 59. At flight 53, Lifetime Ridge still predicted about ten flights left. Its first warning came five flights later.</p>
+          <a class="text-link" href="reports/figures/task9/model-comparison.svg">Compare all five forecasting methods</a>
+        </details>
+        <p class="source-note">The linear regression plan cost <strong>22.6% less per flight</strong> than the fixed schedule in this exercise. We assumed the prices and waiting time. Seven simulated engines cannot establish what an airline would save.</p>
+        <div class="hero-actions">
+          <a class="button primary" href="business.html">How we calculated the costs</a>
+          <a class="text-link" href="docs/13-task9-evaluation-and-enhancement.md">Read the full evaluation</a>
         </div>
       </div>
     </section>
 
-    <section id="progress" class="progress-section" aria-labelledby="progress-title">
-      <div class="wrap section">
-        <div class="section-label"><span>02 / FLIGHT PLAN</span><span>STEP BY STEP</span></div>
-        <div class="section-heading"><h2 id="progress-title">From flight data<br>to evaluation.</h2><p>Model settings and alert thresholds were chosen on development data and recorded before the held-out comparison.</p></div>
-        <ol class="flight-plan">
-          <li class="complete"><span class="step-state">TASKS 1–2</span><h3>Define the problem</h3><p>Estimate how many flights remain and study when a planner should book a removal.</p><a href="docs/02-business-case.md">Business case <span aria-hidden="true">↗</span></a></li>
-          <li class="complete"><span class="step-state">TASKS 3–5</span><h3>Prepare the evidence</h3><p>Audit the two files and turn sensor readings into 1,542 completed-flight rows.</p><a href="preparation.html">Data preparation <span aria-hidden="true">↗</span></a></li>
-          <li class="complete"><span class="step-state">TASKS 6–8</span><h3>Build the comparison</h3><p>Present the milestone, design the workflow and fit two reference models plus linear regression and random forest.</p><a href="docs/10-task8-implementation.md">Model implementation <span aria-hidden="true">↗</span></a></li>
-          <li class="current"><span class="step-state">TASK 9</span><h3>Evaluate the decisions</h3><p>Compare the frozen models on held-out engines and trace errors to simulated bookings.</p><a href="business.html">Business impact <span aria-hidden="true">↗</span></a></li>
-        </ol>
+    <section id="progress" class="section wrap" aria-labelledby="progress-title">
+      <div class="section-label"><span>HOW IT WORKS</span><span>FROM FLIGHT RECORDS TO A BOOKING</span></div>
+      <div class="section-heading">
+        <h2 id="progress-title">How can a computer<br>learn from flights?</h2>
+        <p>NASA used real flight conditions to simulate how engines wear out. Each history includes the answer we want to predict, the number of flights left after each landing.</p>
       </div>
-    </section>
-
-    <section id="findings" class="section wrap" aria-labelledby="findings-title">
-      <div class="section-label"><span>03 / RESULTS</span><span>FIXED VALIDATION &amp; HELD-OUT TEST</span></div>
-      <div class="section-heading"><h2 id="findings-title">Forecasts and<br>maintenance decisions.</h2><p>We compared errors in flight cycles and checked whether each forecast gave the planner enough time to book a removal.</p></div>
-      <div class="findings-grid">
-        <article>
-          <span class="finding-number">8.38 cycles</span>
-          <h3>Best validation RMSE</h3>
-          <p>The age-based forecast led on the fixed validation split of 343 flights.</p>
-        </article>
-        <article>
-          <span class="finding-number">10.56 cycles</span>
-          <h3>Lowest test RMSE</h3>
-          <p>Lifetime Ridge had the lowest root mean squared error across 543 held-out flights.</p>
-        </article>
-        <article>
-          <span class="finding-number">5 of 7</span>
-          <h3>Simulated booking failures</h3>
-          <p>Lifetime Ridge’s locked booking rule alerted too late or missed the alert on five test histories.</p>
-        </article>
+      <ol class="flight-plan">
+        <li class="complete"><span class="step-state">THE QUESTION</span><h3>Count flights left</h3><p>After flight 52, engine 11 had seven flights left. We call that number its remaining useful life, or RUL. One flight counts as one cycle.</p><a href="findings.html">Explore NASA’s data</a></li>
+        <li class="complete"><span class="step-state">THE READINGS</span><h3>Summarise one flight</h3><p>Sensors act like gauges. We turn many readings into a short record, including average temperature and pressure. A hotter engine may simply be working harder.</p><a href="preparation.html">See how we prepared the data</a></li>
+        <li class="complete"><span class="step-state">THE LEARNING</span><h3>Look for patterns</h3><p>We give the computer past flight records and their answers. It learns a rule for estimating the answer on another flight. This is machine learning.</p><a href="analysis.html">Explore the patterns</a></li>
+        <li class="current"><span class="step-state">THE TEST</span><h3>Try different engines</h3><p>We set the rules before the final test. Then we hid the answers from the models and checked each forecast and booking against what happened.</p><a href="progress.html">Follow the project step by step</a></li>
+      </ol>
+      <div class="hero-actions study-links">
+        <a class="text-link" href="docs/glossary.md">Look up a term</a>
+        <a class="text-link" href="https://doi.org/10.3390/data6010005">Read the dataset paper</a>
       </div>
-      <p class="source-note">The test compares seven simulated engine histories. The report explains why average prediction error and booking outcomes led to different conclusions.</p>
-      <div class="hero-actions"><a class="button primary" href="business.html">See the business impact <span aria-hidden="true">↗</span></a><a class="text-link" href="docs/13-task9-evaluation-and-enhancement.md">Read the evaluation <span aria-hidden="true">↗</span></a><a class="text-link" href="reports/figures/task9/model-comparison.svg">Model comparison chart <span aria-hidden="true">↗</span></a><a class="text-link" href="findings.html">Data findings <span aria-hidden="true">↗</span></a><a class="text-link" href="analysis.html">Descriptive analysis <span aria-hidden="true">↗</span></a></div>
     </section>
 
     <section class="team-section wrap" aria-labelledby="team-title">
@@ -157,6 +198,6 @@
     </section>
   </main>
 
-  <footer class="wrap site-footer"><a class="wordmark" href="./">GR05 <span class="wordmark-detail">/ PREDICTIVE MAINTENANCE</span></a><p>Updated <time datetime="2026-12-03">3 December 2026</time></p><a href="https://github.com/Cukowski/GR05-Predictive-Maintenance">Follow the research <span aria-hidden="true">↗</span></a></footer>
+  <footer class="wrap site-footer"><a class="wordmark" href="./">GR05 <span class="wordmark-detail">/ PREDICTIVE MAINTENANCE</span></a><p>Updated <time datetime="2026-12-17">17 December 2026</time></p><a href="https://github.com/Cukowski/GR05-Predictive-Maintenance">Follow the research <span aria-hidden="true">↗</span></a></footer>
 </body>
 </html>

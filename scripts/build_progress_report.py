@@ -18,7 +18,16 @@ with (RESULTS / 'task9/test-metrics.csv').open() as file:
     enhanced = next(row for row in csv.DictReader(file)
                     if row['model'] == selection['selection']['best_enhancement'])
 with (RESULTS / 'task9/test-policy.csv').open() as file:
-    policy = next(row for row in csv.DictReader(file) if row['model'] == enhanced['model'])
+    policies = {row['model']: row for row in csv.DictReader(file)}
+policy = policies[enhanced['model']]
+plans = [(policies['fixed_schedule'], 'Fixed schedule'),
+         (policies['linear_20'], 'Linear regression'),
+         (policies['lifetime_ridge_a100'], 'Lifetime Ridge')]
+booking_results = ''.join(
+    f"<div><strong>{int(row['engines']) - int(row['failures_in_service'])}/{row['engines']}</strong>"
+    f"<span>{label}</span></div>"
+    for row, label in plans
+)
 age_rmse = f"{float(age['rmse_cycles']):.2f}"
 test_rmse = f"{float(enhanced['rmse_cycles']):.2f}"
 test_flights = int(enhanced['flights'])
@@ -31,25 +40,25 @@ rows = [
     ('Task 2 · Business', 'Business case',
      'docs/02-business-case.md', 'Booking decision, stakeholder needs and scenario outcomes.'),
     ('Task 2 · Data', 'Data inventory and access',
-     'docs/03-data-inventory-access.md', 'Local files identified by size and SHA-256.'),
+     'docs/03-data-inventory-access.md', 'Where the two NASA files came from and how to check you have the same copies.'),
     ('Task 3', 'Data understanding',
-     'notebooks/01-data-understanding.ipynb', 'Executed feature descriptions, distributions and quality checks.'),
+     'notebooks/01-data-understanding.ipynb', 'What each reading means and how we checked for missing or inconsistent values.'),
     ('Task 4', 'Data preparation',
-     'docs/06-data-preparation.md', 'Versioned flight data, feature pipeline and conservative split.'),
+     'docs/06-data-preparation.md', 'How we summarised each flight and kept related engines together.'),
     ('Task 5', 'Descriptive analysis',
-     'docs/07-task5-descriptive-analysis.md', 'Training signals and retrospective flight groups.'),
+     'docs/07-task5-descriptive-analysis.md', 'How temperature varied as engines approached the end of their useful life.'),
     ('Task 6', 'Milestone presentation',
      'presentations/milestone/GR05-milestone.pptx', 'Editable deck and speaker notes from 19 November.'),
     ('Task 7', 'Solution design',
-     'docs/09-task7-solution-design.md', 'Model choices, system diagram, metrics and experimental plan.'),
+     'docs/09-task7-solution-design.md', 'Which forecasts to compare and how to judge whether they help a planner.'),
     ('Task 8', 'Model implementation',
-     'docs/10-task8-implementation.md', 'Two baselines and two initial regressors fitted, with reproduction instructions.'),
+     'docs/10-task8-implementation.md', 'How we built two simple forecasts and two that use sensor readings.'),
     ('Task 9', 'Validation and enhancement',
-     'docs/11-task9-validation-analysis.md', 'Eleven settings assessed using grouped training folds and fixed validation.'),
-    ('Task 9', 'Held-out test and business evaluation',
-     'docs/13-task9-evaluation-and-enhancement.md', 'Five frozen comparators, error analysis and simulated booking outcomes.'),
+     'docs/11-task9-validation-analysis.md', 'How we compared eleven options and chose the rules before the final test.'),
+    ('Task 9', 'Final test',
+     'docs/13-task9-evaluation-and-enhancement.md', 'How five forecasts performed on different engines and when the warnings came too late.'),
     ('Task 9', 'Business impact',
-     'business.html', 'Policy costs, booking outcomes and proposed criteria.'),
+     'business.html', 'What each plan cost per flight under our assumptions.'),
 ]
 table = '\n'.join(
     f'| {task} | [{name}](../{path}) | {coverage} |' for task, name, path, coverage in rows
@@ -127,20 +136,19 @@ page = f'''<!doctype html>
     <section class="findings-hero wrap">
       <div>
         <p class="eyebrow">TASKS 1–9</p>
-        <h1>Project evidence.</h1>
-        <p class="hero-description">From the maintenance problem to the held-out evaluation.</p>
-        <p class="hero-context">Follow the requirements, notebooks, model settings and decision analysis for each stage.</p>
+        <h1>Step by step.</h1>
+        <p class="hero-description">How we went from flight records to a maintenance decision.</p>
+        <p class="hero-context">We started with a planner’s question, checked the data and compared forecasts. Finally, we asked whether the warnings gave the workshop enough time.</p>
         <a class="button primary" href="docs/08-progress-audit.md">Read the task audit ↗</a>
       </div>
       <aside class="evidence-panel">
-        <div class="evidence-label">MODEL EVALUATION <span>3 DEC 2026</span></div>
-        <span class="big-count">{test_flights}</span><p>held-out flights</p>
+        <div class="evidence-label">FINAL TEST <span>3 DEC 2026</span></div>
+        <span class="big-count">{test_flights}</span><p>flights on seven simulated engines</p>
+        <p>How many visits happened in time?</p>
         <div class="evidence-facts">
-          <div><strong>{age_rmse}</strong><span>age baseline validation RMSE</span></div>
-          <div><strong>{test_rmse}</strong><span>selected enhancement test RMSE</span></div>
-          <div><strong>{policy['failures_in_service']}/{policy['engines']}</strong><span>simulated booking failures</span></div>
+          {booking_results}
         </div>
-        <p class="evidence-footnote">Forecast errors are in cycles. Booking outcomes use simulated histories and hypothetical assumptions.</p>
+        <p class="evidence-footnote">We allowed {policy['lead_time_cycles']} flights to arrange a visit after a warning. <a href="index.html#project">Try the engine 11 example</a>.</p>
       </aside>
     </section>
     <nav class="chapter-nav" aria-label="Evidence sections">

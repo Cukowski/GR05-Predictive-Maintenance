@@ -3,3 +3,21 @@
 @media(max-width:1000px){.findings-hero{gap:35px}.evidence-panel{padding:24px}.evidence-facts{gap:10px}.evidence-facts span{font-size:8px}.quality-grid{grid-template-columns:1fr 1fr}.concept-flow article{padding-inline:18px}.evidence-downloads{gap:35px}}
 @media(max-width:650px){.findings-hero{grid-template-columns:1fr;gap:30px;padding-block:35px}.findings-hero h1{font-size:82px}.evidence-panel{padding:24px}.big-count{font-size:85px;margin-top:25px}.evidence-facts span{font-size:9px}.chapter-nav>div{gap:14px 20px;padding-block:18px}.chapter-nav a{font-size:9px}.concept-flow{grid-template-columns:1fr}.concept-flow article,.concept-flow article:first-child{border-left:0;border-top:1px solid var(--line);padding:20px 0}.concept-flow article:first-child{border-top:0}.concept-flow p{max-width:100%}.block-grid,.next-grid,.evidence-downloads{grid-template-columns:1fr;gap:24px}.quality-grid{grid-template-columns:1fr;gap:22px}.quality-grid article{padding-top:13px}.quality-grid p{max-width:100%}.formula{font-size:14px}.research-figure{margin-top:25px}.research-figure img{min-height:0}.research-figure figcaption{font-size:9px}.insight{padding:20px}.insight h3{font-size:22px}.evidence-downloads{padding:24px}.next-grid article+article{border-top:1px solid var(--line)}.next-grid p{max-width:100%}}
 @media print{.site-header nav,.chapter-nav,.subset-filters,.download-links,.skip-link{display:none!important}.wrap{width:100%}.section{padding-block:25px}.findings-hero{padding-block:25px}.data-details{break-inside:avoid}.research-figure{break-inside:avoid}body{font-size:11px}}
+@media screen {
+  .findings-hero { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .findings-hero h1 { font-size: clamp(3rem, 7vw, 6rem); }
+  .findings-hero .hero-context, .section-heading > p, .concept-flow p, .block-grid p,
+  .quality-grid p, .next-grid p, .evidence-panel > p { font-size: 1rem; }
+  .findings-hero .hero-context { max-width: 29rem; }
+  .findings-hero .hero-actions { flex-wrap: wrap; }
+  .evidence-facts span, .chapter-nav a, .findings-hero .eyebrow { font-size: .75rem; }
+  .evidence-panel .evidence-footnote, .research-figure figcaption, .text-link, .button, .download-links a { font-size: .875rem; }
+  .evidence-footnote a { text-decoration: underline; text-underline-offset: .25em; }
+  .evidence-facts, .evidence-downloads, .section code { overflow-wrap: anywhere; }
+}
+@media screen and (max-width: 750px) {
+  .findings-hero { grid-template-columns: 1fr; }
+  .findings-hero h1 { font-size: clamp(3rem, 14vw, 4.875rem); }
+  .site-header { flex-wrap: wrap; padding-block: 1rem; }
+  .site-header nav { flex-wrap: wrap; }
+}

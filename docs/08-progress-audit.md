@@ -9,16 +9,16 @@ This map follows Project Tasks V9.0, pp. 1–3, and the lecturer-supplied ChatGP
 | Introduction | [Team, domain, glossary and source register](../docs/glossary.md) | Project terms and source limits documented. |
 | Task 1 | [Project definition](../docs/01-project-definition.md) | Scope, working roles, success criteria and milestones. |
 | Task 2 · Business | [Business case](../docs/02-business-case.md) | Booking decision, stakeholder needs and scenario outcomes. |
-| Task 2 · Data | [Data inventory and access](../docs/03-data-inventory-access.md) | Local files identified by size and SHA-256. |
-| Task 3 | [Data understanding](../notebooks/01-data-understanding.ipynb) | Executed feature descriptions, distributions and quality checks. |
-| Task 4 | [Data preparation](../docs/06-data-preparation.md) | Versioned flight data, feature pipeline and conservative split. |
-| Task 5 | [Descriptive analysis](../docs/07-task5-descriptive-analysis.md) | Training signals and retrospective flight groups. |
+| Task 2 · Data | [Data inventory and access](../docs/03-data-inventory-access.md) | Where the two NASA files came from and how to check you have the same copies. |
+| Task 3 | [Data understanding](../notebooks/01-data-understanding.ipynb) | What each reading means and how we checked for missing or inconsistent values. |
+| Task 4 | [Data preparation](../docs/06-data-preparation.md) | How we summarised each flight and kept related engines together. |
+| Task 5 | [Descriptive analysis](../docs/07-task5-descriptive-analysis.md) | How temperature varied as engines approached the end of their useful life. |
 | Task 6 | [Milestone presentation](../presentations/milestone/GR05-milestone.pptx) | Editable deck and speaker notes from 19 November. |
-| Task 7 | [Solution design](../docs/09-task7-solution-design.md) | Model choices, system diagram, metrics and experimental plan. |
-| Task 8 | [Model implementation](../docs/10-task8-implementation.md) | Two baselines and two initial regressors fitted, with reproduction instructions. |
-| Task 9 | [Validation and enhancement](../docs/11-task9-validation-analysis.md) | Eleven settings assessed using grouped training folds and fixed validation. |
-| Task 9 | [Held-out test and business evaluation](../docs/13-task9-evaluation-and-enhancement.md) | Five frozen comparators, error analysis and simulated booking outcomes. |
-| Task 9 | [Business impact](../business.html) | Policy costs, booking outcomes and proposed criteria. |
+| Task 7 | [Solution design](../docs/09-task7-solution-design.md) | Which forecasts to compare and how to judge whether they help a planner. |
+| Task 8 | [Model implementation](../docs/10-task8-implementation.md) | How we built two simple forecasts and two that use sensor readings. |
+| Task 9 | [Validation and enhancement](../docs/11-task9-validation-analysis.md) | How we compared eleven options and chose the rules before the final test. |
+| Task 9 | [Final test](../docs/13-task9-evaluation-and-enhancement.md) | How five forecasts performed on different engines and when the warnings came too late. |
+| Task 9 | [Business impact](../business.html) | What each plan cost per flight under our assumptions. |
 
 The business-impact report provides the monetary breakdown. The consistency audit tracks how the earlier papers were reconciled with the final results. [Business impact](14-task9-business-impact.md) · [Consistency audit](15-consistency-audit-tasks-1-8.md)
 

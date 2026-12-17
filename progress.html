@@ -19,20 +19,19 @@
     <section class="findings-hero wrap">
       <div>
         <p class="eyebrow">TASKS 1–9</p>
-        <h1>Project evidence.</h1>
-        <p class="hero-description">From the maintenance problem to the held-out evaluation.</p>
-        <p class="hero-context">Follow the requirements, notebooks, model settings and decision analysis for each stage.</p>
+        <h1>Step by step.</h1>
+        <p class="hero-description">How we went from flight records to a maintenance decision.</p>
+        <p class="hero-context">We started with a planner’s question, checked the data and compared forecasts. Finally, we asked whether the warnings gave the workshop enough time.</p>
         <a class="button primary" href="docs/08-progress-audit.md">Read the task audit ↗</a>
       </div>
       <aside class="evidence-panel">
-        <div class="evidence-label">MODEL EVALUATION <span>3 DEC 2026</span></div>
-        <span class="big-count">543</span><p>held-out flights</p>
+        <div class="evidence-label">FINAL TEST <span>3 DEC 2026</span></div>
+        <span class="big-count">543</span><p>flights on seven simulated engines</p>
+        <p>How many visits happened in time?</p>
         <div class="evidence-facts">
-          <div><strong>8.38</strong><span>age baseline validation RMSE</span></div>
-          <div><strong>10.56</strong><span>selected enhancement test RMSE</span></div>
-          <div><strong>5/7</strong><span>simulated booking failures</span></div>
+          <div><strong>6/7</strong><span>Fixed schedule</span></div><div><strong>7/7</strong><span>Linear regression</span></div><div><strong>2/7</strong><span>Lifetime Ridge</span></div>
         </div>
-        <p class="evidence-footnote">Forecast errors are in cycles. Booking outcomes use simulated histories and hypothetical assumptions.</p>
+        <p class="evidence-footnote">We allowed 5 flights to arrange a visit after a warning. <a href="index.html#project">Try the engine 11 example</a>.</p>
       </aside>
     </section>
     <nav class="chapter-nav" aria-label="Evidence sections">
@@ -44,16 +43,16 @@
 <article><span class="quality-index">Introduction</span><h3>Team, domain, glossary and source register</h3><p>Project terms and source limits documented.</p><a class="text-link" href="docs/glossary.md">Open evidence ↗</a></article>
 <article><span class="quality-index">Task 1</span><h3>Project definition</h3><p>Scope, working roles, success criteria and milestones.</p><a class="text-link" href="docs/01-project-definition.md">Open evidence ↗</a></article>
 <article><span class="quality-index">Task 2 · Business</span><h3>Business case</h3><p>Booking decision, stakeholder needs and scenario outcomes.</p><a class="text-link" href="docs/02-business-case.md">Open evidence ↗</a></article>
-<article><span class="quality-index">Task 2 · Data</span><h3>Data inventory and access</h3><p>Local files identified by size and SHA-256.</p><a class="text-link" href="docs/03-data-inventory-access.md">Open evidence ↗</a></article>
-<article><span class="quality-index">Task 3</span><h3>Data understanding</h3><p>Executed feature descriptions, distributions and quality checks.</p><a class="text-link" href="notebooks/01-data-understanding.ipynb">Open evidence ↗</a></article>
-<article><span class="quality-index">Task 4</span><h3>Data preparation</h3><p>Versioned flight data, feature pipeline and conservative split.</p><a class="text-link" href="docs/06-data-preparation.md">Open evidence ↗</a></article>
-<article><span class="quality-index">Task 5</span><h3>Descriptive analysis</h3><p>Training signals and retrospective flight groups.</p><a class="text-link" href="docs/07-task5-descriptive-analysis.md">Open evidence ↗</a></article>
+<article><span class="quality-index">Task 2 · Data</span><h3>Data inventory and access</h3><p>Where the two NASA files came from and how to check you have the same copies.</p><a class="text-link" href="docs/03-data-inventory-access.md">Open evidence ↗</a></article>
+<article><span class="quality-index">Task 3</span><h3>Data understanding</h3><p>What each reading means and how we checked for missing or inconsistent values.</p><a class="text-link" href="notebooks/01-data-understanding.ipynb">Open evidence ↗</a></article>
+<article><span class="quality-index">Task 4</span><h3>Data preparation</h3><p>How we summarised each flight and kept related engines together.</p><a class="text-link" href="docs/06-data-preparation.md">Open evidence ↗</a></article>
+<article><span class="quality-index">Task 5</span><h3>Descriptive analysis</h3><p>How temperature varied as engines approached the end of their useful life.</p><a class="text-link" href="docs/07-task5-descriptive-analysis.md">Open evidence ↗</a></article>
 <article><span class="quality-index">Task 6</span><h3>Milestone presentation</h3><p>Editable deck and speaker notes from 19 November.</p><a class="text-link" href="presentations/milestone/GR05-milestone.pptx">Open evidence ↗</a></article>
-<article><span class="quality-index">Task 7</span><h3>Solution design</h3><p>Model choices, system diagram, metrics and experimental plan.</p><a class="text-link" href="docs/09-task7-solution-design.md">Open evidence ↗</a></article>
-<article><span class="quality-index">Task 8</span><h3>Model implementation</h3><p>Two baselines and two initial regressors fitted, with reproduction instructions.</p><a class="text-link" href="docs/10-task8-implementation.md">Open evidence ↗</a></article>
-<article><span class="quality-index">Task 9</span><h3>Validation and enhancement</h3><p>Eleven settings assessed using grouped training folds and fixed validation.</p><a class="text-link" href="docs/11-task9-validation-analysis.md">Open evidence ↗</a></article>
-<article><span class="quality-index">Task 9</span><h3>Held-out test and business evaluation</h3><p>Five frozen comparators, error analysis and simulated booking outcomes.</p><a class="text-link" href="docs/13-task9-evaluation-and-enhancement.md">Open evidence ↗</a></article>
-<article><span class="quality-index">Task 9</span><h3>Business impact</h3><p>Policy costs, booking outcomes and proposed criteria.</p><a class="text-link" href="business.html">Open evidence ↗</a></article>
+<article><span class="quality-index">Task 7</span><h3>Solution design</h3><p>Which forecasts to compare and how to judge whether they help a planner.</p><a class="text-link" href="docs/09-task7-solution-design.md">Open evidence ↗</a></article>
+<article><span class="quality-index">Task 8</span><h3>Model implementation</h3><p>How we built two simple forecasts and two that use sensor readings.</p><a class="text-link" href="docs/10-task8-implementation.md">Open evidence ↗</a></article>
+<article><span class="quality-index">Task 9</span><h3>Validation and enhancement</h3><p>How we compared eleven options and chose the rules before the final test.</p><a class="text-link" href="docs/11-task9-validation-analysis.md">Open evidence ↗</a></article>
+<article><span class="quality-index">Task 9</span><h3>Final test</h3><p>How five forecasts performed on different engines and when the warnings came too late.</p><a class="text-link" href="docs/13-task9-evaluation-and-enhancement.md">Open evidence ↗</a></article>
+<article><span class="quality-index">Task 9</span><h3>Business impact</h3><p>What each plan cost per flight under our assumptions.</p><a class="text-link" href="business.html">Open evidence ↗</a></article>
       </div>
     </section>
     <section class="quality-section">

@@ -2,13 +2,16 @@
 
 | Term | Meaning in this project |
 |---|---|
-| Predictive maintenance | Using condition/history information to support estimates of future maintenance needs; no operational maintenance policy is deployed here |
+| Predictive maintenance | Using what we know about an engine to plan a visit before it wears out. We test this idea in a simulation. |
+| Sensor | A gauge that records a measurement such as temperature or pressure. NASA’s simulator produces the readings in this study. |
+| Machine learning | Giving a computer examples with known answers so it can learn a rule for new examples |
+| Model / prediction | A model is the rule we use to make an estimate. A prediction is one answer from that rule, such as “about 26 flights left.” |
 | Reactive / preventive maintenance | Responding after faults / intervening on a planned schedule |
 | Diagnosis / prognosis | Assessing present condition / estimating future evolution or remaining life |
-| RUL | Remaining Useful Life, measured here in flight cycles until simulated end-of-life |
-| Regression | Predicting a numerical value such as RUL, rather than choosing a fault class |
+| RUL | Remaining useful life. Engine 11 in DS02 reaches its limit on flight 59, so after flight 52 it has 59 − 52 = 7 flights left. |
+| Regression | Predicting a number, such as how many flights are left |
 | Raw reading | One ordered sensor/operating snapshot inside a flight |
-| Flight / cycle | One mission containing many readings; cycle is its index within a history |
+| Flight / cycle | We count one flight as one cycle. The cycle number tells us how many flights the engine has completed. |
 | Engine / unit | Identifier for a source history, scoped to the dataset; cross-subset independence is unproven |
 | Prepared row | One completed flight with features available at flight end |
 | HDF5 | A container of named arrays and metadata; the source format of DS01/DS02 |
@@ -37,7 +40,7 @@
 | Interval / ratio scale | Meaningful differences / meaningful differences and ratios with a true zero |
 | Discrete / continuous | Countable values / values on a continuous measurement scale; separate from measurement scale |
 | Data leakage | Giving training or preparation information unavailable at prediction or evaluation time |
-| Train / validation / test | Fit parameters / develop or compare choices / final held-out evaluation |
+| Training / validation / test | Learn from examples, compare possible rules on other histories, then check the chosen rules on engines kept out of both steps. We call the last set “held out.” |
 | Fixed validation | The same three development engine groups reserved for comparing fitted models and choosing booking triggers |
 | Grouped cross-validation | Repeatedly fit on some training engine groups and score on different training engine groups. Each fold fits its own preprocessing. |
 | Conservative group | Equal raw unit IDs linked across subsets for split safety, without proving physical identity |
@@ -45,14 +48,17 @@
 | Pearson correlation r | Linear association from −1 to +1; not proof of causation or forecasting skill |
 | Retrospective stage | A historical group formed using known true RUL; never an available model input |
 | Confounding / regime shift | Other factors can explain an association / held-out operating conditions differ from training |
-| MAE / RMSE | MAE averages the size of errors in cycles. RMSE also uses cycles and gives larger errors more weight. |
+| MAE / RMSE | Mean absolute error (MAE) averages the size of the mistakes. Root mean squared error (RMSE) gives extra weight to big mistakes. If two predictions miss by 0 and 10 flights, MAE is 5 flights and RMSE is about 7.1 flights. Lower is better for both. |
 | Macro average | Compute a score per group and then average the group scores. In the model metrics, each conservative engine group gets equal weight. |
 | Baseline | A simple reference used to judge how much a more complex model adds. The constant reference always predicts the training mean RUL. The age baseline subtracts the current cycle from typical training lifetime and floors the result at zero. |
-| Linear regression | Combines inputs using weights learned from training flights |
-| Random forest | Averages predictions from randomized regression trees |
-| Lifetime Ridge | Estimates total lifetime from available features using a penalized linear model, then subtracts the current flight cycle to estimate RUL: RUL̂ = max(0, L̂(x) − c). Training lifetimes are rebuilt as cycle + RUL for the target only. With a very large penalty it reduces to the age baseline. Task 9 enhancement, α = 100 |
-| NASA score / late-prediction rate | The score penalizes the size of forecast errors and weights overestimates more heavily. The late-prediction rate counts how often the estimate exceeds observed RUL. |
-| Booking trigger | Predicted RUL threshold at or below which the simulated planner books a removal |
+| Linear regression | Learns how much weight to give each input and adds their contributions to estimate flights left directly |
+| Random forest | Averages estimates from many decision trees. Each tree asks a series of questions about the flight, such as whether a temperature exceeds a certain value. |
+| Lifetime Ridge | First estimates total lifetime, then subtracts the flights already completed. Ridge limits the size of the weights the model learns. We used α = 100 and set negative answers to zero. [Technical definition](09-task7-solution-design.md#model-selection) |
+| NASA score / late-prediction rate | The score penalizes large mistakes and gives more weight to overestimates. The rate counts how often a forecast says more flights remain than really do. Many overestimates can occur on one engine. |
+| Booking trigger | The forecast that prompts a booking. For linear regression and Lifetime Ridge the planner books the first time the estimate is five flights or fewer. |
+| Lead time | The wait between booking and the workshop visit. In this example, a booking after flight 52 gives a visit after flight 57. |
+| Simulated failure | The engine reaches its limit before or at the planned visit, or gets no warning at all. We count one outcome per engine. |
+| Cost per flight | Total hypothetical cost of visits and disruption divided by the flights completed under that plan. Counting stops when an engine leaves service. |
 | CRISP-DM | Business understanding, data understanding, preparation, modeling, evaluation and practical implications |
 | Manifest / SHA-256 | A record of version inputs/artifacts / a content hash identifying exact file bytes, not proving upstream authenticity |
 

@@ -1,11 +1,40 @@
 # GR05 — Predictive Maintenance
 
-Estimating aircraft engine **Remaining Useful Life (RUL), in flight cycles**, using NASA N-CMAPSS data and Python machine learning.
+**How many more flights can an aircraft engine complete, and when should a planner book maintenance?** An early visit gives up useful flights. A late one can leave the planner scrambling for a spare. We explored that trade-off using simulated engines from NASA’s N-CMAPSS collection.
 
 **Course:** Industrial Analytics · Hochschule Furtwangen University · WS 2026/27\
 **Domain:** Manufacturing / Maintenance\
 **Team:** Selçuk Ata Aksoy and Denzel Gregory Pragassa\
 **Lecturer:** Prof. Dr. Monika Frey-Luxemburger
+
+## Start with one engine
+
+Imagine you arrange workshop visits. Engine 11 has just landed after flight 52. You need five flights to arrange a visit. One forecast says the engine has no flights left. A second says it has about 26. Which would you follow?
+
+We can check both choices because NASA’s simulation records the ending. This engine reached its limit on flight 59. That gives us **59 − 52 = 7 flights of remaining useful life (RUL)**. In the reports, one *cycle* means one flight.
+
+| Follow this forecast | First warning | Earliest workshop visit | What happens in the simulation |
+|---|---|---|---|
+| Linear regression estimates flights left directly | Flight 52 | Flight 57 | Two useful flights go unused. |
+| Lifetime Ridge estimates total life and subtracts flights already flown | Flight 58 | Flight 63 | The engine reaches its limit four flights before the visit. |
+
+Both plans book when the estimate first reaches five flights or fewer. **Even an inaccurate forecast can give a useful warning.** The first forecast was seven flights too low, yet the workshop could still take the engine in time.
+
+[Try both choices on the homepage](index.html#project) · [Check the forecasts for DS02 engine 11](reports/results/task9/test-predictions.csv) · [Look up a term](docs/glossary.md)
+
+## What we learned from seven test engines
+
+We showed a computer examples of completed flights, including measurements such as temperature and pressure, and how many flights remained. Learning a rule from these examples is **machine learning**. We then checked the forecasts on 543 flights from seven different engine histories kept out of training.
+
+| Maintenance plan | Visits in time | Simulated cost per flight |
+|---|---:|---:|
+| Fixed visit after 62 flights | 6 of 7 | $34,919 |
+| Follow linear regression | 7 of 7 | $27,027 |
+| Follow Lifetime Ridge | 2 of 7 | $35,981 |
+
+Lifetime Ridge had the lowest overall error score (RMSE), which gives extra weight to large mistakes. But two warnings came too late and three never came. Linear regression gave enough warning on all seven histories. It cost **22.6% less per flight** than the fixed schedule under our assumed prices and waiting time. The sample is small and the costs are hypothetical. Actual airline savings remain unknown.
+
+[Compare all five forecasting methods](docs/12-task9-test-evaluation.md) · [See the cost calculation](docs/14-task9-business-impact.md)
 
 ## Current status
 
@@ -13,7 +42,7 @@ The lecturer approved the topic and dataset. Task 1 and both Task 2 reports docu
 
 DS01 and DS02 are available locally under `data/raw/`. Task 4 prepares 1,542 flight rows across training (574), validation (343), test (543), and quarantine (82). It produces a 20-column starting set and a 50-column set for later experiments. The original local download-version match and cross-subset independence remain unproven.
 
-**Tasks 7–9** cover the design, model training, validation and the frozen test comparison. The age baseline had the lowest fixed-validation RMSE at **8.38 cycles**. Lifetime Ridge had the lowest test RMSE at **10.56 cycles**. Its booking policy still produced **five simulated failures across seven test histories**. [Task 8 implementation](docs/10-task8-implementation.md) · [Task 9 final evaluation](docs/13-task9-evaluation-and-enhancement.md) · [Task 9 business impact](business.html)
+**Tasks 7–9** cover the design, training and comparison of the forecasts. We used one set of histories to choose the rules (validation) and another to assess them (test). The age-based reference scored best on validation RMSE at **8.38 flights**. Lifetime Ridge led on test RMSE at **10.56 flights**. The two scores describe different sets of engines. [Task 8 implementation](docs/10-task8-implementation.md) · [Task 9 final evaluation](docs/13-task9-evaluation-and-enhancement.md) · [Task 9 business impact](business.html)
 
 ## Milestone presentation archive
 
@@ -134,7 +163,7 @@ Operating conditions come from real flight profiles; engine degradation and sens
 | [docs/10-task8-implementation.md](docs/10-task8-implementation.md), [scripts/run_task8_task9.py](scripts/run_task8_task9.py) | Train the references and regressors, assess on fixed validation and save the fitted models |
 | [docs/11-task9-validation-analysis.md](docs/11-task9-validation-analysis.md), [experiment log](reports/results/task9/experiment-log.csv) | Grouped CV, eleven configurations and the frozen selection |
 | [docs/12-task9-test-evaluation.md](docs/12-task9-test-evaluation.md), [docs/13-task9-evaluation-and-enhancement.md](docs/13-task9-evaluation-and-enhancement.md) | Held-out errors, booking-alert confusion counts, business scenario and final assessment |
-| [docs/14-task9-business-impact.md](docs/14-task9-business-impact.md), [business.html](business.html), [scripts/build_task9_business_page.py](scripts/build_task9_business_page.py) | Money saved, costed and changed per policy, compared with the business case and success criteria |
+| [docs/14-task9-business-impact.md](docs/14-task9-business-impact.md), [business.html](business.html), [scripts/build_task9_business_page.py](scripts/build_task9_business_page.py) | Cost per flight and missed visits for each plan, compared with the business case and success criteria |
 | [docs/15-consistency-audit-tasks-1-8.md](docs/15-consistency-audit-tasks-1-8.md) | Tasks 1–8 papers checked against the final results, with dated corrections and open team items |
 | [docs/glossary.md](docs/glossary.md), [docs/decisions.md](docs/decisions.md), [docs/references.md](docs/references.md), [docs/literature-notes.md](docs/literature-notes.md) | Plain-language terms, explicit decisions and source register |
 | [scripts/run_notebooks.py](scripts/run_notebooks.py), [scripts/build_reports.py](scripts/build_reports.py), [scripts/check_project.py](scripts/check_project.py) | End-to-end execution, report rebuilding and repeatable validation |

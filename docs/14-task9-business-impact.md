@@ -3,25 +3,29 @@
 **GR05 · Industrial Analytics · HFU · 3 December 2026**<br>
 **Prepared by:** Denzel Gregory Pragassa, for team review with Selçuk Ata Aksoy · Web view: [business.html](../business.html)
 
-This report translates the frozen Task 9 results into money. It answers three questions: what did each model **save**, what did it **cost**, and what **changed** between validation and the held-out test. It then compares the outcome with the business case from Tasks 2 and 7. All figures are read from the saved results by [`scripts/build_task9_business_page.py`](../scripts/build_task9_business_page.py); no model was refitted.
+**When should we book a workshop visit?** Booking too early gives up flights the engine could still complete. Booking too late can mean paying for an unplanned visit. We replayed seven simulated engine histories to see which plan cost least per flight. The [report script](../scripts/build_task9_business_page.py) uses the forecasts and booking rules saved in Task 9.
 
-> **Scope.** Seven simulated N-CMAPSS engine histories and hypothetical costs: USD 2.0 M per planned shop visit, plus 40 % and USD 0.25 M disruption when a removal is unscheduled ([config](../config/modeling.json)). These are scenario results, not measured airline savings.
+> **Scenario assumptions.** Arranging a visit takes 5 flights. A planned visit costs USD 2.0 million. An unplanned visit costs 40% more plus USD 0.25 million for disruption. These [hypothetical prices](../config/modeling.json) let us compare plans. Actual airline savings remain unknown.
 
-## 1. Saved, costed, changed
+## 1. How the forecasts compare with a fixed schedule
 
 | | Policy | Result vs fixed schedule |
 |---|---|---|
 | **Saved** | Linear regression | **−USD 7.89 k per flight (−22.6 %)**, 0/7 failures, 95.4 % of life used. About USD 7.9 M less per 1,000 flights in the scenario. |
-| **Costed** | Lifetime Ridge (selected on accuracy) | **+USD 1.06 k per flight (+3.0 %)**, 5/7 failures. Unscheduled removals added USD 5.25 M. |
+| **Extra cost** | Lifetime Ridge (selected on accuracy) | **+USD 1.06 k per flight (+3.0 %)**, 5/7 failures. Unscheduled removals added USD 5.25 M. |
 | **Changed** | Lifetime Ridge, validation → test | −19.7 % with 0/4 failures → +3.0 % with 5/7 failures. |
 
 The reference schedules removal after 62 flights, the longest interval with zero simulated failures on the training histories. On test it cost USD 34.92 k per flight, with 1/7 failures and 79.4 % of life used. The earlier toy fleet used its own fixed interval.
 
 ![Change in cost per flight versus the fixed schedule](../reports/figures/task9/business-cost-change.svg)
 
-## 2. Where the money moves
+## 2. Why we count the flights
 
-Each engine receives one shop visit. Cost per flight therefore falls when more flights are flown before removal, and rises with each unscheduled removal (USD 1.05 M extra each). The change versus the fixed schedule splits exactly into these two effects.
+We divide total spending on visits by the number of flights completed before removal. We score forecasts on the full histories, but a plan stops using an engine once it goes to the workshop.
+
+The simplest forecast always predicts the same remaining useful life (Constant RUL). It books every engine after the first flight. That plan and linear regression both spend $14 million on 7 planned visits. The difference is how much flying we get for that money. The constant forecast gives us 42 flights in all, or $333,333 per flight. Linear regression gives us 518 flights, or $27,027 per flight.
+
+The **life effect** measures how cost per flight changes with the number of flights, keeping the fixed schedule’s failure count. The **failure effect** accounts for the change in unplanned visits at USD 1.05 million extra each.
 
 | Policy | Life effect | Failure effect | Net, USD k / flight |
 |---|---:|---:|---:|
